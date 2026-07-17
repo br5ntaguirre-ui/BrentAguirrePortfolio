@@ -11,7 +11,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  base: '/BrentAguirrePortfolio/',
+  base: '/',
   build: {
     assetsDir: 'assets',
     assetsInlineLimit: 4096,
