@@ -1,20 +1,51 @@
 [
   {
-    "id": 1,
-    "title": "Your Project Name",
-    "description": "Brief description of your personal project",
-    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
-    "tags": ["Tag1", "Tag2"],
-    "link": "#",
-    "github": "https://github.com"
+    "slug": "jumper",
+    "featured": true,
+    "index": "project 001 — wire jumper factory",
+    "title": "wire jumper factory",
+    "role": "hardware, software team",
+    "tileDesc": "Automates cutting and preparing jumper wires for engineering lab prep.",
+    "featuredDesc": "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
+    "thumb": "/images/jumper-01.jpg",
+    "thumbAlt": "wire jumper factory",
+    "body": [
+      "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
+      "The project started as a way to give something back to the school. The engineering labs at SFU go through an enormous number of jumper wires every semester, and preparing them by hand is slow, repetitive work. We wanted a machine that could take that job over completely, so lab prep no longer depends on someone standing at a bench with a pair of strippers.",
+      "We kept the build resourceful. The motion system was recycled from an old Prusa i3 3D printer, and the frame came together from unused aluminum extrusions and screws we found around the SFU workshop. Nearly every custom part — the spool holder, the wire feed, the cutting carriage — was modelled in CAD and 3D printed in-house, which meant a part that failed in the morning could be redesigned and back on the machine by the afternoon.",
+      "The project was featured in EIM Technology’s STEM Pioneers magazine — issue 2, pages 21–23."
+    ],
+    "links": [
+      {
+        "label": "read the feature — stem pioneers, issue 2 →",
+        "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/"
+      }
+    ],
+    "slides": [
+      { "src": "/images/jumper-01.jpg", "cap": "fig. 01 — early prototype of the wire jumper factory" },
+      { "src": "/images/jumper-02.jpg", "cap": "fig. 02 — wiring the control electronics at the bench" },
+      { "src": "/images/jumper-03.jpg", "cap": "fig. 03 — mid-build: frame, drivers and test wiring" }
+    ]
   },
   {
-    "id": 2,
-    "title": "Another Project",
-    "description": "Another personal engineering project",
-    "image": "https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=500&h=300&fit=crop",
-    "tags": ["React", "TypeScript"],
-    "link": "#",
-    "github": "https://github.com"
+    "slug": "cnc",
+    "featured": false,
+    "index": "project 002 — handmade diy cnc machine",
+    "title": "handmade diy cnc machine",
+    "role": "hardware, software",
+    "tileDesc": "Scratch-built cnc machine — early days, watch this space.",
+    "featuredDesc": "",
+    "thumb": null,
+    "thumbAlt": "handmade diy cnc machine",
+    "body": [
+      "Placeholder — this build is just getting started. A cnc machine built from scratch by hand; the full write-up, photos and progress notes will land here as the project takes shape."
+    ],
+    "links": [
+      {
+        "label": "the tutorial we’re building from →",
+        "href": "https://www.youtube.com/watch?v=iIKaBGbAQsc"
+      }
+    ],
+    "slides": []
   }
 ]

@@ -1,39 +1,21 @@
 <template>
-  <nav class="sticky top-0 z-50 bg-cream border-b-2 border-black">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo/Brand -->
-        <router-link to="/" class="flex items-center">
-          <div class="display-lg text-amber transform hover:rotate-1 transition-transform">BA</div>
-        </router-link>
-
-        <!-- Navigation Links -->
-        <div class="flex items-center gap-2 sm:gap-4">
-          <router-link
-            to="/"
-            class="section-tab"
-            :class="route.path === '/' ? 'active' : ''"
-          >
-            Home
-          </router-link>
-          <router-link
-            to="/contact"
-            class="section-tab"
-            :class="route.path === '/contact' ? 'active' : ''"
-          >
-            Contact
-          </router-link>
-        </div>
-      </div>
+  <nav class="nav" aria-label="site">
+    <div class="nav-inner">
+      <RouterLink to="/" class="brand" aria-label="home">ba</RouterLink>
+      <ul>
+        <li><RouterLink to="/">home</RouterLink></li>
+        <li><RouterLink to="/projects">projects</RouterLink></li>
+        <li><RouterLink to="/esss">esss</RouterLink></li>
+        <li><RouterLink to="/kbt">@1030kbt</RouterLink></li>
+        <li><button type="button" class="contact-link" @click="open">contact</button></li>
+      </ul>
     </div>
   </nav>
 </template>
 
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
+import { RouterLink } from 'vue-router'
+import { useContactDialog } from '@/composables/useContactDialog'
 
-const route = useRoute()
+const { open } = useContactDialog()
 </script>
-
-<style scoped>
-</style>
