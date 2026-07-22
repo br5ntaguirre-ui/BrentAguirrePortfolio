@@ -12,7 +12,7 @@ export function usePageEffects(root: Ref<HTMLElement | null>) {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   let io: IntersectionObserver | null = null
-  let parallaxEls: { el: HTMLElement; speed: number }[] = []
+  let parallaxEls: { el: HTMLElement; speed: number; speedX: number; abs: boolean }[] = []
   let ticking = false
 
   function observeReveals() {
@@ -40,9 +40,19 @@ export function usePageEffects(root: Ref<HTMLElement | null>) {
   function collectParallax() {
     parallaxEls = []
     if (!root.value) return
-    root.value.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
-      parallaxEls.push({ el, speed: parseFloat(el.dataset.parallax || '') || 0 })
-    })
+    root.value
+      .querySelectorAll<HTMLElement>('[data-parallax],[data-parallax-x]')
+      .forEach((el) => {
+        parallaxEls.push({
+          el,
+          speed: parseFloat(el.dataset.parallax || '') || 0,
+          speedX: parseFloat(el.dataset.parallaxX || '') || 0,
+          // data-parallax-abs drifts by *distance* from centre rather than
+          // signed offset, so a mirrored pair (the halves of a cut wire) always
+          // travels apart instead of crossing over as it passes mid-viewport.
+          abs: el.dataset.parallaxAbs !== undefined
+        })
+      })
   }
 
   function frame() {
@@ -52,7 +62,11 @@ export function usePageEffects(root: Ref<HTMLElement | null>) {
       if (!p.el.offsetParent) return
       const r = p.el.getBoundingClientRect()
       const mid = r.top + r.height / 2 - vh / 2
-      p.el.style.transform = `translate3d(0,${(mid * p.speed).toFixed(1)}px,0)`
+      // abs mode is clamped to half a viewport so the travel plays out over the
+      // stretch where the element is actually on screen, not scaled to page height
+      const d = p.abs ? Math.min(Math.abs(mid), vh / 2) : mid
+      p.el.style.transform =
+        `translate3d(${(d * p.speedX).toFixed(1)}px,${(d * p.speed).toFixed(1)}px,0)`
     })
   }
 

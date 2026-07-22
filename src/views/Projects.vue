@@ -1,13 +1,29 @@
 <template>
   <div ref="root" class="page" id="page-projects">
     <div class="p-streaks" aria-hidden="true">
-      <span class="sb" style="top:14%"></span>
-      <span class="so" style="top:17.5%;height:2.5px"></span>
-      <span class="sb" style="top:21%;opacity:.5"></span>
-      <span class="so" style="top:52%;opacity:.6"></span>
-      <span class="sb" style="top:55.5%;height:2px"></span>
-      <span class="so" style="top:82%;opacity:.45"></span>
-      <span class="sb" style="top:85.5%;opacity:.7"></span>
+      <!-- intact wires — drift vertically at differing rates while scrolling -->
+      <span class="wire" style="top:14%" data-parallax="0.07"><i class="wl wl--b"></i></span>
+      <span class="wire" style="top:17.5%" data-parallax="-0.05"><i class="wl wl--o" style="height:2.5px"></i></span>
+      <span class="wire" style="top:21%" data-parallax="0.10"><i class="wl wl--b" style="opacity:.5"></i></span>
+      <span class="wire" style="top:52%" data-parallax="-0.08"><i class="wl wl--o" style="opacity:.6"></i></span>
+      <span class="wire" style="top:85.5%" data-parallax="0.06"><i class="wl wl--b" style="opacity:.7"></i></span>
+
+      <!-- severed wires — halves pull apart from the cut as you scroll -->
+      <span class="wire wire--cut" style="top:33%">
+        <i class="cut cut--l" data-parallax-x="-0.13" data-parallax-abs></i>
+        <i class="cut cut--r" data-parallax-x="0.13" data-parallax-abs></i>
+        <i class="spark"></i>
+      </span>
+      <span class="wire wire--cut" style="top:55.5%">
+        <i class="cut cut--l is-o" data-parallax-x="-0.09" data-parallax-abs></i>
+        <i class="cut cut--r is-o" data-parallax-x="0.09" data-parallax-abs></i>
+        <i class="spark spark--o" style="animation-delay:-1.4s"></i>
+      </span>
+      <span class="wire wire--cut" style="top:82%">
+        <i class="cut cut--l" data-parallax-x="-0.16" data-parallax-abs></i>
+        <i class="cut cut--r" data-parallax-x="0.16" data-parallax-abs></i>
+        <i class="spark" style="animation-delay:-2.6s"></i>
+      </span>
     </div>
     <div class="p-dots halftone halftone-fade"></div>
     <div class="p-dots2 halftone halftone-fade" aria-hidden="true"></div>

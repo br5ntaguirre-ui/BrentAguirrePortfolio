@@ -1,5 +1,6 @@
 <template>
   <div ref="root" class="page" id="page-kbt">
+    <div class="kbt-bg" data-parallax="-0.09" aria-hidden="true"></div>
     <div class="bub" style="width:110px;height:110px;left:5%;top:18%" data-parallax="0.07"></div>
     <div class="bub" style="width:48px;height:48px;left:12%;top:46%" data-parallax="0.1"></div>
     <div class="bub" style="width:24px;height:24px;left:8%;top:62%" data-parallax="0.13"></div>

@@ -6,41 +6,52 @@
     @click="onBackdropClick"
     @close="onClose"
   >
-    <div class="cd-inner">
-      <button type="button" class="cd-close" aria-label="close" @click="close">×</button>
-      <span class="label">• 002 — get in touch</span>
-      <h2 class="display" id="cdTitle">let's talk</h2>
-      <p class="cd-intro">
-        Have a question, idea, or just want to say hello? Fill out the form below and I'll get back
-        to you as soon as possible.
-      </p>
-      <form novalidate @submit.prevent="onSubmit">
-        <div class="cd-field">
-          <label for="cdEmail">email</label>
-          <input id="cdEmail" v-model="email" name="email" type="email" placeholder="your@email.com" required />
-        </div>
-        <div class="cd-field">
-          <label for="cdMessage">message</label>
-          <textarea
-            id="cdMessage"
-            v-model="message"
-            name="message"
-            rows="5"
-            placeholder="What's on your mind? (No character limit, but keep it real)"
-            required
-          ></textarea>
-        </div>
-        <div class="cd-actions">
-          <button type="submit" class="btn-ink" :disabled="sending">{{ submitLabel }}</button>
-        </div>
-        <p v-show="sent" class="cd-success">Thanks for reaching out! I'll get back to you soon.</p>
-        <p class="cd-note">No automatic replies here. Just genuine human responses.</p>
-      </form>
-      <div class="cd-alt">
-        <span class="cd-alt-sep">Or reach out to me on:</span>
-        <div class="cd-alt-links">
-          <a href="mailto:br5ntaguirre@gmail.com">br5ntaguirre@gmail.com</a>
-          <a href="https://www.linkedin.com/in/brent-aguirre-84153b336/" target="_blank" rel="noopener">linkedin ↗</a>
+    <div class="aero-frame">
+      <div class="aero-titlebar">
+        <span class="aero-ico" aria-hidden="true">✉</span>
+        <span class="aero-title">Contact — brent aguirre</span>
+        <span class="aero-btns">
+          <span class="aero-btn aero-min" aria-hidden="true"><i></i></span>
+          <span class="aero-btn aero-max" aria-hidden="true"><i></i></span>
+          <button type="button" class="aero-btn aero-close" aria-label="close" @click="close">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5" /></svg>
+          </button>
+        </span>
+      </div>
+      <div class="cd-inner">
+        <span class="label">• 002 — get in touch</span>
+        <h2 class="display" id="cdTitle">let's talk</h2>
+        <p class="cd-intro">
+          Have a question, idea, or just want to say hello? Fill out the form below and I'll get
+          back to you as soon as possible.
+        </p>
+        <form novalidate @submit.prevent="onSubmit">
+          <div class="cd-field">
+            <label for="cdEmail">email</label>
+            <input id="cdEmail" v-model="email" name="email" type="email" placeholder="your@email.com" required />
+          </div>
+          <div class="cd-field">
+            <label for="cdMessage">message</label>
+            <textarea
+              id="cdMessage"
+              v-model="message"
+              name="message"
+              rows="5"
+              placeholder="What's on your mind? (No character limit, but keep it real)"
+              required
+            ></textarea>
+          </div>
+          <div class="cd-actions">
+            <button type="submit" class="btn-ink" :disabled="sending">{{ submitLabel }}</button>
+          </div>
+          <p v-show="sent" class="cd-success">Thanks for reaching out! I'll get back to you soon.</p>
+        </form>
+        <div class="cd-alt">
+          <span class="cd-alt-sep">Or reach out to me on:</span>
+          <div class="cd-alt-links">
+            <a href="mailto:br5ntaguirre@gmail.com">br5ntaguirre@gmail.com</a>
+            <a href="https://www.linkedin.com/in/brent-aguirre-84153b336/" target="_blank" rel="noopener">linkedin ↗</a>
+          </div>
         </div>
       </div>
     </div>

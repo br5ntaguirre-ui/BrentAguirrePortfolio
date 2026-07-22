@@ -282,18 +282,43 @@ main{padding-top:3.4rem}
 #page-projects{background:var(--paper-warm);position:relative;overflow:hidden}
 #page-projects .inner{position:relative;z-index:2;padding:clamp(2.2rem,5vw,3.5rem) 0 clamp(4rem,8vw,6rem)}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 clamp(1.8rem,4vw,2.8rem)}
-/* background streaks — wire jumper factory blue + orange */
+/* background wires — wire jumper factory blue + orange.
+   .wire carries the scroll parallax (inline transform from usePageEffects);
+   the inner line carries the rotation, so the two never overwrite each other. */
 .p-streaks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.p-streaks span{position:absolute;left:-25%;width:150%;height:1.5px;transform:rotate(-16deg)}
-.p-streaks .sb{background:linear-gradient(90deg,transparent 3%,rgba(91,194,231,.5) 36%,rgba(30,127,168,.6) 56%,transparent 97%)}
-.p-streaks .so{background:linear-gradient(90deg,transparent 3%,rgba(232,160,32,.45) 40%,rgba(200,120,0,.55) 60%,transparent 97%)}
-@media (prefers-reduced-motion: no-preference){
-  .p-streaks span{animation:streakDrift 16s ease-in-out infinite alternate}
-  .p-streaks span:nth-child(2n){animation-duration:22s;animation-delay:-8s}
+.wire{position:absolute;left:-25%;width:150%;height:0;will-change:transform}
+.wl{display:block;position:absolute;top:0;left:0;width:100%;height:1.5px;transform:rotate(-16deg)}
+.wl--b{background:linear-gradient(90deg,transparent 3%,rgba(91,194,231,.5) 36%,rgba(30,127,168,.6) 56%,transparent 97%)}
+.wl--o{background:linear-gradient(90deg,transparent 3%,rgba(232,160,32,.45) 40%,rgba(200,120,0,.55) 60%,transparent 97%)}
+
+/* severed wire — rotated container holding two halves that slide apart.
+   Each half ends in a bright stripped tip at the cut. */
+.wire--cut{transform:rotate(-16deg)}
+.cut{
+  --c1:rgba(91,194,231,.5);--c2:rgba(30,127,168,.78);
+  position:absolute;top:0;height:1.5px;width:46%;will-change:transform;
 }
-@keyframes streakDrift{
+.cut.is-o{--c1:rgba(232,160,32,.45);--c2:rgba(200,120,0,.72)}
+.cut--l{left:0;background:linear-gradient(90deg,transparent 4%,var(--c1) 45%,var(--c2) 96%,rgba(255,255,255,.95) 100%)}
+.cut--r{right:0;background:linear-gradient(270deg,transparent 4%,var(--c1) 45%,var(--c2) 96%,rgba(255,255,255,.95) 100%)}
+.spark{
+  position:absolute;top:0;left:50%;width:7px;height:7px;margin:-3px 0 0 -3.5px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(91,194,231,.8) 45%,transparent 72%);
+  opacity:.45;
+}
+.spark--o{background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(232,160,32,.85) 45%,transparent 72%)}
+@media (prefers-reduced-motion: no-preference){
+  .wl{animation:wireDrift 16s ease-in-out infinite alternate}
+  .wire:nth-child(2n) .wl{animation-duration:22s;animation-delay:-8s}
+  .spark{animation:sparkPulse 3.2s ease-in-out infinite}
+}
+@keyframes wireDrift{
   from{transform:rotate(-16deg) translateX(-2%)}
   to{transform:rotate(-16deg) translateX(2%)}
+}
+@keyframes sparkPulse{
+  0%,100%{opacity:.25;transform:scale(.75)}
+  50%{opacity:.95;transform:scale(1.3)}
 }
 /* present — one highlight project at a time */
 .present{margin-bottom:clamp(2.5rem,6vw,4rem)}
@@ -472,6 +497,15 @@ main{padding-top:3.4rem}
     radial-gradient(46% 32% at 90% 30%,rgba(22,22,21,.04),transparent 70%),
     radial-gradient(52% 40% at 40% 90%,rgba(22,22,21,.05),transparent 72%);
 }
+.kbt-bg{
+  position:absolute;inset:-15% 0;z-index:0;pointer-events:none;will-change:transform;
+  /* top layer = airy white wash for legibility; kbt-bg.jpg wins if present,
+     otherwise rain-glass.jpg shows through; --mono-bg is the final fallback */
+  background:
+    linear-gradient(rgba(251,251,250,.58),rgba(251,251,250,.80)),
+    url('/images/kbt-bg.jpg') center center / cover no-repeat,
+    url('/images/rain-glass.jpg') center center / cover no-repeat var(--mono-bg);
+}
 #page-kbt .inner{position:relative;padding:clamp(2.4rem,5vw,3.5rem) 0 clamp(4rem,8vw,6rem)}
 #page-kbt .label{color:var(--mono-600)}
 #page-kbt .rule{border-color:rgba(22,22,21,.14)}
@@ -521,21 +555,89 @@ main{padding-top:3.4rem}
 .foot .fb{font-weight:300;text-transform:lowercase;font-size:1.6rem;letter-spacing:-.02em}
 .foot .motto{opacity:.85}
 
-/* ============ contact dialog (paper minimal) ============ */
+/* ============ contact dialog (windows 7 / frutiger aero glass) ============ */
 .contact-dialog{
-  border:1px solid var(--hairline);background:var(--paper);color:var(--ink);
-  padding:0;max-width:min(430px,calc(100vw - 2rem));width:100%;
-  box-shadow:0 30px 80px rgba(26,29,33,.35);
+  border:0;padding:0;background:transparent;color:var(--ink);overflow:visible;
+  max-width:min(460px,calc(100vw - 2rem));width:100%;
 }
-.contact-dialog::backdrop{background:rgba(26,29,33,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.cd-inner{position:relative;padding:2rem 1.8rem 1.8rem}
-.cd-inner::before{content:'+';position:absolute;top:6px;left:9px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);opacity:.55}
-.cd-inner::after{content:'+';position:absolute;bottom:6px;right:9px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);opacity:.55}
-.cd-close{
-  position:absolute;top:.8rem;right:.8rem;background:none;border:0;
-  font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-soft);padding:.3rem .5rem;
+.contact-dialog::backdrop{
+  background:radial-gradient(120% 90% at 50% 0%,rgba(120,190,235,.34),rgba(16,30,46,.58));
+  -webkit-backdrop-filter:blur(7px) saturate(130%);backdrop-filter:blur(7px) saturate(130%);
 }
-.cd-close:hover{color:var(--ink)}
+/* the window itself — translucent glass pane with a specular top sheen */
+.aero-frame{
+  position:relative;border-radius:9px 9px 6px 6px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.65);
+  background:linear-gradient(180deg,rgba(255,255,255,.60),rgba(233,244,252,.50) 46%,rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+  box-shadow:
+    0 0 0 1px rgba(83,130,171,.42),
+    0 26px 70px rgba(12,28,44,.45),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 0 34px rgba(255,255,255,.35);
+}
+.aero-frame::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  border-radius:9px 9px 50% 50%/9px 9px 14% 14%;
+}
+.aero-titlebar{
+  position:relative;display:flex;align-items:center;gap:.5rem;height:34px;padding:0 .45rem 0 .7rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(198,224,244,.5) 52%,rgba(170,205,232,.46));
+  border-bottom:1px solid rgba(120,160,195,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95);
+}
+.aero-ico{font-size:13px;color:#2b5f8c;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.aero-title{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:12px;color:#12384f;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  /* win7 title text sat on a soft white glow rather than a solid plate */
+  text-shadow:0 0 6px rgba(255,255,255,1),0 0 12px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.95);
+}
+.aero-btns{margin-left:auto;display:flex;align-items:center;gap:3px}
+.aero-btn{
+  width:29px;height:20px;border-radius:3px;display:grid;place-items:center;padding:0;
+  border:1px solid rgba(255,255,255,.75);
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(226,240,250,.6) 50%,rgba(196,222,242,.55));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(20,50,80,.18);
+}
+.aero-btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(214,236,252,.82) 50%,rgba(180,214,242,.75))}
+.aero-min i{display:block;width:9px;height:2px;margin-top:7px;background:#20567e;box-shadow:0 1px 0 rgba(255,255,255,.8)}
+.aero-max i{display:block;width:10px;height:8px;border:1.5px solid #20567e;border-top-width:3px}
+.aero-close{
+  width:45px;border-color:rgba(255,255,255,.7);
+  background:linear-gradient(180deg,rgba(255,152,152,.88),rgba(226,60,60,.82) 50%,rgba(190,30,30,.88));
+}
+.aero-close:hover{background:linear-gradient(180deg,rgba(255,184,184,.96),rgba(240,80,80,.94) 50%,rgba(205,35,35,.96))}
+.aero-close svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
+@media (prefers-reduced-motion: no-preference){
+  .contact-dialog[open]{animation:aeroIn .28s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes aeroIn{
+  from{opacity:0;transform:translateY(-10px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.cd-inner{position:relative;padding:1.5rem 1.6rem 1.6rem}
+/* aero-tinted form controls */
+.contact-dialog .cd-field input,.contact-dialog .cd-field textarea{
+  border:1px solid rgba(130,170,200,.6);border-radius:3px;padding:.5rem .6rem;
+  background:rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 3px rgba(40,80,115,.18);
+}
+.contact-dialog .cd-field input:focus,.contact-dialog .cd-field textarea:focus{
+  border-color:rgba(70,150,210,.9);
+  box-shadow:inset 0 1px 3px rgba(40,80,115,.14),0 0 0 3px rgba(120,195,240,.38),0 0 10px rgba(120,195,240,.55);
+}
+.contact-dialog .btn-ink{
+  border:1px solid rgba(255,255,255,.8);border-radius:5px;color:#123a52;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(222,240,252,.72) 48%,rgba(186,218,243,.74));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(20,50,80,.18);
+  text-shadow:0 1px 0 rgba(255,255,255,.85);
+}
+.contact-dialog .btn-ink:hover:not(:disabled){
+  background:linear-gradient(180deg,#fff,rgba(232,246,255,.85) 48%,rgba(200,228,248,.82));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 3px 10px rgba(20,50,80,.24),0 0 12px rgba(130,200,245,.5);
+}
 .contact-dialog .display{margin:.45rem 0 .9rem;font-size:1.9rem}
 .cd-intro{font-size:12px;line-height:1.7;color:var(--ink-soft);margin:0 0 1.6rem}
 .cd-field{margin-bottom:1.15rem}
@@ -551,7 +653,6 @@ main{padding-top:3.4rem}
 .cd-actions .btn-ink{width:100%;text-align:center}
 .cd-actions .btn-ink:disabled{opacity:.55;cursor:default}
 .cd-success{font-size:12px;color:var(--ink);margin-top:1.1rem;text-align:center}
-.cd-note{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.07em;text-transform:lowercase;color:var(--ink-soft);opacity:.7;margin-top:1.3rem;text-align:center}
 .cd-alt{margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid var(--hairline);text-align:center}
 .cd-alt-sep{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:lowercase;color:var(--ink-soft);margin-bottom:.8rem}
 .cd-alt-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem}
