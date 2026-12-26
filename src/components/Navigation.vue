@@ -1,7 +1,10 @@
 <template>
   <nav class="nav" aria-label="site">
     <div class="nav-inner">
-      <RouterLink to="/" class="brand" aria-label="home">ba</RouterLink>
+      <RouterLink to="/" class="brand" aria-label="home">
+        <img v-if="route.meta.page === 'kbt'" class="brand-img" src="/images/kbt-avatar-head.png" alt="" />
+        <template v-else>ba</template>
+      </RouterLink>
       <ul>
         <li><RouterLink to="/">home</RouterLink></li>
         <li><RouterLink to="/projects">projects</RouterLink></li>
@@ -14,8 +17,9 @@
 </template>
 
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { useContactDialog } from '@/composables/useContactDialog'
 
+const route = useRoute()
 const { open } = useContactDialog()
 </script>

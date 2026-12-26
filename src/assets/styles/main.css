@@ -175,8 +175,7 @@ dialog[open]::backdrop{animation:backdropIn .45s ease both}
   max-width:1120px;margin:0 auto;padding:.9rem clamp(1.1rem,4vw,2.5rem);
   display:flex;align-items:center;justify-content:space-between;
 }
-/* brand = per-page logo slot. Today: styled "ba" text; later: swap in an
-   image per page via the logo config. */
+/* brand = per-page logo slot: styled "ba" text, or the avatar on @1030kbt */
 .brand{font-weight:700;text-transform:lowercase;font-size:1.05rem;letter-spacing:-.02em;background:none;border:0;padding:0;line-height:1}
 body[data-page="home"] .brand{
   background:var(--chrome-text);
@@ -185,6 +184,7 @@ body[data-page="home"] .brand{
 body[data-page="projects"] .brand{color:var(--ink)}
 body[data-page="esss"] .brand{color:var(--esss-blue)}
 body[data-page="kbt"] .brand{color:var(--mono-600)}
+.brand-img{width:32px;height:32px;margin:-8px 0}
 .nav ul{display:flex;gap:1.15rem;list-style:none;margin:0;padding:0;align-items:center}
 .nav ul a,.nav ul button{
   font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.09em;text-transform:lowercase;
@@ -479,7 +479,10 @@ main{padding-top:3.4rem}
 #page-kbt .label{color:var(--mono-600);font-weight:400}
 #page-kbt .rule{border-color:rgba(22,22,21,.14)}
 #page-kbt .rule--marks::before,#page-kbt .rule--marks::after{color:var(--mono-600)}
-.kbt-head{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 1rem}
+.kbt-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 1rem}
+.kbt-title{display:flex;align-items:center;gap:.4rem}
+.kbt-title img{width:clamp(76px,11vw,128px);height:auto}
+.kbt-disclosure{margin:.9rem 0 0;font-size:13px;line-height:1.6;color:var(--mono-600)}
 .kbt-desc{font-size:14px;color:var(--mono-600);max-width:52ch;line-height:1.75;margin:.4rem 0 clamp(2rem,4.5vw,3rem)}
 .kbt-sub{margin:0 0 1.2rem}
 .kbt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.9rem,2.4vw,1.6rem)}
@@ -512,8 +515,6 @@ main{padding-top:3.4rem}
 .plat-pill:hover .streak{left:120%}
 #page-kbt .bub{position:absolute;border-radius:50%;border:1px solid rgba(22,22,21,.14);
   background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,.06) 60%);pointer-events:none}
-#page-kbt .k-clover{position:absolute;right:1.2%;top:9%;filter:drop-shadow(0 10px 18px rgba(22,22,21,.2))}
-@media (max-width:760px){#page-kbt .k-clover{display:none}}
 @media (max-width:520px){.kbt-grid{grid-template-columns:1fr}}
 
 /* ============ footer (consistent) ============ */
