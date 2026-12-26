@@ -1,0 +1,98 @@
+{
+  "countedOn": "dec 19, 2026",
+  "stats": [
+    { "value": "16", "label": "posts for @sfuengineers" },
+    { "value": "8", "label": "events covered" },
+    { "value": "179K", "label": "total likes" }
+  ],
+  "featured": {
+    "title": "the right-hand rule reel",
+    "likes": "177.6K",
+    "comments": "305",
+    "role": "concept / act / film / edit",
+    "desc": "A short video of me doing the right-hand rule during a physics exam. Memes that every engineering student instantly gets turned out to be the best way to reach people beyond our usual followers.",
+    "takeaway": "A relatable idea and a fast hook matter far more than production value.",
+    "href": "https://www.instagram.com/p/DfXivBeMmZ9/"
+  },
+  "events": [
+    {
+      "title": "engineering competition 2026",
+      "when": "posted nov 2026",
+      "role": "interview / film / edit / volunteer",
+      "desc": "The theme was natural disasters: teams built structures to survive a shake table out of cardboard, wooden sticks, sponges, rubber bands and clay. I cut a compilation reel and a 2-part interview series on how teams designed theirs.",
+      "posts": [
+        { "label": "compilation reel", "likes": 83, "href": "https://www.instagram.com/p/Df_M5LcNi9B/" },
+        { "label": "design interviews, part 1", "likes": 76, "href": "https://www.instagram.com/p/Df_O2WXt3dr/" },
+        { "label": "design interviews, part 2", "likes": 50, "href": "https://www.instagram.com/p/Df_O52GNRK_/" }
+      ]
+    },
+    {
+      "title": "solidworks cad-off",
+      "when": "posted nov 2026",
+      "role": "volunteer (lead/run) / promote",
+      "desc": "The first-ever ESSS CAD-OFF, a 1v1 speed-modelling tournament with ENSC 204 bonus marks on the line. I helped lead and run it on the floor.",
+      "posts": [
+        { "label": "announcement", "likes": 49, "href": "https://www.instagram.com/p/Dfn-23DtW8I/" },
+        { "label": "winners", "likes": 96, "href": "https://www.instagram.com/p/DgDYIPAFg98/" }
+      ]
+    },
+    {
+      "title": "solidworks workshop",
+      "when": "posted nov 2026",
+      "role": "volunteer (lead/run) / promote",
+      "desc": "Participants went from their first sketch to a full assembly in one night. The recap was our highest-performing photo post of the term.",
+      "posts": [
+        { "label": "workshop recap", "likes": 180, "href": "https://www.instagram.com/p/Df09uC4lh1j/" }
+      ]
+    },
+    {
+      "title": "protohacks 2026",
+      "when": "posted nov 2026",
+      "role": "interview / film / edit / volunteer",
+      "desc": "At this hackathon by SFU Women in Engineering and the ESSS, I asked teams one question before hacking began: “pitch me your idea.” The answers became a 3-part series.",
+      "posts": [
+        { "label": "pitch me your idea, part 1", "likes": 94, "href": "https://www.instagram.com/p/DfQRN7DSuFM/" },
+        { "label": "pitch me your idea, part 2", "likes": 55, "href": "https://www.instagram.com/p/DfSgwcXvNhG/" },
+        { "label": "pitch me your idea, part 3", "likes": 45, "href": "https://www.instagram.com/p/DfU_ou1tlrM/" }
+      ]
+    },
+    {
+      "title": "pcb workshop",
+      "when": "held oct 28, 2026",
+      "role": "volunteer (lead/run) / promote",
+      "desc": "Participants learned to design a PCB in Altium and, thanks to our sponsor PCBWay, took home the board they designed. I helped lead and run the workshop floor.",
+      "posts": [
+        { "label": "workshop throwback", "likes": 110, "href": "https://www.instagram.com/p/Df9yeMxls1Z/" }
+      ]
+    },
+    {
+      "title": "frosh: midnight madness",
+      "when": "posted oct 2026",
+      "role": "film / edit / volunteer",
+      "desc": "One of the most chaotic nights I’ve filmed. The poster competition reels let followers vote for a favourite, so first-years were part of the page early on.",
+      "posts": [
+        { "label": "engineers vs comp sci: capture the flag", "likes": 113, "href": "https://www.instagram.com/p/DeAs7FHNXN7/" },
+        { "label": "poster competition, part 1", "likes": 63, "href": "https://www.instagram.com/p/DeDXOLmJg3q/" },
+        { "label": "poster competition, part 2", "likes": 160, "href": "https://www.instagram.com/p/DeDYXw3pUQb/" }
+      ]
+    },
+    {
+      "title": "frosh freshman kickoff",
+      "when": "posted sep 2026",
+      "role": "concept / film / edit",
+      "desc": "A promo to welcome incoming first-year ENSC students and introduce them to the society before Frosh Week.",
+      "posts": [
+        { "label": "kickoff promo", "likes": 432, "href": "https://www.instagram.com/p/DdNjTTGMH3s/" }
+      ]
+    },
+    {
+      "title": "annual summer bbq",
+      "when": "posted jul 2026",
+      "role": "concept / film / edit / volunteer",
+      "desc": "One of my first ESSS promos: a short skit that leads with a joke and saves the date, time and place for second. I also helped run activities on the day.",
+      "posts": [
+        { "label": "bbq promo", "likes": 109, "href": "https://www.instagram.com/p/Dadh8L3Nk2m/" }
+      ]
+    }
+  ]
+}
