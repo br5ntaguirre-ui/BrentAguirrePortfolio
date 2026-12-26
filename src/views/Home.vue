@@ -26,21 +26,30 @@
       </div>
       <div class="about-grid">
         <p class="editorial rv">
-          I'm Brent Aguirre, an engineering student passionate about creating digital experiences
-          that matter. My journey spans from building robust technical solutions to crafting
-          compelling digital narratives.
+          I'm Brent. I started Engineering Science at Simon Fraser University in 2025, in the
+          systems engineering option of the Bachelor of Applied Science, and I expect to graduate
+          in 2029 or 2030.
         </p>
         <p class="editorial rv" style="--rvd:130ms">
-          Beyond the code, I've built a strong presence in social media content creation—managing
-          campaigns for student societies and personal projects that have reached and inspired
-          thousands. I believe in the power of combining technical excellence with creative vision
-          to build something truly impactful.
+          I work on the wire jumper factory, a machine that prepares jumper wires for SFU's
+          engineering labs. As Spirit Director of the Engineering Science Student Society, I film,
+          interview, edit and help run events.
         </p>
       </div>
       <figure class="about-band rv" style="--rvd:200ms;margin-left:auto;margin-right:auto">
         <img src="/images/rain-glass.jpg" alt="rain droplets on glass, city lights in bokeh" />
         <span class="cap">signal through glass — 10:30pm</span>
       </figure>
+    </section>
+
+    <section class="achievements wrap" aria-labelledby="skillsTitle">
+      <h2 id="skillsTitle" class="display text-chrome rv">skills</h2>
+      <ul>
+        <li v-for="item in skills" :key="item.when" class="rv">
+          <span class="label">{{ item.when }}</span>
+          <span>{{ item.text }}</span>
+        </li>
+      </ul>
     </section>
 
     <section class="achievements wrap" aria-labelledby="achTitle">
@@ -60,8 +69,18 @@
 import { ref } from 'vue'
 import { usePageEffects } from '@/composables/usePageEffects'
 
+const skills = [
+  { when: 'design', text: 'SolidWorks, Fusion' },
+  { when: 'lab', text: 'Oscilloscopes and other electronics lab equipment' },
+  { when: 'media', text: 'Filming, interviewing, video and photo editing' }
+]
+
 const achievements = [
-  { when: '2026', text: 'ESSEF project funding, $550, awarded to the wire jumper factory team' },
+  { when: 'scholarship', text: 'C.W. Mackenzie Fund scholarship, $500' },
+  {
+    when: 'award',
+    text: 'Engineering Science Undergraduate Student Project Award (ESSEF), received twice with the wire jumper factory team'
+  },
   {
     when: 'press',
     text: 'Wire jumper factory featured in STEM Pioneers magazine, issue 2',

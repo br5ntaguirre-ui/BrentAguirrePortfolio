@@ -4,7 +4,7 @@
     "featured": true,
     "index": "project 001 — wire jumper factory",
     "title": "wire jumper factory",
-    "role": "hardware, software team",
+    "role": "media, testing, hardware support, cad",
     "tileDesc": "Automates cutting and preparing jumper wires for engineering lab prep.",
     "featuredDesc": "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
     "thumb": "/images/jumper-01.jpg",
@@ -13,19 +13,35 @@
       "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
       "The project started as a way to give something back to the school. The engineering labs at SFU go through an enormous number of jumper wires every semester, and preparing them by hand is slow, repetitive work. We wanted a machine that could take that job over completely, so lab prep no longer depends on someone standing at a bench with a pair of strippers.",
       "We kept the build resourceful. The motion system was recycled from an old Prusa i3 3D printer, and the frame came together from unused aluminum extrusions and screws we found around the SFU workshop. Nearly every custom part — the spool holder, the wire feed, the cutting carriage — was modelled in CAD and 3D printed in-house, which meant a part that failed in the morning could be redesigned and back on the machine by the afternoon.",
-      "In 2026 the team received $550 in ESSEF project funding to keep developing the machine.",
+      "My part was media, testing, hardware support and some CAD. I edit the project’s photos and video, help test the machine, and handled the filament sensor design in Fusion.",
+      "Stripping was one of the hardest parts to get right, so we changed the design to use V-shaped blades. The feed motors also needed more strength to push the wire, so we fitted them with gearboxes. Much of the rest was tracking down software problems, and remeasuring parts and correcting them in Fusion.",
+      "The rebuilt machine finishes a wire in about 10 to 12 seconds, to within half a millimetre. It has cut more than 2,000 wires for one term of ENSC 120 lab kits.",
+      "The team received the Engineering Science Undergraduate Student Project Award (ESSEF) twice to keep developing the machine.",
       "The project was featured in EIM Technology’s STEM Pioneers magazine — issue 2, pages 21–23."
     ],
     "links": [
+      {
+        "label": "visit the jumper factory site →",
+        "href": "https://jumperfactory.ca/"
+      },
       {
         "label": "read the feature — stem pioneers, issue 2 →",
         "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/"
       }
     ],
     "slides": [
-      { "src": "/images/jumper-01.jpg", "cap": "fig. 01 — early prototype of the wire jumper factory" },
-      { "src": "/images/jumper-02.jpg", "cap": "fig. 02 — wiring the control electronics at the bench" },
-      { "src": "/images/jumper-03.jpg", "cap": "fig. 03 — mid-build: frame, drivers and test wiring" }
+      {
+        "src": "/images/jumper-01.jpg",
+        "cap": "fig. 01 — early prototype of the wire jumper factory"
+      },
+      {
+        "src": "/images/jumper-02.jpg",
+        "cap": "fig. 02 — wiring the control electronics at the bench"
+      },
+      {
+        "src": "/images/jumper-03.jpg",
+        "cap": "fig. 03 — mid-build: frame, drivers and test wiring"
+      }
     ]
   },
   {
