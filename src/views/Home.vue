@@ -61,11 +61,6 @@ import { ref } from 'vue'
 import { usePageEffects } from '@/composables/usePageEffects'
 
 const achievements = [
-  {
-    when: 'nov 2026',
-    text: 'Right-hand rule reel for the ESSS passed 177K likes',
-    href: 'https://www.instagram.com/p/DfXivBeMmZ9/'
-  },
   { when: '2026', text: 'ESSEF project funding, $550, awarded to the wire jumper factory team' },
   {
     when: 'press',
