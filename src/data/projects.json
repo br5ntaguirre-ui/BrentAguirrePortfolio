@@ -13,6 +13,7 @@
       "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
       "The project started as a way to give something back to the school. The engineering labs at SFU go through an enormous number of jumper wires every semester, and preparing them by hand is slow, repetitive work. We wanted a machine that could take that job over completely, so lab prep no longer depends on someone standing at a bench with a pair of strippers.",
       "We kept the build resourceful. The motion system was recycled from an old Prusa i3 3D printer, and the frame came together from unused aluminum extrusions and screws we found around the SFU workshop. Nearly every custom part — the spool holder, the wire feed, the cutting carriage — was modelled in CAD and 3D printed in-house, which meant a part that failed in the morning could be redesigned and back on the machine by the afternoon.",
+      "In 2026 the team received $550 in ESSEF project funding to keep developing the machine.",
       "The project was featured in EIM Technology’s STEM Pioneers magazine — issue 2, pages 21–23."
     ],
     "links": [

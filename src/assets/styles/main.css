@@ -247,6 +247,14 @@ main{padding-top:3.4rem}
   position:absolute;left:14px;bottom:10px;font-family:'IBM Plex Mono',monospace;
   font-size:11px;letter-spacing:.09em;color:var(--ghost-dim);text-transform:lowercase;
 }
+.achievements{position:relative;z-index:2;padding-bottom:clamp(4rem,9vw,6.5rem)}
+.achievements .display{line-height:1.2;margin-bottom:1.4rem}
+.achievements ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.achievements li{display:flex;flex-wrap:wrap;gap:.1rem 1.8rem;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+.achievements .label{flex:0 0 7rem;line-height:24px}
+.achievements li>:last-child{flex:1 1 16rem}
+.achievements a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hairline);text-underline-offset:4px}
+.achievements a:hover{color:var(--aqua-deep)}
 @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
 
 /* ================================================================

@@ -42,12 +42,37 @@
         <span class="cap">signal through glass — 10:30pm</span>
       </figure>
     </section>
+
+    <section class="achievements wrap" aria-labelledby="achTitle">
+      <h2 id="achTitle" class="display text-chrome rv">achievements</h2>
+      <ul>
+        <li v-for="item in achievements" :key="item.text" class="rv">
+          <span class="label">{{ item.when }}</span>
+          <a v-if="item.href" :href="item.href" target="_blank" rel="noopener noreferrer">{{ item.text }} ↗</a>
+          <span v-else>{{ item.text }}</span>
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
 import { usePageEffects } from '@/composables/usePageEffects'
+
+const achievements = [
+  {
+    when: 'nov 2026',
+    text: 'Right-hand rule reel for the ESSS passed 177K likes',
+    href: 'https://www.instagram.com/p/DfXivBeMmZ9/'
+  },
+  { when: '2026', text: 'ESSEF project funding, $550, awarded to the wire jumper factory team' },
+  {
+    when: 'press',
+    text: 'Wire jumper factory featured in STEM Pioneers magazine, issue 2',
+    href: 'https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/'
+  }
+]
 
 const root = ref<HTMLElement | null>(null)
 usePageEffects(root)
