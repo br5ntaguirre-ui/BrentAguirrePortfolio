@@ -62,6 +62,13 @@
         </li>
       </ul>
     </section>
+
+    <section class="achievements wrap" aria-labelledby="outsideTitle">
+      <h2 id="outsideTitle" class="display text-chrome rv">outside school</h2>
+      <p class="rv">
+        I like volleyball, music, making art and hiking. My favourite hike was to Garibaldi Lake.
+      </p>
+    </section>
   </div>
 </template>
 

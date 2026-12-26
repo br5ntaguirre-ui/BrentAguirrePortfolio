@@ -17,8 +17,8 @@
         </div>
       </div>
       <p class="kbt-desc rv" style="--rvd:150ms">
-        My own account on Instagram. These two reels were collaborations between @1030kbt and
-        @sfuengineers.
+        I document my life as an engineering student here. I started the account in my first year
+        of engineering. These two reels were collaborations with @sfuengineers.
       </p>
 
       <div class="kbt-sub"><h2 class="label rv">collab reels</h2></div>
