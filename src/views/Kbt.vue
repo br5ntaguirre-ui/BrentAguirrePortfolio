@@ -46,13 +46,40 @@
         <a class="plat-pill" href="https://www.amazon.ca/shop/1030kbt?tag=1030kbt-20" target="_blank" rel="sponsored noopener">my amazon storefront<span class="streak"></span></a>
       </div>
       <p class="kbt-disclosure">The storefront is an affiliate link. As an Amazon Associate I earn from qualifying purchases.</p>
+
+      <section class="partners rv" aria-labelledby="partnersTitle">
+        <h2 id="partnersTitle" class="display">partners</h2>
+        <ul v-if="partners.length">
+          <li v-for="partner in partners" :key="partner.name">
+            <a :href="partner.href" target="_blank" rel="sponsored noopener">{{ partner.name }} ↗</a>
+            <span>{{ partner.what }}</span>
+          </li>
+        </ul>
+        <p v-else>
+          No brand partners yet. If your brand would fit @1030kbt, I'd like to hear from you.
+        </p>
+        <button type="button" class="btn-ink" @click="open">ask about a partnership →</button>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useContactDialog } from '@/composables/useContactDialog'
 import { usePageEffects } from '@/composables/usePageEffects'
+
+interface Partner {
+  name: string
+  what: string
+  href: string
+}
+
+// Add a partner here once an agreement is confirmed, e.g.
+// { name: 'Brand', what: 'What we make together', href: 'https://…' }
+const partners: Partner[] = []
+
+const { open } = useContactDialog()
 
 const reels = [
   {

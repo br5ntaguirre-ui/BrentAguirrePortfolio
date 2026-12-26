@@ -525,6 +525,14 @@ main{padding-top:3.4rem}
   background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,.06) 60%);pointer-events:none}
 @media (max-width:520px){.kbt-grid{grid-template-columns:1fr}}
 
+.partners{margin-top:clamp(2.6rem,6vw,4rem);max-width:56ch}
+.partners .display{line-height:1.2}
+.partners p,.partners li{font-size:15px;line-height:1.65;color:var(--mono-600)}
+.partners p{margin:.6rem 0 1.2rem}
+.partners ul{list-style:none;margin:.9rem 0 1.4rem;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.partners li{display:flex;flex-wrap:wrap;gap:.1rem 1rem}
+.partners li a{color:var(--mono-900);text-decoration:underline;text-underline-offset:4px}
+
 /* ============ footer (consistent) ============ */
 .foot{border-top:1px solid var(--hairline);background:var(--paper)}
 .foot-inner{
