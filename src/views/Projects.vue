@@ -89,10 +89,6 @@
             <p class="card-desc">{{ project.tileDesc }}</p>
             <span class="t-open">view detail →</span>
           </button>
-          <div class="tile tile--slot rv" style="--rvd:220ms" aria-hidden="true">
-            <span class="plus">+</span>
-            <span class="label">future project slot — add via one json file</span>
-          </div>
         </div>
       </div>
 

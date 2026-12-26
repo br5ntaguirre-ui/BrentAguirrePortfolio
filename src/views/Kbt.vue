@@ -12,33 +12,32 @@
         <h2 class="display rv" style="--rvd:100ms">@1030kbt</h2>
       </div>
       <p class="kbt-desc rv" style="--rvd:150ms">
-        Your account description goes here — replace this with how you'd describe @1030kbt in your
-        own words.
+        My own account on Instagram. These two reels were collaborations between @1030kbt and
+        @sfuengineers.
       </p>
 
-      <div class="kbt-sub"><span class="label rv">recent posts</span></div>
+      <div class="kbt-sub"><h2 class="label rv">collab reels</h2></div>
       <div class="kbt-grid">
         <a
-          v-for="(post, n) in posts"
-          :key="n"
+          v-for="(reel, n) in reels"
+          :key="reel.href"
           class="kbt-card gloss rv"
-          :style="{ '--rvd': `${post.delay}ms` }"
-          href="https://instagram.com/1030kbt"
+          :style="{ '--rvd': `${n * 110}ms` }"
+          :href="reel.href"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div class="card-img"><img :src="post.src" :alt="`Recent post ${n + 1}`" /></div>
-          <h3 class="card-title">recent post {{ String(n + 1).padStart(2, '0') }}</h3>
-          <p class="card-desc">placeholder — swap for your latest post</p>
+          <span class="kbt-num">{{ reel.likes }}</span>
+          <span class="label">likes · {{ reel.comments }} comments</span>
+          <h3 class="card-title">{{ reel.title }}</h3>
+          <p class="card-desc">{{ reel.desc }}</p>
+          <span class="label kbt-open">watch on instagram ↗</span>
         </a>
       </div>
+      <p class="label" style="margin-top:1.2rem">likes and comments as of dec 19, 2026</p>
 
-      <div class="kbt-sub" style="margin-top:clamp(2rem,4.5vw,3rem)"><span class="label rv">other platforms</span></div>
       <div class="platforms rv">
-        <a class="plat-pill" href="https://instagram.com/1030kbt" target="_blank" rel="noopener noreferrer">instagram<span class="streak"></span></a>
-        <a class="plat-pill" href="https://youtube.com/@yourusername" target="_blank" rel="noopener noreferrer">youtube<span class="streak"></span></a>
-        <a class="plat-pill" href="https://tiktok.com/@yourusername" target="_blank" rel="noopener noreferrer">tiktok<span class="streak"></span></a>
-        <a class="plat-pill" href="https://facebook.com/yourusername" target="_blank" rel="noopener noreferrer">facebook<span class="streak"></span></a>
+        <a class="plat-pill" href="https://instagram.com/1030kbt" target="_blank" rel="noopener noreferrer">follow @1030kbt on instagram<span class="streak"></span></a>
       </div>
     </div>
   </div>
@@ -48,13 +47,21 @@
 import { ref } from 'vue'
 import { usePageEffects } from '@/composables/usePageEffects'
 
-const posts = [
-  { src: '/images/kbt-post-01.jpg', delay: 0 },
-  { src: '/images/rain-glass.jpg', delay: 110 },
-  { src: '/images/kbt-post-03.jpg', delay: 220 },
-  { src: '/images/kbt-post-04.jpg', delay: 160 },
-  { src: '/images/city-night.jpg', delay: 270 },
-  { src: '/images/kbt-post-06.jpg', delay: 330 }
+const reels = [
+  {
+    title: 'the right-hand rule reel',
+    desc: 'Doing the right-hand rule during a physics exam.',
+    likes: '177.6K',
+    comments: 305,
+    href: 'https://www.instagram.com/p/DfXivBeMmZ9/'
+  },
+  {
+    title: 'frosh freshman kickoff',
+    desc: 'A promo welcoming first-year engineering science students.',
+    likes: '432',
+    comments: 23,
+    href: 'https://www.instagram.com/p/DdNjTTGMH3s/'
+  }
 ]
 
 const root = ref<HTMLElement | null>(null)

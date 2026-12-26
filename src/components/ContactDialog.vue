@@ -22,14 +22,10 @@
         <span class="label">• 002 — get in touch</span>
         <h2 class="display" id="cdTitle">let's talk</h2>
         <p class="cd-intro">
-          Have a question, idea, or just want to say hello? Fill out the form below and I'll get
-          back to you as soon as possible.
+          Have a question, idea, or just want to say hello? Write it below and
+          send it from your own email app.
         </p>
         <form novalidate @submit.prevent="onSubmit">
-          <div class="cd-field">
-            <label for="cdEmail">email</label>
-            <input id="cdEmail" v-model="email" name="email" type="email" placeholder="your@email.com" required />
-          </div>
           <div class="cd-field">
             <label for="cdMessage">message</label>
             <textarea
@@ -37,19 +33,22 @@
               v-model="message"
               name="message"
               rows="5"
-              placeholder="What's on your mind? (No character limit, but keep it real)"
+              placeholder="What's on your mind?"
               required
             ></textarea>
           </div>
           <div class="cd-actions">
-            <button type="submit" class="btn-ink" :disabled="sending">{{ submitLabel }}</button>
+            <button type="submit" class="btn-ink">open in your email app →</button>
           </div>
-          <p v-show="sent" class="cd-success">Thanks for reaching out! I'll get back to you soon.</p>
+          <p v-show="opened" class="cd-hint" role="status">
+            Your message isn't sent until you press send in your email app. If nothing opened,
+            email me at the address below.
+          </p>
         </form>
         <div class="cd-alt">
           <span class="cd-alt-sep">Or reach out to me on:</span>
           <div class="cd-alt-links">
-            <a href="mailto:br5ntaguirre@gmail.com">br5ntaguirre@gmail.com</a>
+            <a :href="`mailto:${ADDRESS}`">{{ ADDRESS }}</a>
             <a href="https://www.linkedin.com/in/brent-aguirre-84153b336/" target="_blank" rel="noopener">linkedin ↗</a>
           </div>
         </div>
@@ -62,14 +61,13 @@
 import { ref, watch } from 'vue'
 import { useContactDialog } from '@/composables/useContactDialog'
 
+const ADDRESS = 'br5ntaguirre@gmail.com'
+
 const { isOpen, close } = useContactDialog()
 
 const dialogEl = ref<HTMLDialogElement | null>(null)
-const email = ref('')
 const message = ref('')
-const sending = ref(false)
-const sent = ref(false)
-const submitLabel = ref('send message →')
+const opened = ref(false)
 
 watch(isOpen, (open) => {
   if (open) dialogEl.value?.showModal()
@@ -77,6 +75,7 @@ watch(isOpen, (open) => {
 })
 
 function onClose() {
+  opened.value = false
   isOpen.value = false
 }
 
@@ -84,24 +83,14 @@ function onBackdropClick(e: MouseEvent) {
   if (e.target === dialogEl.value) close()
 }
 
-// Simulated submit — swap this for a real endpoint (e.g. a Cloudflare
-// Pages Function or Formspree) when the form goes live.
+// There is no mail server behind this static site, so the form hands the
+// message to the visitor's own email app instead of pretending to send it.
 function onSubmit(e: Event) {
   const form = e.target as HTMLFormElement
-  if (form.reportValidity && !form.reportValidity()) return
-  sending.value = true
-  submitLabel.value = 'sending...'
-  setTimeout(() => {
-    submitLabel.value = '✓ sent!'
-    sent.value = true
-    setTimeout(() => {
-      email.value = ''
-      message.value = ''
-      sending.value = false
-      sent.value = false
-      submitLabel.value = 'send message →'
-      close()
-    }, 3000)
-  }, 1000)
+  if (!form.reportValidity()) return
+  const subject = encodeURIComponent('Hello from your portfolio')
+  const body = encodeURIComponent(message.value)
+  window.location.href = `mailto:${ADDRESS}?subject=${subject}&body=${body}`
+  opened.value = true
 }
 </script>
