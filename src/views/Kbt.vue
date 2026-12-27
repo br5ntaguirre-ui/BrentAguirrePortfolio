@@ -36,19 +36,6 @@
         <p class="m">counted {{ kbt.totals.countedOn }}</p>
       </PageSection>
 
-      <PageSection title="collab reels">
-        <article v-for="reel in kbt.reels" :key="reel.href" class="e">
-          <p class="m"><b class="num">{{ reel.likes }}</b> likes, {{ reel.comments }} comments</p>
-          <div class="b">
-            <h3>{{ reel.title }}</h3>
-            <p class="r">collab with @sfuengineers</p>
-            <p>{{ reel.desc }}</p>
-            <LinkRow :links="[{ label: 'Watch on Instagram', href: reel.href }]" />
-          </div>
-        </article>
-        <p class="m">likes and comments as of {{ kbt.countedOn }}</p>
-      </PageSection>
-
       <PageSection title="what I film with">
         <div class="text">
           <p>
@@ -79,7 +66,6 @@
 </template>
 
 <script setup lang="ts">
-import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import kbt from '@/data/kbt.json'

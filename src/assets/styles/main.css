@@ -80,7 +80,6 @@ main{display:flex;flex-direction:column;gap:56px;padding:0 var(--pad)}
 /* an entry: date, then what it was, then optional links */
 .e{display:grid;gap:4px 28px}
 .b{display:flex;flex-direction:column;gap:6px}
-.c .m .num{display:block;color:var(--hi);font-size:26px;line-height:1.1;font-weight:500;letter-spacing:-.04em;font-stretch:125%}
 .posts{display:flex;flex-direction:column;gap:4px;font-size:15px}
 .posts span{color:var(--soft);font-size:14px;white-space:nowrap}
 dl{display:flex;flex-direction:column;gap:12px}
