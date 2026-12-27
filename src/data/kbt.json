@@ -1,6 +1,22 @@
 {
   "countedOn": "dec 19, 2026",
-  "totals": [],
+  "totals": {
+    "countedOn": "dec 27, 2026",
+    "stats": [
+      {
+        "value": "33.5K",
+        "label": "followers on Instagram and TikTok"
+      },
+      {
+        "value": "700K+",
+        "label": "likes on Instagram and TikTok"
+      },
+      {
+        "value": "71",
+        "label": "posts on Instagram"
+      }
+    ]
+  },
   "reels": [
     {
       "title": "the right-hand rule reel",

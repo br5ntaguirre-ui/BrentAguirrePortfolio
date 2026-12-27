@@ -18,7 +18,8 @@ const router = createRouter({
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
   scrollBehavior(to) {
-    return to.hash ? { el: to.hash, top: 24 } : { top: 0 }
+    // a new tab opens at its top straight away; only jumps within a page glide
+    return to.hash ? { el: to.hash, top: 84 } : { top: 0, behavior: 'instant' }
   }
 })
 

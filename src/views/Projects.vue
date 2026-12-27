@@ -29,7 +29,7 @@
     </div>
 
     <main>
-      <template v-for="project in projects" :key="project.slug">
+      <template v-for="(project, n) in projects" :key="project.slug">
         <PageSection :id="project.slug" :title="project.title">
           <p class="r">{{ project.when }}<br />{{ project.role }}</p>
           <StatRow v-if="project.stats.length" :stats="project.stats" />
@@ -37,19 +37,26 @@
             <p v-for="para in project.body" :key="para">{{ para }}</p>
           </div>
           <LinkRow v-if="project.links.length" :links="project.links" />
-          <div v-if="project.photos.length" class="photos">
+        </PageSection>
+        <WireRun v-if="project.photos.length" :shape="1" />
+        <PageSection v-if="project.photos.length">
+          <div class="photos">
             <figure v-for="photo in project.photos" :key="photo.src">
               <img :src="photo.src" :alt="photo.alt" loading="lazy" />
               <figcaption>{{ photo.cap }}</figcaption>
             </figure>
           </div>
         </PageSection>
-        <PageSection v-for="section in project.sections" :key="section.title" class="sub" :title="section.title">
-          <div class="text">
-            <p v-for="para in section.body" :key="para">{{ para }}</p>
-          </div>
-          <LinkRow v-if="section.links.length" :links="section.links" />
-        </PageSection>
+        <template v-for="(section, k) in project.sections" :key="section.title">
+          <WireRun :shape="k + 2" />
+          <PageSection class="sub" :title="section.title">
+            <div class="text">
+              <p v-for="para in section.body" :key="para">{{ para }}</p>
+            </div>
+            <LinkRow v-if="section.links.length" :links="section.links" />
+          </PageSection>
+        </template>
+        <WireRun :shape="n + 2" />
       </template>
     </main>
   </div>
@@ -60,6 +67,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
+import WireRun from '@/components/WireRun.vue'
 import projects from '@/data/projects.json'
 
 const art = ref<HTMLElement | null>(null)

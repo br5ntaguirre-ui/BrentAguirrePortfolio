@@ -21,7 +21,9 @@
               year of engineering.
             </p>
             <p class="links">
-              <a href="https://instagram.com/1030kbt" target="_blank" rel="noopener">Follow @1030kbt on Instagram</a>
+              <a href="https://instagram.com/1030kbt" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.tiktok.com/@1030kbt" target="_blank" rel="noopener">TikTok</a>
+              <a href="https://www.youtube.com/@1030kbt" target="_blank" rel="noopener">YouTube</a>
               <a href="https://www.amazon.ca/shop/1030kbt?tag=1030kbt-20" target="_blank" rel="sponsored noopener">My Amazon storefront</a>
             </p>
             <p class="fine">
@@ -32,9 +34,9 @@
         </div>
       </PageSection>
 
-      <!-- followers, likes and posts added up across every platform; hidden until kbt.json has them -->
-      <PageSection v-if="totals.length" title="all platforms">
-        <StatRow :stats="totals" />
+      <PageSection title="so far">
+        <StatRow :stats="kbt.totals.stats" />
+        <p class="m">counted {{ kbt.totals.countedOn }}</p>
       </PageSection>
 
       <PageSection title="collab reels">
@@ -70,8 +72,6 @@ import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import kbt from '@/data/kbt.json'
-
-const totals: { value: string; label: string }[] = kbt.totals
 
 interface Partner {
   name: string

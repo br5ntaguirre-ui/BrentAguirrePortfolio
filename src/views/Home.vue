@@ -5,8 +5,10 @@
         <img class="full" src="/images/art/home.jpg" alt="" />
         <svg class="flowers" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
           <g v-for="([x, y, turn, size, opacity], n) in flowers" :key="n" :transform="`translate(${x} ${y}) rotate(${turn}) scale(${size})`" :opacity="opacity">
-            <ellipse v-for="petal in 6" :key="petal" cy="-9.5" rx="3.1" ry="6" :transform="`rotate(${petal * 60})`" />
-            <circle r="2.4" />
+            <g class="turn" :style="{ animationDuration: `${36 + n * 5}s` }">
+              <ellipse v-for="petal in 6" :key="petal" cy="-9.5" rx="3.1" ry="6" :transform="`rotate(${petal * 60})`" />
+              <circle r="2.4" />
+            </g>
           </g>
         </svg>
       </div>

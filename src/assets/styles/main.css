@@ -14,7 +14,7 @@ body[data-page="contact"]{--strip:#f0b3c1;--spine:#4a1526;--ink:#24161b;--soft:#
 
 /* ============ base ============ */
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
 ul{list-style:none}
@@ -43,11 +43,13 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .site{margin-left:var(--strip-w);min-height:100vh;display:flex;flex-direction:column}
 
 /* ============ navigation and footer ============ */
-.top{position:absolute;z-index:3;top:0;right:0;padding:6px 32px}
-.top nav{display:flex;gap:0 24px}
+/* one tab bar for every page: same place, same size, same colours */
+.top{position:fixed;z-index:5;top:12px;right:20px;color:#101418}
+.top nav{position:relative;display:flex;gap:0 24px;padding:0 20px;background:#fff;border-radius:24px;box-shadow:0 1px 10px rgba(16,20,24,.12)}
 .top a{line-height:44px;font-size:15px;text-decoration:none}
-.top a:hover{text-decoration:underline;text-underline-offset:6px}
-.top a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.top a:focus-visible{outline-color:#101418;outline-offset:-4px}
+.mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
+.mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 .foot{margin-top:auto;padding:72px var(--pad) 28px;font-size:14px;color:var(--soft)}
 
 /* ============ page scaffold ============ */
@@ -58,9 +60,11 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .art>*{position:absolute;display:block}
 .art .full{inset:0;width:100%;height:100%;object-fit:cover}
 .dots{background:radial-gradient(circle,var(--dot,#fff) var(--r,1.4px),transparent calc(var(--r,1.4px) + .6px)) 0 0/var(--gap-d,10px) var(--gap-d,10px)}
+.hero .full,[data-page="contact"] .art .full{animation:settle 1.6s ease-out}
+@keyframes settle{from{transform:scale(1.05)}}
 .cap{position:relative;z-index:2}
 main{display:flex;flex-direction:column;gap:56px;padding:0 var(--pad)}
-.s{display:flex;flex-direction:column;gap:18px;scroll-margin-top:24px}
+.s{display:flex;flex-direction:column;gap:18px}
 .c{display:flex;flex-direction:column;gap:28px;container-type:inline-size}
 .c p,.lede{max-width:62ch}
 .c p,dt{color:var(--soft)}
@@ -68,6 +72,10 @@ main{display:flex;flex-direction:column;gap:56px;padding:0 var(--pad)}
 .text{display:flex;flex-direction:column;gap:14px}
 .links{display:flex;flex-wrap:wrap;gap:0 24px}
 .links a{line-height:36px;color:var(--ink)}
+
+/* sections fade up the first time they are seen */
+.s{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.s.in{opacity:1;transform:none}
 
 /* an entry: date, then what it was, then optional links */
 .e{display:grid;gap:4px 28px}
@@ -109,6 +117,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 /* stretched, not cropped, so the burn to white always lands behind the text */
 [data-page="home"] .art .full{object-fit:fill}
 .flowers{inset:0;width:100%;height:100%;fill:#fff}
+.turn{animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
 [data-page="home"] h1{font-size:clamp(40px,5.4vw,76px);font-weight:250;letter-spacing:-.045em}
 [data-page="home"] h1 span{display:block}
 [data-page="home"] h1 span:first-child{position:relative;padding-bottom:14px}
@@ -125,7 +135,6 @@ figcaption{padding-top:8px;color:var(--soft)}
 }
 
 /* ============ projects: white sleeve with blue and orange wires ============ */
-[data-page="projects"] .top nav{background:#fff;padding:0 16px;margin-right:-16px}
 [data-page="projects"] .hero{padding:470px 32px 52px var(--pad)}
 [data-page="projects"] .art{bottom:auto;height:430px;overflow:visible}
 [data-page="projects"] .art img{object-fit:cover}
@@ -134,13 +143,22 @@ figcaption{padding-top:8px;color:var(--soft)}
 .pc{right:0;top:0;width:24%;height:92%}
 .d1{--dot:#0b3f78;left:16px;top:16px;width:22%;height:27%;opacity:.55}
 .d2{--r:1.6px;--gap-d:14px;right:0;top:44%;width:23%;height:44%;opacity:.8}
-.wires{left:0;top:0;width:100%;height:112%;overflow:visible}
+.wires{left:0;top:0;width:100%;height:112%;overflow:visible;animation:feed 1.5s ease-in-out}
+@keyframes feed{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
 .wire path{stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 5px 5px rgba(10,20,40,.28))}
 .wire .copper{stroke:#e2a26a;stroke-width:4}
 .blue path{stroke:#1479d4}
 .orange path{stroke:#f58220}
 .orange.left{transform:translate(calc(var(--gap,0px) * -1),calc(var(--gap,0px) * -.35))}
 .orange.right{transform:translate(var(--gap,0px),calc(var(--gap,0px) * .35))}
+/* wires that feed in from the strip while scrolling */
+.run{position:relative;z-index:0;height:0;margin:0 -32px 0 calc(var(--pad) * -1);pointer-events:none}
+.run svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.run path{stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.run .insulation{stroke-width:7;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--p));filter:drop-shadow(0 3px 3px rgba(10,20,40,.2))}
+.run .tip{stroke:#e2a26a;stroke-width:3.5;stroke-dasharray:.02 3;stroke-dashoffset:calc(-1 * var(--p))}
+.run .blue .insulation{stroke:#1479d4}
+.run .orange .insulation{stroke:#f58220}
 [data-page="projects"] .cap{width:min(780px,64%);margin-left:auto}
 [data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);letter-spacing:-.07em}
 [data-page="projects"] .lede{position:relative;margin-top:18px;padding-top:18px;max-width:none}
@@ -149,14 +167,14 @@ figcaption{padding-top:8px;color:var(--soft)}
   content:"";position:absolute;top:0;left:-100vw;right:0;height:5px;border-radius:3px;
   background:linear-gradient(90deg,#1479d4 calc(100% - 26px),#e2a26a 0);
 }
-[data-page="projects"] main{padding:0 32px 0 var(--pad)}
+[data-page="projects"] main{gap:80px;padding:0 32px 0 var(--pad);overflow-x:clip}
+[data-page="projects"] .s{position:relative;z-index:1}
 [data-page="projects"] .s{display:grid;grid-template-columns:minmax(0,1fr) min(780px,64%);gap:18px 44px}
 [data-page="projects"] .s>h2{text-align:right}
 [data-page="projects"] .sub>h2{font-size:18px}
 [data-page="projects"] .photos figure:nth-child(1){margin-left:-120px}
 
 /* ============ esss and @1030kbt: droplets ============ */
-:is([data-page="esss"],[data-page="kbt"]) .top nav{background:rgba(255,255,255,.88);border-radius:24px;padding:0 20px;margin-top:8px}
 :is([data-page="esss"],[data-page="kbt"]) .hero{min-height:480px;padding:150px var(--pad) 0}
 :is([data-page="esss"],[data-page="kbt"]) h1{position:relative;padding-left:30px;font-size:clamp(40px,6.6vw,92px);font-weight:700;letter-spacing:-.085em}
 :is([data-page="esss"],[data-page="kbt"]) h1::before{
@@ -205,11 +223,10 @@ figcaption{padding-top:8px;color:var(--soft)}
 @media(max-width:760px){
   body{--strip-w:14px;--pad:20px}
   .strip::before,.spine{display:none}
-  .top{padding:4px 20px;left:var(--strip-w)}
-  .top nav{gap:0 clamp(10px,4vw,18px);justify-content:flex-end}
+  .top{top:8px;right:8px}
+  .top nav{gap:0 clamp(9px,3.6vw,16px);padding:0 14px}
   .top a{font-size:14px}
 
-  [data-page="home"] .top nav,[data-page="contact"] .top nav{background:rgba(255,255,255,.88);border-radius:4px;padding:0 12px;margin:4px -8px 0 auto;width:fit-content}
   [data-page="home"] .hero{padding:300px 20px 32px}
   [data-page="home"] .art{height:340px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
   [data-page="home"] .art .full{width:170%;max-width:none}
@@ -217,20 +234,20 @@ figcaption{padding-top:8px;color:var(--soft)}
   [data-page="home"] h1 span:first-child::after{left:-20px}
   [data-page="home"] h2{letter-spacing:.14em}
 
-  [data-page="projects"] .top{position:relative;left:0}
-  [data-page="projects"] .top nav{padding:0;margin:0}
   [data-page="projects"] .hero{padding:290px 20px 40px}
   [data-page="projects"] .art{height:260px}
   [data-page="projects"] .cap{width:100%}
   [data-page="projects"] h1{font-size:clamp(44px,15vw,80px)}
-  [data-page="projects"] main{padding:0 20px}
+  [data-page="projects"] main{gap:52px;padding:0 20px}
+  .run{margin:0 -20px}
+  .run .insulation{stroke-width:5}
+  .run .tip{stroke-width:2.5}
   [data-page="projects"] .s{display:flex;gap:16px}
   [data-page="projects"] .s>h2{text-align:left}
   [data-page="projects"] .photos figure:nth-child(1){margin-left:0}
   .wire path{stroke-width:6}
   .wire .copper{stroke-width:3}
 
-  :is([data-page="esss"],[data-page="kbt"]) .top nav{padding:0 12px;margin:4px -8px 0 auto;width:fit-content}
   :is([data-page="esss"],[data-page="kbt"]) .hero{min-height:360px;padding-top:84px}
   :is([data-page="esss"],[data-page="kbt"]) h1{font-size:clamp(38px,11.4vw,64px)}
 
@@ -253,6 +270,6 @@ figcaption{padding-top:8px;color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .page{animation:none}
-  .strip{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .s{opacity:1;transform:none}
 }
