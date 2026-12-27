@@ -2,6 +2,16 @@
   <header class="top">
     <nav ref="nav" aria-label="Site">
       <RouterLink v-for="tab in tabs" :key="tab.to" :to="tab.to">{{ tab.label }}</RouterLink>
+      <button type="button" class="lamp" aria-label="dark mode" title="dark mode" :aria-pressed="dark" @click="toggleDark">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <mask id="lamp-cut">
+            <path fill="#fff" d="M0 0h24v24H0z" />
+            <circle class="bite" cx="16.5" cy="8" r="7" />
+          </mask>
+          <circle class="disc" cx="12" cy="12" r="8" fill="currentColor" mask="url(#lamp-cut)" />
+          <circle class="rays" cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 7.54" />
+        </svg>
+      </button>
       <i class="mark" :class="{ ready }" :style="mark" aria-hidden="true"></i>
     </nav>
   </header>
@@ -10,6 +20,7 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { dark, toggleDark } from '@/composables/theme'
 
 const tabs = [
   { to: '/', label: 'home' },

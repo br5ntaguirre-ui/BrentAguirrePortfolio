@@ -5,12 +5,22 @@
 
 /* ============ one palette per page ============
    --strip is the side strip, --spine the name on it, --hi large numbers */
-body{--strip-w:104px;--pad:40px;--bg:#fff}
+html{--bar:#fff;--bar-ink:#101418}
+/* text sits in a centred 1180px column; --pad is the margin either side of it */
+body{--strip-w:104px;--pad:max(40px,(100vw - var(--strip-w) - 1180px)/2);--bg:#fff;--veil:255 255 255}
 body[data-page="home"]{--strip:#a3123a;--spine:#fff;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a3123a}
 body[data-page="projects"]{--strip:#f07818;--spine:#241000;--ink:#0c1420;--soft:#424c58;--rule:#0c1420;--hi:#0b62b0}
 body[data-page="esss"]{--strip:#1b75bb;--spine:#fff;--ink:#101820;--soft:#3d4d5b;--rule:#9db4c8;--hi:#1b6ba8}
 body[data-page="kbt"]{--strip:#0b0c0e;--spine:#fff;--ink:#101316;--soft:#444c54;--rule:#a5adb5;--hi:#101316}
 body[data-page="contact"]{--strip:#f0b3c1;--spine:#4a1526;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a23a5e}
+
+/* the same pages at night: the strips keep their colours */
+html.dark{--bar:#23272d;--bar-ink:#f3f4f5;color-scheme:dark}
+.dark body[data-page="home"]{--bg:#140a0e;--ink:#f6ecef;--soft:#c4b3b8;--rule:#5a4149;--hi:#ff8ba6}
+.dark body[data-page="projects"]{--bg:#0b1118;--ink:#eef3f8;--soft:#adb8c4;--rule:#eef3f8;--hi:#62b2f2}
+.dark body[data-page="esss"]{--bg:#0b141c;--ink:#edf4fa;--soft:#aebecb;--rule:#36495a;--hi:#79bff0}
+.dark body[data-page="kbt"]{--strip:#000;--bg:#15181b;--ink:#f1f3f5;--soft:#b3bac1;--rule:#454c53;--hi:#f1f3f5}
+.dark body[data-page="contact"]{--bg:#120b0f;--veil:18 11 15;--ink:#f8edf1;--soft:#cbb8bf;--rule:#5a4149;--hi:#f3a9bf}
 
 /* ============ base ============ */
 *{box-sizing:border-box;min-width:0}
@@ -44,10 +54,18 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 
 /* ============ navigation and footer ============ */
 /* one tab bar for every page: same place, same size, same colours */
-.top{position:fixed;z-index:5;top:12px;right:20px;color:#101418}
-.top nav{position:relative;display:flex;gap:0 24px;padding:0 20px;background:#fff;border-radius:24px;box-shadow:0 1px 10px rgba(16,20,24,.12)}
+.top{position:fixed;z-index:5;top:12px;right:max(20px,var(--pad));color:var(--bar-ink)}
+.top nav{position:relative;display:flex;gap:0 24px;padding:0 14px 0 20px;background:var(--bar);border-radius:24px;box-shadow:0 1px 10px rgba(16,20,24,.12)}
 .top a{line-height:44px;font-size:15px;text-decoration:none}
-.top a:focus-visible{outline-color:#101418;outline-offset:-4px}
+.top a:focus-visible{outline-color:currentColor;outline-offset:-4px}
+.lamp{flex:none;display:grid;place-items:center;width:32px;height:44px;margin-left:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.lamp:focus-visible{outline:2px solid;outline-offset:-4px}
+/* a moon by day; pressed, the bite slides off and it becomes a sun */
+.lamp circle{transform-origin:12px 12px;transition:transform .4s ease,opacity .4s ease}
+.rays{opacity:0;transform:scale(.6)}
+.dark .bite{transform:translate(10px,-10px)}
+.dark .disc{transform:scale(.62)}
+.dark .rays{opacity:1;transform:none}
 .mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 .foot{margin-top:auto;padding:72px var(--pad) 28px;font-size:14px;color:var(--soft)}
@@ -117,11 +135,13 @@ figcaption{padding-top:8px;color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ============ home: red strip, photo burning out to white ============ */
-[data-page="home"] .hero{min-height:600px;padding:176px var(--pad) 72px 52%}
+/* the name lines up with the second column below it */
+[data-page="home"] .hero{min-height:600px;padding:176px var(--pad) 72px calc(50% + 36px)}
 [data-page="home"] .art{bottom:auto;height:620px}
 /* stretched, not cropped, so the burn to white always lands behind the text */
 [data-page="home"] .art .full{object-fit:fill}
 .flowers{inset:0;width:100%;height:100%;fill:#fff}
+.dark .flowers{fill:#f3d3db}
 .turn{animation:turn 40s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
 [data-page="home"] h1{font-size:clamp(40px,5.4vw,76px);font-weight:250;letter-spacing:-.045em}
@@ -133,20 +153,23 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] h2,[data-page="contact"] h1{font-weight:300;letter-spacing:.18em}
 [data-page="home"] h2{font-size:20px}
 [data-page="home"] h3{font-weight:500}
-[data-page="home"] main{max-width:1240px;padding-top:24px}
+[data-page="home"] main{padding-top:24px}
 [data-page="home"] .col{display:flex;flex-direction:column;gap:48px}
 @media(min-width:1000px){
-  [data-page="home"] main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:72px}
+  [data-page="home"] main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
 }
 
 /* ============ projects: white sleeve with blue and orange wires ============ */
-[data-page="projects"] .hero{padding:470px 32px 52px var(--pad)}
+/* section titles get the same 200px as the other tabs, or more where the wires need the room to swing */
+[data-page="projects"]{--side:max(200px,(100vw - var(--strip-w))*.3 - var(--pad) - 36px)}
+[data-page="projects"] .hero{padding:470px var(--pad) 52px}
 [data-page="projects"] .art{bottom:auto;height:430px;overflow:visible}
 [data-page="projects"] .art img{object-fit:cover}
 .pa{left:0;top:0;width:42%;height:77%}
 .pb{left:39%;top:6.5%;width:37%;height:86%}
 .pc{right:0;top:0;width:24%;height:92%}
 .d1{--dot:#0b3f78;left:16px;top:16px;width:22%;height:27%;opacity:.55}
+.dark .d1{--dot:#8cc4f4}
 .d2{--r:1.6px;--gap-d:14px;right:0;top:44%;width:23%;height:44%;opacity:.8}
 .wires{left:0;top:0;width:100%;height:112%;overflow:visible;animation:feed 1.5s ease-in-out}
 @keyframes feed{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
@@ -157,14 +180,14 @@ figcaption{padding-top:8px;color:var(--soft)}
 .orange.left{transform:translate(calc(var(--gap,0px) * -1),calc(var(--gap,0px) * -.35))}
 .orange.right{transform:translate(var(--gap,0px),calc(var(--gap,0px) * .35))}
 /* wires that feed in from the strip while scrolling */
-.run{position:relative;z-index:0;height:0;margin:0 -32px 0 calc(var(--pad) * -1);pointer-events:none}
+.run{position:relative;z-index:0;height:0;margin:0 calc(var(--pad) * -1);pointer-events:none}
 .run svg{position:absolute;left:0;top:0;display:block;overflow:visible}
 :is(.run,.over) path{stroke-linecap:round;transition:stroke-dashoffset .2s linear}
 :is(.run,.over) .insulation{stroke-width:7;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--p));filter:drop-shadow(0 3px 3px rgba(10,20,40,.2))}
 :is(.run,.over) .tip{stroke:#e2a26a;stroke-width:3.5;stroke-dasharray:.02 3;stroke-dashoffset:calc(-1 * var(--p))}
 :is(.run,.over) .blue .insulation{stroke:#1479d4}
 :is(.run,.over) .orange .insulation{stroke:#f58220}
-[data-page="projects"] .cap{width:min(780px,64%);margin-left:auto}
+[data-page="projects"] .cap{margin-left:calc(var(--side) + 36px)}
 [data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);letter-spacing:-.07em}
 [data-page="projects"] .lede{position:relative;margin-top:18px;padding-top:18px;max-width:none}
 /* the rule under the title is a third wire, stripped at the end */
@@ -172,19 +195,17 @@ figcaption{padding-top:8px;color:var(--soft)}
   content:"";position:absolute;top:0;left:-100vw;right:0;height:5px;border-radius:3px;
   background:linear-gradient(90deg,#1479d4 calc(100% - 26px),#e2a26a 0);
 }
-[data-page="projects"] main{gap:80px;padding:0 32px 0 var(--pad);overflow-x:clip}
+[data-page="projects"] main{gap:80px;overflow-x:clip}
 [data-page="projects"] .s{position:relative;z-index:1}
-[data-page="projects"] .s{display:grid;grid-template-columns:minmax(0,1fr) min(780px,64%);gap:18px 44px}
-[data-page="projects"] .s>h2{text-align:right}
+[data-page="projects"] .s{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:18px 36px}
 [data-page="projects"] .sub>h2{font-size:18px}
-[data-page="projects"] .lead{margin-left:-120px}
 .how{display:grid;gap:24px 36px}
 .how ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;color:var(--soft)}
 .how li b{display:block;font-size:20px;line-height:1.2;font-weight:500;font-stretch:125%;letter-spacing:-.045em;color:var(--hi)}
 @container (min-width:600px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
 
 /* a build log strung along a path, set like a record sleeve */
-.path{--edge:40;position:relative;max-width:1120px;padding-bottom:20px}
+.path{position:relative;max-width:1120px;padding-bottom:20px}
 .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lines path{stroke-linecap:round}
 .over{pointer-events:none}
@@ -200,8 +221,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 .path li:nth-child(odd){margin-left:6%}
 .path li:nth-child(even){flex-direction:row-reverse;justify-content:flex-start;margin-left:38%}
 .path li:nth-child(4n){margin-left:30%}
-.sleeve{position:relative;flex:none;width:clamp(120px,14vw,168px);aspect-ratio:1;background:#fff;border:1px solid #c5ccd4}
-.sleeve::after{content:"";position:absolute;left:12px;top:12px;width:46%;height:46%;background:radial-gradient(circle,#0b3f78 1.3px,transparent 1.9px) 0 0/9px 9px;opacity:.45}
+.sleeve{position:relative;flex:none;width:clamp(120px,14vw,168px);aspect-ratio:1;background:var(--sleeve,#fff);border:1px solid var(--sleeve-edge,#c5ccd4)}
+.dark .path{--sleeve:#121b25;--sleeve-edge:#344150;--sleeve-dot:#8cc4f4}
+.sleeve::after{content:"";position:absolute;left:12px;top:12px;width:46%;height:46%;background:radial-gradient(circle,var(--sleeve-dot,#0b3f78) 1.3px,transparent 1.9px) 0 0/9px 9px;opacity:.45}
 .sleeve img{display:block;width:100%;height:100%;object-fit:cover}
 .path :is(.done,.now) .sleeve{width:clamp(180px,24vw,290px);border:0;box-shadow:0 10px 30px rgba(10,30,60,.16)}
 .path :is(.done,.now) .sleeve::after{background-image:radial-gradient(circle,#fff 1.3px,transparent 1.9px);opacity:.8}
@@ -211,28 +233,33 @@ figcaption{padding-top:8px;color:var(--soft)}
 .note h4{margin:0;font-size:24px;line-height:1.15;font-weight:500;font-stretch:125%;letter-spacing:-.05em;color:var(--ink)}
 
 /* ============ esss and @1030kbt: droplets ============ */
-:is([data-page="esss"],[data-page="kbt"]) .hero{min-height:480px;padding:150px var(--pad) 0}
+:is([data-page="esss"],[data-page="kbt"]) .hero{min-height:max(480px,(100vw - var(--strip-w) - var(--pad) + 40px)*.385);padding:max(150px,9.6vw) var(--pad) 0}
 :is([data-page="esss"],[data-page="kbt"]) h1{position:relative;padding-left:30px;font-size:clamp(40px,6.6vw,92px);font-weight:700;letter-spacing:-.085em}
 :is([data-page="esss"],[data-page="kbt"]) h1::before{
   content:"";position:absolute;left:0;top:calc(.5em - 26px);width:14px;height:52px;
   background:
-    radial-gradient(circle at 7px 7px,#fff 5.5px,#101820 6px 6.8px,transparent 7.2px),
+    radial-gradient(circle at 7px 7px,var(--bg) 5.5px,var(--ink) 6px 6.8px,transparent 7.2px),
     radial-gradient(circle at 7px 26px,#5c9bd1 6.5px,transparent 7px),
-    radial-gradient(circle at 7px 45px,#101820 6.5px,transparent 7px);
+    radial-gradient(circle at 7px 45px,var(--ink) 6.5px,transparent 7px);
 }
 :is([data-page="esss"],[data-page="kbt"]) .dots{--r:3.2px;--gap-d:20px;right:24px;top:80px;width:380px;height:220px;opacity:.5;clip-path:polygon(0 0,100% 0,100% 100%,47.4% 100%,47.4% 45.5%,0 45.5%)}
 [data-page="kbt"] .dots{--dot:#0f2740}
+.dark [data-page="kbt"] .dots{--dot:#dfe9f2}
+/* the photo moves in with the column, so the title always has the plain curve behind it */
+:is([data-page="esss"],[data-page="kbt"]) .art .full{left:calc(var(--pad) - 40px);width:calc(100% - var(--pad) + 40px);max-width:none}
 :is([data-page="esss"],[data-page="kbt"]) h2{font-weight:700;font-size:21px;letter-spacing:-.05em}
-:is([data-page="esss"],[data-page="kbt"]) main{max-width:1240px;padding-top:48px}
+:is([data-page="esss"],[data-page="kbt"]) main{padding-top:48px}
 [data-page="esss"] .site{background:linear-gradient(180deg,#fbfcfd 60%,#d3e6f5)}
 [data-page="kbt"] .site{background:linear-gradient(180deg,#fbfcfd 60%,#dfe5ea)}
+.dark [data-page="esss"] .site{background:linear-gradient(180deg,var(--bg) 60%,#122a3d)}
+.dark [data-page="kbt"] .site{background:linear-gradient(180deg,var(--bg) 60%,#23292f)}
 @media(min-width:1000px){
   :is([data-page="esss"],[data-page="kbt"]) .s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px}
 }
 
 /* ============ contact: burnt white, one screen with everything centred ============ */
 [data-page="contact"] .page{flex:1;display:flex;flex-direction:column}
-[data-page="contact"] .art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 66% 60% at 50% 50%,rgba(255,255,255,.96) 32%,rgba(255,255,255,.8) 52%,rgba(255,255,255,.36) 74%,rgba(255,255,255,0))}
+[data-page="contact"] .art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 66% 60% at 50% 50%,rgb(var(--veil)/.96) 32%,rgb(var(--veil)/.8) 52%,rgb(var(--veil)/.36) 74%,rgb(var(--veil)/0))}
 [data-page="contact"] main{position:relative;z-index:1;flex:1;align-items:center;justify-content:center;gap:0;padding:90px 32px 40px;text-align:center}
 [data-page="contact"] h1{font-size:clamp(44px,6vw,80px);font-weight:250;letter-spacing:-.045em}
 .narrow,.where,[data-page="contact"] figcaption{display:none}
@@ -244,8 +271,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 .boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .boxes a{padding:0 20px;border:1px solid;line-height:46px;font-size:15px;text-decoration:none}
 .mail a:hover{border-bottom-width:2px;padding-bottom:9px}
-.boxes a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-[data-page="contact"] .foot{position:absolute;z-index:1;bottom:0;left:0;padding-top:0;color:#fff;text-shadow:0 1px 6px rgba(20,10,20,.9)}
+.boxes a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-page="contact"] .foot{position:absolute;z-index:1;bottom:0;left:0;padding:0 40px 28px;color:#fff;text-shadow:0 1px 6px rgba(20,10,20,.9)}
 [data-page="contact"] .site{position:relative}
 
 /* ============ narrow windows ============ */
@@ -262,7 +289,8 @@ figcaption{padding-top:8px;color:var(--soft)}
   body{--strip-w:14px;--pad:20px}
   .strip::before,.spine{display:none}
   .top{top:8px;right:8px}
-  .top nav{gap:0 clamp(9px,3.6vw,16px);padding:0 14px}
+  .top nav{gap:0 clamp(7px,2.6vw,16px);padding:0 6px 0 14px}
+  .lamp{width:28px;margin-left:-4px}
   .top a{font-size:14px}
 
   [data-page="home"] .hero{padding:300px 20px 32px}
@@ -274,16 +302,12 @@ figcaption{padding-top:8px;color:var(--soft)}
 
   [data-page="projects"] .hero{padding:290px 20px 40px}
   [data-page="projects"] .art{height:260px}
-  [data-page="projects"] .cap{width:100%}
+  [data-page="projects"] .cap{margin-left:0}
   [data-page="projects"] h1{font-size:clamp(44px,15vw,80px)}
-  [data-page="projects"] main{gap:52px;padding:0 20px}
-  .run{margin:0 -20px}
+  [data-page="projects"] main{gap:52px}
   :is(.run,.over) .insulation{stroke-width:5}
   :is(.run,.over) .tip{stroke-width:2.5}
   [data-page="projects"] .s{display:flex;gap:16px}
-  [data-page="projects"] .s>h2{text-align:left}
-  [data-page="projects"] .lead{margin-left:0}
-  .path{--edge:20}
   .intro{width:auto;margin-left:0}
   .path ol{gap:40px}
   .path li,.path li:nth-child(even),.path li:is(.done,.now){flex-direction:row;gap:18px;width:auto;margin-left:0}
@@ -314,6 +338,10 @@ figcaption{padding-top:8px;color:var(--soft)}
   [data-page="contact"] .art .full{height:auto;aspect-ratio:6/5}
   [data-page="contact"] figcaption{font-style:italic}
   [data-page="contact"] .foot{position:static;padding:32px 20px 24px;color:var(--soft);text-shadow:none}
+}
+@media(max-width:350px){
+  .top nav{gap:0 5px;padding:0 4px 0 10px}
+  .top a{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -14,13 +14,14 @@
       <p class="where">SFU Burnaby<br />Engineering Science</p>
     </main>
     <figure class="art">
-      <img class="full" src="/images/art/contact.jpg" alt="Evergreens on the shore of Garibaldi Lake, reflected in turquoise water" />
+      <ArtPhoto class="full" name="contact" alt="Evergreens on the shore of Garibaldi Lake, reflected in turquoise water" />
       <figcaption>Garibaldi Lake</figcaption>
     </figure>
   </div>
 </template>
 
 <script setup lang="ts">
+import ArtPhoto from '@/components/ArtPhoto.vue'
 const emails = [
   { use: 'job opportunities', address: 'br5ntaguirre@gmail.com' },
   { use: 'sponsors and @1030kbt', address: 'kaboomtoon@gmail.com' }

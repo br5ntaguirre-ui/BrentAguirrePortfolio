@@ -2,7 +2,7 @@
   <div class="page">
     <div class="hero">
       <div class="art" aria-hidden="true">
-        <img class="full" src="/images/art/esss.jpg" alt="" />
+        <ArtPhoto class="full" name="esss" />
         <i class="dots"></i>
       </div>
       <div class="cap"><h1>esss</h1></div>
@@ -58,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import ArtPhoto from '@/components/ArtPhoto.vue'
 import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'

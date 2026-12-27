@@ -56,7 +56,8 @@ function draw() {
     const r = sleeve.getBoundingClientRect()
     return { x: r.x + r.width / 2 - box.x, y: r.y + r.height / 2 - box.y }
   })
-  const edge = parseFloat(getComputedStyle(el.value).getPropertyValue('--edge')) || 0
+  // the wires start at the side strip, however wide the margin is
+  const edge = box.x - (el.value.closest('main')?.getBoundingClientRect().x ?? box.x)
   const through = (from: number, to: number, sway = 0, lean = 0.5) => {
     let d = ''
     for (let i = from; i < to; i++) {

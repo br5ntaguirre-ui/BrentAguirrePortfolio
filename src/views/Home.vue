@@ -2,7 +2,7 @@
   <div class="page">
     <div class="hero">
       <div class="art" aria-hidden="true">
-        <img class="full" src="/images/art/home.jpg" alt="" />
+        <ArtPhoto class="full" name="home" />
         <svg class="flowers" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
           <g v-for="([x, y, turn, size, opacity], n) in flowers" :key="n" :transform="`translate(${x} ${y}) rotate(${turn}) scale(${size})`" :opacity="opacity">
             <g class="turn" :style="{ animationDuration: `${36 + n * 5}s` }">
@@ -88,6 +88,7 @@
 
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
 import projects from '@/data/projects.json'
 

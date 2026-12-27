@@ -2,9 +2,9 @@
   <div class="page">
     <div class="hero">
       <div ref="art" class="art" aria-hidden="true">
-        <img src="/images/art/projects-a.jpg" alt="" class="pa" />
-        <img src="/images/art/projects-b.jpg" alt="" class="pb" />
-        <img src="/images/art/projects-c.jpg" alt="" class="pc" />
+        <ArtPhoto name="projects-a" class="pa" />
+        <ArtPhoto name="projects-b" class="pb" />
+        <ArtPhoto name="projects-c" class="pc" />
         <i class="dots d1"></i>
         <i class="dots d2"></i>
         <!-- Two jumper wires run out of the side strip. The orange one is cut, and its ends drift apart on scroll. -->
@@ -33,7 +33,7 @@
         <PageSection :id="project.slug" :title="project.title">
           <p class="r">{{ project.when }}<br />{{ project.role }}</p>
           <StatRow v-if="project.stats.length" :stats="project.stats" />
-          <VideoClip v-if="project.clip" class="lead" v-bind="project.clip" />
+          <VideoClip v-if="project.clip" v-bind="project.clip" />
           <div class="text">
             <p v-for="para in project.body" :key="para">{{ para }}</p>
           </div>
@@ -78,6 +78,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import ArtPhoto from '@/components/ArtPhoto.vue'
 import BuildPath, { type Stop } from '@/components/BuildPath.vue'
 import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'

@@ -16,11 +16,11 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 const props = defineProps<{ shape: number }>()
 
 // Curves as [x as a share of the width, y in pixels] triples: two handles and an end point.
-// They swing wide in the empty left column and stay flat where they pass the text.
+// They swing wide at the left, below the section titles, and stay flat where they pass the text.
 type Point = [number, number]
 const shapes: { from: Point; curves: Point[] }[][] = [
   [
-    { from: [-0.02, -210], curves: [[0.1, -230], [0.24, -150], [0.17, -90], [0.1, -34], [0.02, -120], [0.12, -140], [0.24, -164], [0.25, 6], [0.42, 6], [0.62, 6], [0.78, -22], [1.02, -6]] },
+    { from: [-0.02, -98], curves: [[0.1, -108], [0.24, -76], [0.17, -46], [0.1, -18], [0.02, -60], [0.12, -70], [0.24, -82], [0.25, 6], [0.42, 6], [0.62, 6], [0.78, -22], [1.02, -6]] },
     { from: [-0.02, -60], curves: [[0.1, -60], [0.16, -8], [0.3, -14], [0.5, -22], [0.7, 24], [1.02, 14]] }
   ],
   [

@@ -2,7 +2,7 @@
   <div class="page">
     <div class="hero">
       <div class="art" aria-hidden="true">
-        <img class="full" src="/images/art/kbt.jpg" alt="" />
+        <ArtPhoto class="full" name="kbt" />
         <i class="dots"></i>
       </div>
       <div class="cap"><h1>@1030kbt</h1></div>
@@ -66,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import kbt from '@/data/kbt.json'
