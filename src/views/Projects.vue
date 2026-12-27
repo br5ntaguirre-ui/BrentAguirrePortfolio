@@ -33,30 +33,44 @@
         <PageSection :id="project.slug" :title="project.title">
           <p class="r">{{ project.when }}<br />{{ project.role }}</p>
           <StatRow v-if="project.stats.length" :stats="project.stats" />
+          <VideoClip v-if="project.clip" class="lead" v-bind="project.clip" />
           <div class="text">
             <p v-for="para in project.body" :key="para">{{ para }}</p>
           </div>
           <LinkRow v-if="project.links.length" :links="project.links" />
         </PageSection>
-        <WireRun v-if="project.photos.length" :shape="1" />
-        <PageSection v-if="project.photos.length">
-          <div class="photos">
-            <figure v-for="photo in project.photos" :key="photo.src">
-              <img :src="photo.src" :alt="photo.alt" loading="lazy" />
-              <figcaption>{{ photo.cap }}</figcaption>
-            </figure>
-          </div>
-        </PageSection>
+
         <template v-for="(section, k) in project.sections" :key="section.title">
-          <WireRun :shape="k + 2" />
+          <WireRun :shape="k + 1" />
           <PageSection class="sub" :title="section.title">
-            <div class="text">
+            <div v-if="section.steps" class="how">
+              <ol>
+                <li v-for="step in section.steps" :key="step.name"><b>{{ step.name }}</b> {{ step.text }}</li>
+              </ol>
+              <VideoClip v-if="section.clip" v-bind="section.clip" />
+            </div>
+            <div v-if="section.body.length" class="text">
               <p v-for="para in section.body" :key="para">{{ para }}</p>
             </div>
             <LinkRow v-if="section.links.length" :links="section.links" />
           </PageSection>
         </template>
-        <WireRun :shape="n + 2" />
+
+        <template v-if="project.photos.length">
+          <WireRun :shape="0" />
+          <PageSection class="sub" title="along the way">
+            <div class="photos">
+              <figure v-for="photo in project.photos" :key="photo.src">
+                <img :src="photo.src" :alt="photo.alt" loading="lazy" />
+                <figcaption>{{ photo.cap }}</figcaption>
+              </figure>
+            </div>
+            <VideoClip v-if="project.result" v-bind="project.result" />
+          </PageSection>
+        </template>
+
+        <BuildPath v-if="project.log" :log="project.log" />
+        <WireRun v-if="n < projects.length - 1" :shape="n + 2" />
       </template>
     </main>
   </div>
@@ -64,11 +78,33 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import BuildPath, { type Stop } from '@/components/BuildPath.vue'
 import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
+import VideoClip from '@/components/VideoClip.vue'
 import WireRun from '@/components/WireRun.vue'
-import projects from '@/data/projects.json'
+import projectsData from '@/data/projects.json'
+
+interface Link { label: string; href: string }
+interface Clip { src: string; poster: string; alt: string; cap: string }
+interface Project {
+  slug: string
+  title: string
+  when: string
+  role: string
+  stats: { value: string; label: string }[]
+  clip?: Clip
+  result?: Clip
+  body: string[]
+  links: Link[]
+  photos: { src: string; alt: string; cap: string }[]
+  sections: { title: string; body: string[]; links: Link[]; steps?: { name: string; text: string }[]; clip?: Clip }[]
+  // To add a stop to a build log, set its state to "done" and give it a when, image and alt.
+  log?: Stop[]
+}
+
+const projects = projectsData as Project[]
 
 const art = ref<HTMLElement | null>(null)
 let ticking = false

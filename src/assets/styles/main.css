@@ -111,6 +111,12 @@ dl>div{display:grid;gap:0 28px}
 .photos figure:nth-child(3){flex:2 1 160px;margin-top:44px}
 figcaption{padding-top:8px;color:var(--soft)}
 
+/* silent clips that play while on screen */
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e8ecef}
+.clip button{margin-left:8px;padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;line-height:28px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.clip button:focus-visible{outline:2px solid var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* ============ home: red strip, photo burning out to white ============ */
 [data-page="home"] .hero{min-height:600px;padding:176px var(--pad) 72px 52%}
 [data-page="home"] .art{bottom:auto;height:620px}
@@ -154,11 +160,11 @@ figcaption{padding-top:8px;color:var(--soft)}
 /* wires that feed in from the strip while scrolling */
 .run{position:relative;z-index:0;height:0;margin:0 -32px 0 calc(var(--pad) * -1);pointer-events:none}
 .run svg{position:absolute;left:0;top:0;display:block;overflow:visible}
-.run path{stroke-linecap:round;transition:stroke-dashoffset .2s linear}
-.run .insulation{stroke-width:7;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--p));filter:drop-shadow(0 3px 3px rgba(10,20,40,.2))}
-.run .tip{stroke:#e2a26a;stroke-width:3.5;stroke-dasharray:.02 3;stroke-dashoffset:calc(-1 * var(--p))}
-.run .blue .insulation{stroke:#1479d4}
-.run .orange .insulation{stroke:#f58220}
+:is(.run,.over) path{stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+:is(.run,.over) .insulation{stroke-width:7;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--p));filter:drop-shadow(0 3px 3px rgba(10,20,40,.2))}
+:is(.run,.over) .tip{stroke:#e2a26a;stroke-width:3.5;stroke-dasharray:.02 3;stroke-dashoffset:calc(-1 * var(--p))}
+:is(.run,.over) .blue .insulation{stroke:#1479d4}
+:is(.run,.over) .orange .insulation{stroke:#f58220}
 [data-page="projects"] .cap{width:min(780px,64%);margin-left:auto}
 [data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);letter-spacing:-.07em}
 [data-page="projects"] .lede{position:relative;margin-top:18px;padding-top:18px;max-width:none}
@@ -172,7 +178,38 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="projects"] .s{display:grid;grid-template-columns:minmax(0,1fr) min(780px,64%);gap:18px 44px}
 [data-page="projects"] .s>h2{text-align:right}
 [data-page="projects"] .sub>h2{font-size:18px}
-[data-page="projects"] .photos figure:nth-child(1){margin-left:-120px}
+[data-page="projects"] .lead{margin-left:-120px}
+.how{display:grid;gap:24px 36px}
+.how ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;color:var(--soft)}
+.how li b{display:block;font-size:20px;line-height:1.2;font-weight:500;font-stretch:125%;letter-spacing:-.045em;color:var(--hi)}
+@container (min-width:600px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+
+/* a build log strung along a path, set like a record sleeve */
+.path{--edge:40;position:relative;max-width:1120px;padding-bottom:20px}
+.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lines path{stroke-linecap:round}
+.over{pointer-events:none}
+/* the finished wires keep their bare copper ends */
+.over .insulation{stroke-dashoffset:calc(1 - .96 * var(--p))!important}
+.over .tip{stroke-dasharray:.04 3!important;stroke-dashoffset:calc(-.96 * var(--p))!important}
+.ahead{stroke:#8ea6bd;stroke-width:4;stroke-dasharray:.1 13}
+.intro{position:relative;width:min(520px,52%);margin-left:auto}
+.intro h3{font-size:clamp(38px,5.6vw,76px);line-height:1;font-weight:500;font-stretch:125%;letter-spacing:-.07em}
+.intro p{margin-top:14px;padding-top:10px;border-top:1px solid;font-size:14px;color:var(--soft)}
+.path ol{position:relative;margin:36px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:64px}
+.path li{display:flex;align-items:center;gap:28px;width:56%}
+.path li:nth-child(odd){margin-left:6%}
+.path li:nth-child(even){flex-direction:row-reverse;justify-content:flex-start;margin-left:38%}
+.path li:nth-child(4n){margin-left:30%}
+.sleeve{position:relative;flex:none;width:clamp(120px,14vw,168px);aspect-ratio:1;background:#fff;border:1px solid #c5ccd4}
+.sleeve::after{content:"";position:absolute;left:12px;top:12px;width:46%;height:46%;background:radial-gradient(circle,#0b3f78 1.3px,transparent 1.9px) 0 0/9px 9px;opacity:.45}
+.sleeve img{display:block;width:100%;height:100%;object-fit:cover}
+.path :is(.done,.now) .sleeve{width:clamp(180px,24vw,290px);border:0;box-shadow:0 10px 30px rgba(10,30,60,.16)}
+.path :is(.done,.now) .sleeve::after{background-image:radial-gradient(circle,#fff 1.3px,transparent 1.9px);opacity:.8}
+.note{flex:1;display:flex;flex-direction:column;gap:4px;color:var(--soft)}
+.note .m{font-size:14px}
+.now .note .m{color:var(--hi)}
+.note h4{margin:0;font-size:24px;line-height:1.15;font-weight:500;font-stretch:125%;letter-spacing:-.05em;color:var(--ink)}
 
 /* ============ esss and @1030kbt: droplets ============ */
 :is([data-page="esss"],[data-page="kbt"]) .hero{min-height:480px;padding:150px var(--pad) 0}
@@ -214,6 +251,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 
 /* ============ narrow windows ============ */
 @media(max-width:1000px){
+  .path li:is(.done,.now){width:78%}
+  .path li:nth-child(even):is(.done,.now){margin-left:22%}
   .mail{flex-direction:column}
   :is([data-page="esss"],[data-page="kbt"]) .hero{padding-top:96px}
   :is([data-page="esss"],[data-page="kbt"]) .dots{display:none}
@@ -240,11 +279,20 @@ figcaption{padding-top:8px;color:var(--soft)}
   [data-page="projects"] h1{font-size:clamp(44px,15vw,80px)}
   [data-page="projects"] main{gap:52px;padding:0 20px}
   .run{margin:0 -20px}
-  .run .insulation{stroke-width:5}
-  .run .tip{stroke-width:2.5}
+  :is(.run,.over) .insulation{stroke-width:5}
+  :is(.run,.over) .tip{stroke-width:2.5}
   [data-page="projects"] .s{display:flex;gap:16px}
   [data-page="projects"] .s>h2{text-align:left}
-  [data-page="projects"] .photos figure:nth-child(1){margin-left:0}
+  [data-page="projects"] .lead{margin-left:0}
+  .path{--edge:20}
+  .intro{width:auto;margin-left:0}
+  .path ol{gap:40px}
+  .path li,.path li:nth-child(even),.path li:is(.done,.now){flex-direction:row;gap:18px;width:auto;margin-left:0}
+  .path li:nth-child(even){margin-left:26px}
+  .sleeve{width:84px}
+  .path :is(.done,.now) .sleeve{width:132px}
+  .sleeve::after{left:8px;top:8px}
+  .note h4{font-size:20px}
   .wire path{stroke-width:6}
   .wire .copper{stroke-width:3}
 

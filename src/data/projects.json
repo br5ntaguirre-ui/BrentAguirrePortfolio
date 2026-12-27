@@ -43,6 +43,35 @@
     ],
     "sections": [
       {
+        "title": "how it works",
+        "body": [],
+        "links": [],
+        "steps": [
+          {
+            "name": "feed",
+            "text": "Wire comes off the spool, and geared motors push it into the machine."
+          },
+          {
+            "name": "cut",
+            "text": "Each piece is measured as it feeds, then cut to anything from 5 to 5000 mm."
+          },
+          {
+            "name": "notch",
+            "text": "The insulation is scored down to the copper near each end."
+          },
+          {
+            "name": "run",
+            "text": "It repeats that until the batch is done, and stops early if the wire runs out."
+          }
+        ],
+        "clip": {
+          "src": "/videos/jumper-carriage.mp4",
+          "poster": "/videos/jumper-carriage.jpg",
+          "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
+          "cap": "the carriage during a cut"
+        }
+      },
+      {
         "title": "my part",
         "body": [
           "My part was media, testing, hardware support and some CAD. I edit the project’s photos and video, help test the machine, and handled the filament sensor design in Fusion."
@@ -74,7 +103,19 @@
         ]
       }
     ],
-    "links": []
+    "links": [],
+    "clip": {
+      "src": "/videos/jumper-cut.mp4",
+      "poster": "/videos/jumper-cut.jpg",
+      "alt": "The finished blue and orange machine feeding white wire off a spool and cutting it",
+      "cap": "one cut cycle"
+    },
+    "result": {
+      "src": "/videos/jumper-output.mp4",
+      "poster": "/videos/jumper-output.jpg",
+      "alt": "Finished white wires dropping from the machine into a blue bin",
+      "cap": "finished wires dropping into the bin"
+    }
   },
   {
     "slug": "cnc",
@@ -84,7 +125,7 @@
     "summary": "A CNC machine built from scratch by hand.",
     "stats": [],
     "body": [
-      "A CNC machine built from scratch by hand. This build is just getting started, and photos and progress notes will land here as it takes shape."
+      "A CNC machine built from scratch by hand."
     ],
     "photos": [],
     "sections": [],
@@ -92,6 +133,34 @@
       {
         "label": "The tutorial we’re building from",
         "href": "https://www.youtube.com/watch?v=iIKaBGbAQsc"
+      }
+    ],
+    "log": [
+      {
+        "title": "the plan",
+        "state": "now",
+        "text": "We picked Mindsparx’s step-by-step guide to a full-size CNC for about €500. The build is just getting started.",
+        "image": "/images/art/cnc-plan.jpg"
+      },
+      {
+        "title": "frame",
+        "state": "next",
+        "text": "MDF sheets, aluminum angle and profile."
+      },
+      {
+        "title": "motion",
+        "state": "next",
+        "text": "Nema 23 motors, timing belts and bearings."
+      },
+      {
+        "title": "electronics",
+        "state": "next",
+        "text": "An Arduino with a CNC shield, DRV8825 drivers and a 24 V power supply."
+      },
+      {
+        "title": "first cut",
+        "state": "next",
+        "text": "Router in, then the first part."
       }
     ]
   }
