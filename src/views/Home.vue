@@ -38,7 +38,7 @@
           <article class="e">
             <p class="m">may 2026 to now</p>
             <div class="b">
-              <h3><RouterLink to="/esss">Spirit Director, Engineering Science Student Society</RouterLink></h3>
+              <h3><RouterLink to="/media#esss">Spirit Director, Engineering Science Student Society</RouterLink></h3>
               <p class="r">film, interview, edit, help run events</p>
               <p>
                 I keep students engaged between events and make the events worth showing up to. 16
@@ -78,7 +78,7 @@
         <PageSection title="outside school">
           <div class="text">
             <p>Volleyball, music, making art and hiking. My favourite hike was to Garibaldi Lake.</p>
-            <p>I document my life as an engineering student on <RouterLink to="/kbt">@1030kbt</RouterLink>.</p>
+            <p>I document my life as an engineering student on <RouterLink to="/media#kbt">@1030kbt</RouterLink>.</p>
           </div>
         </PageSection>
       </div>

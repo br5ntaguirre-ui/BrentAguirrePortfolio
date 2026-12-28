@@ -1,5 +1,5 @@
 <template>
-  <div class="page">
+  <section id="esss" class="part" data-part="esss">
     <div class="hero">
       <div class="art" aria-hidden="true">
         <ArtPhoto class="full" name="esss" />
@@ -8,7 +8,7 @@
       <div class="cap"><h1>esss</h1></div>
     </div>
 
-    <main>
+    <div class="main">
       <PageSection title="spirit director">
         <div class="with">
           <img class="logo" src="/images/esss-logo.png" alt="Engineering Science Student Society logo" />
@@ -53,8 +53,8 @@
         </article>
         <p class="m">likes and comments as of {{ esss.countedOn }}</p>
       </PageSection>
-    </main>
-  </div>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">

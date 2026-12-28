@@ -25,8 +25,7 @@ import { dark, toggleDark } from '@/composables/theme'
 const tabs = [
   { to: '/', label: 'home' },
   { to: '/projects', label: 'projects' },
-  { to: '/esss', label: 'esss' },
-  { to: '/kbt', label: '@1030kbt' },
+  { to: '/media', label: 'media' },
   { to: '/contact', label: 'contact' }
 ]
 

@@ -1,8 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '@/views/Home.vue'
 import Projects from '@/views/Projects.vue'
-import Esss from '@/views/Esss.vue'
-import Kbt from '@/views/Kbt.vue'
+import Media from '@/views/Media.vue'
 import Contact from '@/views/Contact.vue'
 
 const router = createRouter({
@@ -12,14 +11,19 @@ const router = createRouter({
     { path: '/projects', name: 'Projects', component: Projects, meta: { page: 'projects', title: 'projects' } },
     // every project is on one page now; old links to a single project jump to it
     { path: '/projects/:slug', redirect: (to) => ({ path: '/projects', hash: `#${to.params.slug}` }) },
-    { path: '/esss', name: 'Esss', component: Esss, meta: { page: 'esss', title: 'esss' } },
-    { path: '/kbt', name: 'Kbt', component: Kbt, meta: { page: 'kbt', title: '@1030kbt' } },
+    { path: '/media', name: 'Media', component: Media, meta: { page: 'media', title: 'media' } },
+    // these two used to be tabs of their own
+    { path: '/esss', redirect: { path: '/media', hash: '#esss' } },
+    { path: '/kbt', redirect: { path: '/media', hash: '#kbt' } },
     { path: '/contact', name: 'Contact', component: Contact, meta: { page: 'contact', title: 'contact' } },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
-  scrollBehavior(to) {
-    // a new tab opens at its top straight away; only jumps within a page glide
-    return to.hash ? { el: to.hash, top: 84 } : { top: 0, behavior: 'instant' }
+  scrollBehavior(to, from) {
+    // a new tab opens in place straight away; only jumps within a page glide
+    const behavior = to.path === from.path ? 'smooth' : 'instant'
+    if (!to.hash) return { top: 0, behavior: 'instant' }
+    // whole parts of the media page start at the very top; sections leave room for the tab bar
+    return { el: to.hash, top: document.querySelector(to.hash)?.matches('.part') ? 0 : 84, behavior }
   }
 })
 

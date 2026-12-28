@@ -1,5 +1,5 @@
 <template>
-  <div class="page">
+  <section id="kbt" class="part" data-part="kbt">
     <div class="hero">
       <div class="art" aria-hidden="true">
         <ArtPhoto class="full" name="kbt" />
@@ -8,7 +8,7 @@
       <div class="cap"><h1>@1030kbt</h1></div>
     </div>
 
-    <main>
+    <div class="main">
       <PageSection title="the account">
         <div class="with">
           <picture>
@@ -61,8 +61,8 @@
         </div>
         <p class="links"><a href="mailto:kaboomtoon@gmail.com">kaboomtoon@gmail.com</a></p>
       </PageSection>
-    </main>
-  </div>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
