@@ -37,16 +37,23 @@
       </PageSection>
 
       <PageSection title="what I film with">
-        <div class="text">
-          <p>
-            A <a href="https://global.canon/en/c-museum/product/dcc542.html" target="_blank" rel="noopener">Canon PowerShot A570 IS</a>.
-            The rest of what I use for videos is on
-            <a href="https://www.amazon.ca/shop/1030kbt?tag=1030kbt-20" target="_blank" rel="sponsored noopener">my Amazon storefront</a>.
-          </p>
-          <p class="fine">
-            The storefront is an affiliate link. As an Amazon Associate I earn from qualifying
-            purchases.
-          </p>
+        <div class="with">
+          <LineDrawing class="gear" name="camera" alt="Line drawing of a small point-and-shoot camera" />
+          <div class="text">
+            <p>
+              A <a href="https://global.canon/en/c-museum/product/dcc542.html" target="_blank" rel="noopener">Canon PowerShot A570 IS</a>,
+              a point-and-shoot from 2007. It has 7.1 megapixels, records 640 by 480 video and runs on
+              two AA batteries.
+            </p>
+            <p>
+              The rest of what I use for videos is on
+              <a href="https://www.amazon.ca/shop/1030kbt?tag=1030kbt-20" target="_blank" rel="sponsored noopener">my Amazon storefront</a>.
+            </p>
+            <p class="fine">
+              The storefront is an affiliate link. As an Amazon Associate I earn from qualifying
+              purchases.
+            </p>
+          </div>
         </div>
       </PageSection>
 
@@ -67,6 +74,7 @@
 
 <script setup lang="ts">
 import ArtPhoto from '@/components/ArtPhoto.vue'
+import LineDrawing from '@/components/LineDrawing.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import kbt from '@/data/kbt.json'

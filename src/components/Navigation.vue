@@ -1,7 +1,7 @@
 <template>
   <header class="top">
     <nav ref="nav" aria-label="Site">
-      <RouterLink v-for="tab in tabs" :key="tab.to" :to="tab.to">{{ tab.label }}</RouterLink>
+      <RouterLink v-for="tab in tabs" :key="tab.to" :to="tab.to" @pointerenter="fetchPhotos(tab.photos)" @focus="fetchPhotos(tab.photos)">{{ tab.label }}</RouterLink>
       <button type="button" class="lamp" aria-label="dark mode" title="dark mode" :aria-pressed="dark" @click="toggleDark">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <mask id="lamp-cut">
@@ -23,11 +23,16 @@ import { RouterLink, useRoute } from 'vue-router'
 import { dark, toggleDark } from '@/composables/theme'
 
 const tabs = [
-  { to: '/', label: 'home' },
-  { to: '/projects', label: 'projects' },
-  { to: '/media', label: 'media' },
-  { to: '/contact', label: 'contact' }
+  { to: '/', label: 'home', photos: ['home'] },
+  { to: '/projects', label: 'projects', photos: ['projects-a', 'projects-b', 'projects-c'] },
+  { to: '/media', label: 'media', photos: ['esss'] },
+  { to: '/contact', label: 'contact', photos: ['contact'] }
 ]
+
+// Pointing at a tab fetches its header photos, so they are ready by the time it opens.
+function fetchPhotos(names: string[]) {
+  for (const name of names) new Image().src = `/images/art/${name}${dark.value ? '-dark' : ''}.jpg`
+}
 
 const route = useRoute()
 const nav = ref<HTMLElement | null>(null)

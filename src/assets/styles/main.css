@@ -70,8 +70,60 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 .foot{margin-top:auto;padding:72px var(--pad) 28px;font-size:14px;color:var(--soft)}
 
+/* ============ opening the site: a wireframe draws, then each piece lands in its box ============ */
+.build{position:fixed;z-index:8;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink)}
+.build g{animation:box-out .35s ease calc(var(--at) + .3s) both}
+.build :is(rect,path){stroke:currentColor;stroke-width:1;opacity:.5;stroke-dasharray:1 2;animation:box-in .5s ease calc(var(--n) * 55ms) both}
+.build path{opacity:.22}
+@keyframes box-in{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+@keyframes box-out{to{opacity:0}}
+/* nothing moves until the wireframe has been measured */
+.building:not(.go) *{animation-play-state:paused!important}
+.building:not(.go) .s{opacity:0;transition:none}
+.building .strip{animation:land-down .5s cubic-bezier(.6,0,.2,1) .55s both}
+.building .top nav{animation:land-left .45s cubic-bezier(.6,0,.2,1) .7s both}
+.building .top :is(a,.lamp,.mark){animation:land-fade .3s ease .95s both}
+.building .top :nth-child(2){animation-delay:1.03s}
+.building .top :nth-child(3){animation-delay:1.11s}
+.building .top :nth-child(n+4){animation-delay:1.19s}
+/* `settle` stays in the list so it doesn't start over when .building goes */
+.building .page .art img{animation:land-right .6s cubic-bezier(.6,0,.2,1) .85s both,settle 1.6s ease-out .85s both}
+.building .page .art img+img{animation-delay:.96s}
+.building .page .art img+img+img{animation-delay:1.07s}
+.building .art .dots,.building .art::after{animation:land-fade .5s ease 1.2s both}
+.building .flowers>g{animation:land-fade .4s ease 1.2s both}
+.building .flowers>g:nth-child(3n){animation-delay:1.35s}
+.building .flowers>g:nth-child(3n+1){animation-delay:1.5s}
+.building .wires{animation-delay:1.1s;animation-fill-mode:both}
+.building .me{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.2s both}
+.building h1{animation:land-rise .5s ease-out 1.15s both}
+.building .lede{animation:land-rise .5s ease-out 1.3s both}
+.building :is(.mail,.boxes){animation:land-rise .5s ease-out 1.45s both}
+.building .foot{animation:land-fade .5s ease 1.7s both}
+.building .s{transition-delay:1.5s}
+@keyframes land-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes land-left{from{clip-path:inset(-14px -14px -14px 100%)}to{clip-path:inset(-14px)}}
+@keyframes land-right{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes land-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes land-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes land-fade{from{opacity:0}}
+
 /* ============ page scaffold ============ */
-.page{animation:page-in .4s ease}
+/* changing tabs: the page cross-fades and drifts towards the new tab while the strip and tab bar stay put */
+[data-move] .strip{view-transition-name:strip}
+[data-move] .top{view-transition-name:tabs}
+[data-move]::view-transition-group(tabs){z-index:2}
+[data-move]::view-transition-old(strip),[data-move]::view-transition-old(tabs){display:none}
+[data-move]::view-transition-new(strip),[data-move]::view-transition-new(tabs){animation:none}
+[data-move]{--drift:36px}
+[data-move="back"]{--drift:-36px}
+[data-move]::view-transition-old(root){animation:leave .3s ease both}
+[data-move]::view-transition-new(root){animation:arrive .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes leave{to{opacity:0;transform:translateX(calc(var(--drift) * -1))}}
+@keyframes arrive{from{opacity:0;transform:translateX(var(--drift))}}
+@supports not (view-transition-name:none){
+  .page{animation:page-in .4s ease}
+}
 @keyframes page-in{from{opacity:0}}
 .hero{position:relative;overflow-x:clip}
 .art{position:absolute;inset:0;overflow:hidden}
@@ -128,6 +180,25 @@ dl>div{display:grid;gap:0 28px}
 .photos figure:nth-child(3){flex:2 1 160px;margin-top:44px}
 figcaption{padding-top:8px;color:var(--soft)}
 
+/* a button that unfolds extra reading underneath it */
+.more button{display:flex;align-items:center;gap:14px;padding:0 20px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:15px;line-height:46px;cursor:pointer}
+.more button:hover{background:var(--ink);color:var(--bg)}
+.more button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.more i{position:relative;width:11px;height:11px}
+.more i::before,.more i::after{content:"";position:absolute;left:0;top:5px;width:11px;height:1.5px;background:currentColor;transition:transform .3s ease}
+.more i::after{transform:rotate(90deg)}
+.open i::after{transform:none}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.3,.7,.2,1),visibility .45s}
+.fold>div{overflow:hidden}
+.open .fold{grid-template-rows:1fr;visibility:visible}
+.fold .how{padding-top:28px}
+.shot img{display:block;width:100%;height:auto}
+.drawing{display:block;color:var(--ink)}
+.drawing .blue{stroke:#1479d4}
+.drawing .orange{stroke:#f58220}
+.drawing .paper{fill:var(--sleeve,var(--bg))}
+.gear{flex:none;width:132px}
+
 /* silent clips that play while on screen */
 .clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e8ecef}
 .clip button{margin-left:8px;padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;line-height:28px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -140,6 +211,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] .art{bottom:auto;height:620px}
 /* stretched, not cropped, so the burn to white always lands behind the text */
 [data-page="home"] .art .full{object-fit:fill}
+.me{position:absolute;z-index:1;left:var(--pad);bottom:0;width:min(232px,24%)}
+.me img{display:block;width:100%;height:auto}
 .flowers{inset:0;width:100%;height:100%;fill:#fff}
 .dark .flowers{fill:#f3d3db}
 .turn{animation:turn 40s linear infinite}
@@ -221,9 +294,10 @@ figcaption{padding-top:8px;color:var(--soft)}
 .path li:nth-child(odd){margin-left:6%}
 .path li:nth-child(even){flex-direction:row-reverse;justify-content:flex-start;margin-left:38%}
 .path li:nth-child(4n){margin-left:30%}
-.sleeve{position:relative;flex:none;width:clamp(120px,14vw,168px);aspect-ratio:1;background:var(--sleeve,#fff);border:1px solid var(--sleeve-edge,#c5ccd4)}
+.sleeve{position:relative;flex:none;width:clamp(150px,17vw,208px);aspect-ratio:1;background:var(--sleeve,#fff);border:1px solid var(--sleeve-edge,#c5ccd4)}
 .dark .path{--sleeve:#121b25;--sleeve-edge:#344150;--sleeve-dot:#8cc4f4}
 .sleeve::after{content:"";position:absolute;left:12px;top:12px;width:46%;height:46%;background:radial-gradient(circle,var(--sleeve-dot,#0b3f78) 1.3px,transparent 1.9px) 0 0/9px 9px;opacity:.45}
+.sleeve:has(.drawing)::after{display:none}
 .sleeve img{display:block;width:100%;height:100%;object-fit:cover}
 .path :is(.done,.now) .sleeve{width:clamp(180px,24vw,290px);border:0;box-shadow:0 10px 30px rgba(10,30,60,.16)}
 .path :is(.done,.now) .sleeve::after{background-image:radial-gradient(circle,#fff 1.3px,transparent 1.9px);opacity:.8}
@@ -294,6 +368,7 @@ figcaption{padding-top:8px;color:var(--soft)}
   .top a{font-size:14px}
 
   [data-page="home"] .hero{padding:300px 20px 32px}
+  .me{top:92px;bottom:auto;width:140px}
   [data-page="home"] .art{height:340px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
   [data-page="home"] .art .full{width:170%;max-width:none}
   [data-page="home"] h1{font-size:clamp(44px,13vw,72px)}
@@ -312,7 +387,7 @@ figcaption{padding-top:8px;color:var(--soft)}
   .path ol{gap:40px}
   .path li,.path li:nth-child(even),.path li:is(.done,.now){flex-direction:row;gap:18px;width:auto;margin-left:0}
   .path li:nth-child(even){margin-left:26px}
-  .sleeve{width:84px}
+  .sleeve{width:112px}
   .path :is(.done,.now) .sleeve{width:132px}
   .sleeve::after{left:8px;top:8px}
   .note h4{font-size:20px}

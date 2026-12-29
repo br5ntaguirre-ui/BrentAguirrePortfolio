@@ -12,6 +12,9 @@
           </g>
         </svg>
       </div>
+      <figure class="me">
+        <img src="/images/brent.jpg" alt="Brent Aguirre in the SFU lab, holding a spool of black wire" width="480" height="600" />
+      </figure>
       <div class="cap">
         <h1><span>brent</span> <span>aguirre</span></h1>
         <p class="lede">

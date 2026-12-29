@@ -9,11 +9,21 @@
     <meta property="og:title" content="Brent Aguirre — portfolio" />
     <meta property="og:description" content="Engineering projects, student society events and video work." />
     <script>
-      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark') } catch {}
+      try {
+        const root = document.documentElement
+        if (localStorage.getItem('theme') === 'dark') root.classList.add('dark')
+        // the page builds itself once each time the site is opened, not on refreshes or tab changes
+        if (!sessionStorage.getItem('opened') && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('building')
+        sessionStorage.setItem('opened', '1')
+      } catch {}
     </script>
     <title>brent aguirre — portfolio</title>
   </head>
   <body>
+    <script>
+      // the page's colours, before the app has loaded
+      document.body.dataset.page = { projects: 'projects', media: 'media', esss: 'media', kbt: 'media', contact: 'contact' }[location.pathname.split('/')[1]] || 'home'
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

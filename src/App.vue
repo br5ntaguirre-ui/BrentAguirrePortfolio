@@ -1,4 +1,5 @@
 <template>
+  <PageBuild />
   <!-- The side strip stays mounted between pages so its colour can fade from one tab to the next. -->
   <div class="strip">
     <RouterLink to="/" class="spine">brent aguirre</RouterLink>
@@ -15,6 +16,7 @@ import { computed, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import Navigation from '@/components/Navigation.vue'
 import Footer from '@/components/Footer.vue'
+import PageBuild from '@/components/PageBuild.vue'
 
 const route = useRoute()
 

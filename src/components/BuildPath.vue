@@ -6,11 +6,11 @@
     </svg>
     <div class="intro">
       <h3>build log</h3>
-      <p>Each stop gets a photo and a couple of lines once it’s done.</p>
+      <p>Drawings mark what’s still ahead. Each one gets swapped for a photo once that part is built.</p>
     </div>
     <ol>
       <li v-for="stop in log" :key="stop.title" :class="stop.state">
-        <div class="sleeve"><img v-if="stop.image" :src="stop.image" :alt="stop.alt ?? ''" loading="lazy" /></div>
+        <div class="sleeve"><img v-if="stop.image" :src="stop.image" :alt="stop.alt ?? ''" loading="lazy" /><LineDrawing v-else :name="stop.title" :alt="stop.alt ?? ''" /></div>
         <div class="note">
           <p class="m">{{ stop.when ?? labels[stop.state] }}</p>
           <h4>{{ stop.title }}</h4>
@@ -29,6 +29,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
+import LineDrawing from '@/components/LineDrawing.vue'
 
 export interface Stop {
   title: string

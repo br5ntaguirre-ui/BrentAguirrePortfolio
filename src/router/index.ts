@@ -1,4 +1,6 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { crossfade, photosReady } from '@/composables/transition'
 import Home from '@/views/Home.vue'
 import Projects from '@/views/Projects.vue'
 import Media from '@/views/Media.vue'
@@ -25,6 +27,27 @@ const router = createRouter({
     // whole parts of the media page start at the very top; sections leave room for the tab bar
     return { el: to.hash, top: document.querySelector(to.hash)?.matches('.part') ? 0 : 84, behavior }
   }
+})
+
+// Changing tabs cross-fades the page, drifting towards the tab that was picked.
+const tabs = ['home', 'projects', 'media', 'contact']
+let arrived: (() => void) | undefined
+
+router.beforeResolve((to, from) => {
+  if (!from.matched.length || to.path === from.path) return
+  const move = tabs.indexOf(to.meta.page as string) > tabs.indexOf(from.meta.page as string) ? 'next' : 'back'
+  return new Promise<void>((go) => {
+    crossfade(() => {
+      go()
+      return new Promise((done) => (arrived = done))
+    }, move)
+  })
+})
+
+router.afterEach(async () => {
+  await nextTick()
+  await photosReady(300)
+  arrived?.()
 })
 
 router.afterEach((to) => {

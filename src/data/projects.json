@@ -43,40 +43,16 @@
     ],
     "sections": [
       {
-        "title": "how it works",
-        "body": [],
-        "links": [],
-        "steps": [
-          {
-            "name": "feed",
-            "text": "Wire comes off the spool, and geared motors push it into the machine."
-          },
-          {
-            "name": "cut",
-            "text": "Each piece is measured as it feeds, then cut to anything from 5 to 5000 mm."
-          },
-          {
-            "name": "notch",
-            "text": "The insulation is scored down to the copper near each end."
-          },
-          {
-            "name": "run",
-            "text": "It repeats that until the batch is done, and stops early if the wire runs out."
-          }
-        ],
-        "clip": {
-          "src": "/videos/jumper-carriage.mp4",
-          "poster": "/videos/jumper-carriage.jpg",
-          "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
-          "cap": "the carriage during a cut"
-        }
-      },
-      {
         "title": "my part",
         "body": [
           "My part was media, testing, hardware support and some CAD. I edit the project’s photos and video, help test the machine, and handled the filament sensor design in Fusion."
         ],
-        "links": []
+        "links": [],
+        "photo": {
+          "src": "/images/jumper-team.jpg",
+          "alt": "David Yin, Bryan Ma and Brent Aguirre holding bins and a spool of jumper wire, with the machine on the bench behind them",
+          "cap": "David Yin, Bryan Ma and me with a finished batch, in the SFU lab"
+        }
       },
       {
         "title": "what was hard",
@@ -115,6 +91,40 @@
       "poster": "/videos/jumper-output.jpg",
       "alt": "Finished white wires dropping from the machine into a blue bin",
       "cap": "finished wires dropping into the bin"
+    },
+    "how": {
+      "steps": [
+        {
+          "name": "feed",
+          "text": "A geared wheel pulls wire off the spool until the tip reaches the blades."
+        },
+        {
+          "name": "check",
+          "text": "An infrared sensor makes sure there is wire. If the spool runs out, the machine stops and asks for more."
+        },
+        {
+          "name": "notch",
+          "text": "The blades close partway and score the insulation, so the end pulls off cleanly by hand."
+        },
+        {
+          "name": "measure",
+          "text": "The wheel feeds the exact length, anything from 5 to 5000 mm, and the far end is notched the same way."
+        },
+        {
+          "name": "cut",
+          "text": "The blades close all the way, the finished wire drops into the bin, and the next one starts."
+        }
+      ],
+      "clip": {
+        "src": "/videos/jumper-carriage.mp4",
+        "poster": "/videos/jumper-carriage.jpg",
+        "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
+        "cap": "the carriage during a cut"
+      },
+      "link": {
+        "label": "Read the full version",
+        "href": "https://jumperfactory.ca/docs/how-it-works/"
+      }
     }
   },
   {
@@ -145,22 +155,26 @@
       {
         "title": "frame",
         "state": "next",
-        "text": "MDF sheets, aluminum angle and profile."
+        "text": "Two sheets of 12 mm MDF, marked out with paper stencils. Then 15 m of metal angle and a short aluminum profile.",
+        "alt": "Line drawing of a CNC frame: a flat bed with a gantry across it"
       },
       {
         "title": "motion",
         "state": "next",
-        "text": "Nema 23 motors, timing belts and bearings."
+        "text": "Four Nema 23 motors turn timing belts and a lead screw. Twenty V-groove bearings keep it all on track.",
+        "alt": "Line drawing of a motor turning a toothed belt"
       },
       {
         "title": "electronics",
         "state": "next",
-        "text": "An Arduino with a CNC shield, DRV8825 drivers and a 24 V power supply."
+        "text": "An Arduino with a CNC shield and four DRV8825 drivers. A 24 V supply powers the motors.",
+        "alt": "Line drawing of a control board with four driver modules and two wires"
       },
       {
         "title": "first cut",
         "state": "next",
-        "text": "Router in, then the first part."
+        "text": "A compact router goes into the clamp. Then it cuts its first part.",
+        "alt": "Line drawing of a router bit cutting into a sheet"
       }
     ]
   }

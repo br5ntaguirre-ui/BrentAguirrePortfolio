@@ -38,21 +38,28 @@
             <p v-for="para in project.body" :key="para">{{ para }}</p>
           </div>
           <LinkRow v-if="project.links.length" :links="project.links" />
+          <MorePanel v-if="project.how" label="how it works">
+            <div class="how">
+              <ol>
+                <li v-for="step in project.how.steps" :key="step.name"><b>{{ step.name }}</b> {{ step.text }}</li>
+              </ol>
+              <VideoClip v-bind="project.how.clip" />
+            </div>
+            <LinkRow :links="[project.how.link]" />
+          </MorePanel>
         </PageSection>
 
         <template v-for="(section, k) in project.sections" :key="section.title">
           <WireRun :shape="k + 1" />
           <PageSection class="sub" :title="section.title">
-            <div v-if="section.steps" class="how">
-              <ol>
-                <li v-for="step in section.steps" :key="step.name"><b>{{ step.name }}</b> {{ step.text }}</li>
-              </ol>
-              <VideoClip v-if="section.clip" v-bind="section.clip" />
-            </div>
             <div v-if="section.body.length" class="text">
               <p v-for="para in section.body" :key="para">{{ para }}</p>
             </div>
             <LinkRow v-if="section.links.length" :links="section.links" />
+            <figure v-if="section.photo" class="shot">
+              <img :src="section.photo.src" :alt="section.photo.alt" width="1600" height="1067" loading="lazy" />
+              <figcaption>{{ section.photo.cap }}</figcaption>
+            </figure>
           </PageSection>
         </template>
 
@@ -81,6 +88,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
 import BuildPath, { type Stop } from '@/components/BuildPath.vue'
 import LinkRow from '@/components/LinkRow.vue'
+import MorePanel from '@/components/MorePanel.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import VideoClip from '@/components/VideoClip.vue'
@@ -89,6 +97,7 @@ import projectsData from '@/data/projects.json'
 
 interface Link { label: string; href: string }
 interface Clip { src: string; poster: string; alt: string; cap: string }
+interface Photo { src: string; alt: string; cap: string }
 interface Project {
   slug: string
   title: string
@@ -99,8 +108,9 @@ interface Project {
   result?: Clip
   body: string[]
   links: Link[]
-  photos: { src: string; alt: string; cap: string }[]
-  sections: { title: string; body: string[]; links: Link[]; steps?: { name: string; text: string }[]; clip?: Clip }[]
+  how?: { steps: { name: string; text: string }[]; clip: Clip; link: Link }
+  photos: Photo[]
+  sections: { title: string; body: string[]; links: Link[]; photo?: Photo }[]
   // To add a stop to a build log, set its state to "done" and give it a when, image and alt.
   log?: Stop[]
 }
