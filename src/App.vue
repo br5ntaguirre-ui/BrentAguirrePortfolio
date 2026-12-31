@@ -9,12 +9,14 @@
     <Navigation />
     <RouterView :key="pageKey" />
   </div>
+  <MusicButton />
 </template>
 
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import Navigation from '@/components/Navigation.vue'
+import MusicButton from '@/components/MusicButton.vue'
 import PageBuild from '@/components/PageBuild.vue'
 import StripIcon from '@/components/StripIcon.vue'
 

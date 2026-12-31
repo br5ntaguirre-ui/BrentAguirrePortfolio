@@ -85,6 +85,28 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 
+/* ============ music: a button in the bottom right corner that names the song for this section ============ */
+.music{
+  position:fixed;z-index:5;right:max(20px,env(safe-area-inset-right));bottom:20px;display:flex;align-items:center;gap:10px;max-width:min(320px,70vw);min-height:44px;
+  padding:6px 18px 6px 14px;border:0;border-radius:24px;background:var(--bar);color:var(--bar-ink);box-shadow:0 1px 10px rgba(16,20,24,.18);font:inherit;font-size:14px;line-height:1.3;text-align:left;cursor:pointer;
+}
+.music:focus-visible{outline:2px solid;outline-offset:-4px}
+.music svg{flex:none}
+.music path{transform-origin:center;transition:opacity .3s ease}
+.music path:not(.off){transform:scaleY(.6);opacity:.55}
+.music.on path:not(.off){opacity:1;animation:level .9s ease-in-out calc(var(--n) * -.37s) infinite alternate}
+.music.on .off{opacity:0}
+@keyframes level{from{transform:scaleY(.45)}to{transform:none}}
+.tune :is(b,i){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:500}
+.tune i{font-size:13px;font-weight:400;opacity:.75}
+.tune-enter-active,.tune-leave-active{transition:opacity .2s ease}
+.tune-enter-from,.tune-leave-to{opacity:0}
+.building .music{animation:land-fade .4s ease 1.6s both}
+[data-move] .music{view-transition-name:music}
+[data-move]::view-transition-group(music){z-index:2}
+[data-move]::view-transition-old(music){display:none}
+[data-move]::view-transition-new(music){animation:none}
+
 /* ============ opening the site: a wireframe draws, then each piece lands in its box ============ */
 .build{position:fixed;z-index:8;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink)}
 .build g{animation:box-out .35s ease calc(var(--at) + .3s) both}
