@@ -41,6 +41,7 @@
           "when": "september 2021 to june 2025",
           "title": "High school diploma, general studies",
           "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png",
           "text": "I played on the junior and senior boys volleyball teams, led in Rock Band 12, ran social media and tutored on the tech team."
         }
       ]
@@ -73,12 +74,14 @@
           "when": "high school",
           "title": "Peer IT tutor, tech team",
           "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png",
           "text": "Helped other students with their tech."
         },
         {
           "when": "high school",
           "title": "Social media manager",
           "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png",
           "text": "Helped manage the school's social media."
         }
       ]
@@ -121,12 +124,14 @@
         {
           "when": "june 2025",
           "title": "Riverside Rapids Scholarship",
-          "where": "C.W. Mackenzie Fund, $500"
+          "where": "C.W. Mackenzie Fund, $500",
+          "logo": "/images/logos/riverside.png"
         },
         {
           "when": "june 2025",
           "title": "Honour roll with distinction",
-          "where": "École Riverside Secondary School"
+          "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png"
         },
         {
           "when": "press",
