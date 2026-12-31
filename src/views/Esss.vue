@@ -25,33 +25,27 @@
       </PageSection>
 
       <PageSection title="most-liked reel">
-        <div class="with">
-          <p class="big">{{ featured.likes }}<span>likes, {{ featured.comments }} comments</span></p>
+        <div class="with top-reel">
+          <ReelEmbed :href="featured.href" :label="featured.title" lazy>
+            <a :href="featured.href" target="_blank" rel="noopener">Watch on Instagram</a>
+          </ReelEmbed>
           <div class="text">
+            <p class="big">{{ featured.likes }}<span>likes, {{ featured.comments }} comments</span></p>
             <h3>{{ featured.title }}</h3>
             <p class="r">{{ roles(featured.role) }}</p>
             <p>{{ featured.desc }}</p>
             <p>{{ featured.takeaway }}</p>
-            <LinkRow :links="[{ label: 'Watch on Instagram', href: featured.href }]" />
           </div>
         </div>
       </PageSection>
 
-      <PageSection title="events">
-        <article v-for="event in esss.events" :key="event.title" class="e">
-          <p class="m">{{ event.when }}</p>
-          <div class="b">
-            <h3>{{ event.title }}</h3>
-            <p class="r">{{ roles(event.role) }}</p>
-            <p>{{ event.desc }}</p>
-          </div>
-          <ul class="posts">
-            <li v-for="post in event.posts" :key="post.href">
-              <a :href="post.href" target="_blank" rel="noopener">{{ post.label }}</a> <span>{{ post.likes }} likes</span>
-            </li>
-          </ul>
-        </article>
-        <p class="m">likes and comments as of {{ esss.countedOn }}</p>
+      <PageSection class="across" title="events">
+        <p>Pick an event to see its reels.</p>
+        <EventGrid :events="esss.events" />
+        <p class="fine">
+          Likes and comments as of {{ esss.countedOn }}. Event photos from
+          <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>.
+        </p>
       </PageSection>
     </div>
   </section>
@@ -59,8 +53,10 @@
 
 <script setup lang="ts">
 import ArtPhoto from '@/components/ArtPhoto.vue'
+import EventGrid from '@/components/EventGrid.vue'
 import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
+import ReelEmbed from '@/components/ReelEmbed.vue'
 import StatRow from '@/components/StatRow.vue'
 import esss from '@/data/esss.json'
 

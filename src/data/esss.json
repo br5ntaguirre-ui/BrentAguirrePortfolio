@@ -20,6 +20,11 @@
       "when": "posted nov 2026",
       "role": "interview / film / edit / volunteer",
       "desc": "The theme was natural disasters: teams built structures to survive a shake table out of cardboard, wooden sticks, sponges, rubber bands and clay. I cut a compilation reel and a 2-part interview series on how teams designed theirs.",
+      "photos": [
+        { "src": "/images/events/competition-1.jpg", "alt": "Students around a table with a tower built from wooden sticks and balls" },
+        { "src": "/images/events/competition-2.jpg", "alt": "Two students wiring a small screen on a breadboard" },
+        { "src": "/images/events/competition-3.jpg", "alt": "Three students working over drawings, with a tool set on the table" }
+      ],
       "posts": [
         { "label": "compilation reel", "likes": 83, "href": "https://www.instagram.com/p/Df_M5LcNi9B/" },
         { "label": "design interviews, part 1", "likes": 76, "href": "https://www.instagram.com/p/Df_O2WXt3dr/" },
@@ -31,6 +36,8 @@
       "when": "posted nov 2026",
       "role": "volunteer (lead/run) / promote",
       "desc": "The first-ever ESSS CAD-OFF, a 1v1 speed-modelling tournament with ENSC 204 bonus marks on the line. I helped lead and run it on the floor.",
+      "photos": [],
+      "drawing": "cad",
       "posts": [
         { "label": "announcement", "likes": 49, "href": "https://www.instagram.com/p/Dfn-23DtW8I/" },
         { "label": "winners", "likes": 96, "href": "https://www.instagram.com/p/DgDYIPAFg98/" }
@@ -41,6 +48,8 @@
       "when": "posted nov 2026",
       "role": "volunteer (lead/run) / promote",
       "desc": "Participants went from their first sketch to a full assembly in one night. The recap was our highest-performing photo post of the term.",
+      "photos": [],
+      "drawing": "assembly",
       "posts": [
         { "label": "workshop recap", "likes": 180, "href": "https://www.instagram.com/p/Df09uC4lh1j/" }
       ]
@@ -50,6 +59,8 @@
       "when": "posted nov 2026",
       "role": "interview / film / edit / volunteer",
       "desc": "At this hackathon by SFU Women in Engineering and the ESSS, I asked teams one question before hacking began: “pitch me your idea.” The answers became a 3-part series.",
+      "photos": [],
+      "drawing": "pitch",
       "posts": [
         { "label": "pitch me your idea, part 1", "likes": 94, "href": "https://www.instagram.com/p/DfQRN7DSuFM/" },
         { "label": "pitch me your idea, part 2", "likes": 55, "href": "https://www.instagram.com/p/DfSgwcXvNhG/" },
@@ -61,6 +72,11 @@
       "when": "held oct 28, 2026",
       "role": "volunteer (lead/run) / promote",
       "desc": "Participants learned to design a PCB in Altium and, thanks to our sponsor PCBWay, took home the board they designed. I helped lead and run the workshop floor.",
+      "photos": [
+        { "src": "/images/events/pcb-1.jpg", "alt": "A student with a thumbs up, holding a round circuit board next to its design on a laptop" },
+        { "src": "/images/events/pcb-2.jpg", "alt": "Three students holding up bags with the boards they designed" },
+        { "src": "/images/events/pcb-3.jpg", "alt": "Students at laptops following the board layout on a big screen" }
+      ],
       "posts": [
         { "label": "workshop throwback", "likes": 110, "href": "https://www.instagram.com/p/Df9yeMxls1Z/" }
       ]
@@ -70,6 +86,9 @@
       "when": "posted oct 2026",
       "role": "film / edit / volunteer",
       "desc": "The hardest event I’ve covered. It was a long grind to make sure everything got recorded, and it took a lot of teamwork and communication. Followers voted for their favourite poster in the comments.",
+      "photos": [
+        { "src": "/images/events/midnight-madness.jpg", "alt": "A big group in black, blue and purple Frosh shirts in a long hall" }
+      ],
       "posts": [
         { "label": "engineers vs comp sci: capture the flag", "likes": 113, "href": "https://www.instagram.com/p/DeAs7FHNXN7/" },
         { "label": "poster competition, part 1", "likes": 63, "href": "https://www.instagram.com/p/DeDXOLmJg3q/" },
@@ -81,6 +100,9 @@
       "when": "posted sep 2026",
       "role": "concept / film / edit",
       "desc": "A promo to welcome incoming first-year ENSC students and introduce them to the society before Frosh Week.",
+      "photos": [
+        { "src": "/images/events/kickoff.jpg", "alt": "New students in a lecture hall during Frosh 2026, giving a thumbs up", "cap": "From Frosh 2026, the week this promo was for" }
+      ],
       "posts": [
         { "label": "kickoff promo", "likes": 432, "href": "https://www.instagram.com/p/DdNjTTGMH3s/" }
       ]
@@ -90,6 +112,9 @@
       "when": "posted jul 2026",
       "role": "concept / film / edit / volunteer",
       "desc": "One of my first ESSS promos: a short skit that leads with a joke and saves the date, time and place for second. I also helped run activities on the day.",
+      "photos": [
+        { "src": "/images/events/bbq.jpg", "alt": "People serving food on a terrace, with a box of chips on the table" }
+      ],
       "posts": [
         { "label": "bbq promo", "likes": 109, "href": "https://www.instagram.com/p/Dadh8L3Nk2m/" }
       ]
