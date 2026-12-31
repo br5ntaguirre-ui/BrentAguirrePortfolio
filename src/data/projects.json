@@ -20,58 +20,54 @@
       }
     ],
     "body": [
-      "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
-      "The project started as a way to give something back to the school. The engineering labs at SFU go through an enormous number of jumper wires every semester, and preparing them by hand is slow, repetitive work. We wanted a machine that could take that job over completely, so lab prep no longer depends on someone standing at a bench with a pair of strippers.",
-      "We kept the build resourceful. The motion system was recycled from an old Prusa i3 3D printer, and the frame came together from unused aluminum extrusions and screws we found around the SFU workshop. Nearly every custom part — the spool holder, the wire feed, the cutting carriage — was modelled in CAD and 3D printed in-house, which meant a part that failed in the morning could be redesigned and back on the machine by the afternoon."
-    ],
-    "photos": [
-      {
-        "src": "/images/jumper-01.jpg",
-        "alt": "Early prototype of the wire jumper factory on a lab bench",
-        "cap": "early prototype"
-      },
-      {
-        "src": "/images/jumper-02.jpg",
-        "alt": "Two people wiring the control electronics at the bench",
-        "cap": "wiring the control electronics"
-      },
-      {
-        "src": "/images/jumper-03.jpg",
-        "alt": "The frame, motor drivers and test wiring on the bench",
-        "cap": "mid-build: frame, drivers and test wiring"
-      }
+      "It measures, cuts and notches jumper wires on its own, so SFU’s engineering labs don’t have to prepare them by hand.",
+      "We recycled the motion system from an old Prusa i3 printer, built the frame from spare aluminum extrusions and 3D printed nearly every custom part."
     ],
     "sections": [
       {
         "title": "my part",
         "body": [
-          "My part was media, testing, hardware support and some CAD. I edit the project’s photos and video, help test the machine, and handled the filament sensor design in Fusion."
+          "I edit the photos and video, help with testing and hardware, and handled the filament sensor design in Fusion."
         ],
         "links": [],
         "photo": {
           "src": "/images/jumper-team.jpg",
           "alt": "David Yin, Bryan Ma and Brent Aguirre holding bins and a spool of jumper wire, with the machine on the bench behind them",
-          "cap": "David Yin, Bryan Ma and me with a finished batch, in the SFU lab"
+          "cap": "David Yin, Bryan Ma and me with a finished batch, in the SFU lab",
+          "width": 1600,
+          "height": 1067
         }
       },
       {
         "title": "what was hard",
         "body": [
-          "Stripping was one of the hardest parts to get right, so we changed the design to use V-shaped blades. The feed motors also needed more strength to push the wire, so we fitted them with gearboxes. Much of the rest was tracking down software problems, and remeasuring parts and correcting them in Fusion."
+          "Stripping was one of the hardest parts, so we switched to V-shaped blades. The feed motors needed gearboxes to push the wire. The rest was mostly chasing software problems and correcting parts in Fusion."
         ],
-        "links": []
+        "links": [],
+        "gallery": [
+          {
+            "size": "large",
+            "src": "/videos/jumper-carriage.mp4",
+            "poster": "/videos/jumper-carriage.jpg",
+            "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
+            "cap": "the carriage during a cut"
+          },
+          {
+            "size": "small",
+            "src": "/images/jumper-blade.jpg",
+            "width": 1220,
+            "height": 900,
+            "alt": "Close-up of the cutting head as it cuts a blue wire",
+            "cap": "the blades, up close"
+          }
+        ]
       },
       {
         "title": "recognition",
         "body": [
-          "The team received the Engineering Science Undergraduate Student Project Award (ESSEF) twice to keep developing the machine.",
-          "The project was featured in EIM Technology’s STEM Pioneers magazine, issue 2, pages 21 to 23."
+          "The team received the Engineering Science Undergraduate Student Project Award (ESSEF) twice, and EIM Technology’s STEM Pioneers magazine featured the machine in issue 2."
         ],
         "links": [
-          {
-            "label": "Visit the jumper factory site",
-            "href": "https://jumperfactory.ca/"
-          },
           {
             "label": "Read the feature",
             "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/"
@@ -80,52 +76,56 @@
       }
     ],
     "links": [],
-    "clip": {
-      "src": "/videos/jumper-cut.mp4",
-      "poster": "/videos/jumper-cut.jpg",
-      "alt": "The finished blue and orange machine feeding white wire off a spool and cutting it",
-      "cap": "one cut cycle"
+    "site": {
+      "href": "https://jumperfactory.ca/",
+      "label": "jumperfactory.ca",
+      "photo": "/images/jumper-machine.jpg"
     },
-    "result": {
-      "src": "/videos/jumper-output.mp4",
-      "poster": "/videos/jumper-output.jpg",
-      "alt": "Finished white wires dropping from the machine into a blue bin",
-      "cap": "finished wires dropping into the bin"
+    "video": {
+      "id": "xP4stNH-eFo",
+      "title": "I Spent a Year Building a Machine That Cuts Wire",
+      "poster": "/images/jumper-video.jpg"
     },
-    "how": {
-      "steps": [
-        {
-          "name": "feed",
-          "text": "A geared wheel pulls wire off the spool until the tip reaches the blades."
-        },
-        {
-          "name": "check",
-          "text": "An infrared sensor makes sure there is wire. If the spool runs out, the machine stops and asks for more."
-        },
-        {
-          "name": "notch",
-          "text": "The blades close partway and score the insulation, so the end pulls off cleanly by hand."
-        },
-        {
-          "name": "measure",
-          "text": "The wheel feeds the exact length, anything from 5 to 5000 mm, and the far end is notched the same way."
-        },
-        {
-          "name": "cut",
-          "text": "The blades close all the way, the finished wire drops into the bin, and the next one starts."
-        }
-      ],
-      "clip": {
-        "src": "/videos/jumper-carriage.mp4",
-        "poster": "/videos/jumper-carriage.jpg",
-        "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
-        "cap": "the carriage during a cut"
+    "gallery": [
+      {
+        "size": "large",
+        "src": "/images/jumper-01.jpg",
+        "width": 1154,
+        "height": 815,
+        "alt": "Early prototype of the wire jumper factory on a lab bench",
+        "cap": "early prototype"
       },
-      "link": {
-        "label": "Read the full version",
-        "href": "https://jumperfactory.ca/docs/how-it-works/"
+      {
+        "size": "small",
+        "src": "/images/jumper-midbuild.jpg",
+        "width": 960,
+        "height": 1200,
+        "alt": "The frame, motor drivers and test wiring on a crowded bench",
+        "cap": "mid-build"
+      },
+      {
+        "size": "full",
+        "src": "/videos/jumper-cut.mp4",
+        "poster": "/videos/jumper-cut.jpg",
+        "alt": "The finished blue and orange machine feeding white wire off a spool and cutting it",
+        "cap": "one cut cycle"
+      },
+      {
+        "size": "small",
+        "src": "/images/jumper-wiring.jpg",
+        "width": 960,
+        "height": 1200,
+        "alt": "Two people wiring the control electronics at the bench",
+        "cap": "wiring the electronics"
+      },
+      {
+        "size": "large",
+        "src": "/videos/jumper-output.mp4",
+        "poster": "/videos/jumper-output.jpg",
+        "alt": "Finished white wires dropping from the machine into a blue bin",
+        "cap": "finished wires, into the bin"
       }
-    }
+    ]
   },
   {
     "slug": "cnc",
@@ -137,7 +137,6 @@
     "body": [
       "A CNC machine built from scratch by hand."
     ],
-    "photos": [],
     "sections": [],
     "links": [
       {
