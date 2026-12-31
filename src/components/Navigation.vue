@@ -28,7 +28,7 @@ const tabs = [
   { to: '/', label: 'home', photos: ['home'] },
   { to: '/projects', label: 'projects', photos: ['projects-a', 'projects-b', 'projects-c'] },
   { to: '/media', label: 'media', photos: ['esss'] },
-  { to: '/contact', label: 'contact', photos: ['contact'] }
+  { to: '/contact', label: 'contact', photos: [] }
 ]
 
 // Pointing at a tab fetches its header photos, so they are ready by the time it opens.

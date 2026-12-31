@@ -7,13 +7,13 @@
    --strip is the side strip, --spine the name on it, --hi large numbers */
 html{--bar:#fff;--bar-ink:#101418}
 /* text sits in a centred 1180px column; --pad is the margin either side of it */
-body{--strip-w:104px;--pad:max(40px,(100vw - var(--strip-w) - 1180px)/2);--bg:#fff;--veil:255 255 255}
+body{--strip-w:104px;--pad:max(40px,(100vw - var(--strip-w) - 1180px)/2);--bg:#fff}
 body[data-page="home"]{--strip:#a3123a;--spine:#fff;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a3123a}
 body[data-page="projects"]{--strip:#f07818;--spine:#241000;--ink:#0c1420;--soft:#424c58;--rule:#0c1420;--hi:#0b62b0}
 :is(body[data-page="media"],[data-part="esss"]){--end:#d3e6f5;--strip:#1b75bb;--spine:#fff;--ink:#101820;--soft:#3d4d5b;--rule:#9db4c8;--hi:#1b6ba8}
 :is(body[data-strip="kbt"],[data-part="kbt"]){--end:#dfe5ea;--strip:#0b0c0e;--spine:#fff;--ink:#101316;--soft:#444c54;--rule:#a5adb5;--hi:#101316}
 :is(body[data-strip="other"],[data-part="other"]){--end:#dcefe2;--strip:#1f7a55;--spine:#fff;--ink:#0f1a15;--soft:#3e5048;--rule:#a3bfb1;--hi:#1c6e4c}
-body[data-page="contact"]{--strip:#f0b3c1;--spine:#4a1526;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a23a5e}
+body[data-page="contact"]{--strip:#fff;--spine:#0c0c0c;--ink:#0c0c0c;--soft:#444;--rule:#0c0c0c;--hi:#0c0c0c}
 
 /* the same pages at night: the strips keep their colours */
 html.dark{--bar:#23272d;--bar-ink:#f3f4f5;color-scheme:dark}
@@ -22,7 +22,7 @@ html.dark{--bar:#23272d;--bar-ink:#f3f4f5;color-scheme:dark}
 .dark :is(body[data-page="media"],[data-part="esss"]){--end:#122a3d;--bg:#0b141c;--ink:#edf4fa;--soft:#aebecb;--rule:#36495a;--hi:#79bff0}
 .dark :is(body[data-strip="kbt"],[data-part="kbt"]){--end:#23292f;--strip:#000;--bg:#15181b;--ink:#f1f3f5;--soft:#b3bac1;--rule:#454c53;--hi:#f1f3f5}
 .dark :is(body[data-strip="other"],[data-part="other"]){--end:#14332a;--bg:#0c1512;--ink:#eef6f1;--soft:#aebfb6;--rule:#35493f;--hi:#7fd3a8}
-.dark body[data-page="contact"]{--bg:#120b0f;--veil:18 11 15;--ink:#f8edf1;--soft:#cbb8bf;--rule:#5a4149;--hi:#f3a9bf}
+.dark body[data-page="contact"]{--strip:#0b0b0b;--spine:#f5f5f5;--bg:#0b0b0b;--ink:#f5f5f5;--soft:#bdbdbd;--rule:#f5f5f5;--hi:#f5f5f5}
 
 /* ============ base ============ */
 *{box-sizing:border-box;min-width:0}
@@ -140,7 +140,7 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .art>*{position:absolute;display:block}
 .art .full{inset:0;width:100%;height:100%;object-fit:cover}
 .dots{background:radial-gradient(circle,var(--dot,#fff) var(--r,1.4px),transparent calc(var(--r,1.4px) + .6px)) 0 0/var(--gap-d,10px) var(--gap-d,10px)}
-.hero .full,[data-page="contact"] .art .full{animation:settle 1.6s ease-out}
+.hero .full{animation:settle 1.6s ease-out}
 @keyframes settle{from{transform:scale(1.05)}}
 .cap{position:relative;z-index:2}
 :is(main,.main){display:flex;flex-direction:column;gap:56px;padding:0 var(--pad)}
@@ -267,7 +267,7 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] h1 span:first-child::after{content:"";position:absolute;bottom:0;left:-180px;right:0;height:1px;background:var(--ink)}
 [data-page="home"] h1 span+span{padding-top:16px;font-size:.6em;letter-spacing:.42em}
 [data-page="home"] .lede{padding-top:32px;font-size:17px}
-[data-page="home"] h2,[data-page="contact"] h1{font-weight:300;letter-spacing:.18em}
+[data-page="home"] h2{font-weight:300;letter-spacing:.18em}
 [data-page="home"] h2{font-size:20px}
 [data-page="home"] h3{font-weight:500}
 [data-page="home"] main{padding-top:24px}
@@ -428,26 +428,32 @@ html:has(.sheet[open]){overflow:hidden}
 .top-reel{gap:28px 44px;align-items:center}
 .top-reel .reel{flex:0 1 330px}
 
-/* ============ contact: burnt white, one screen with everything centred ============ */
-[data-page="contact"] .page{flex:1;display:flex;flex-direction:column}
-[data-page="contact"] .art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 66% 60% at 50% 50%,rgb(var(--veil)/.96) 32%,rgb(var(--veil)/.8) 52%,rgb(var(--veil)/.36) 74%,rgb(var(--veil)/0))}
-[data-page="contact"] main{position:relative;z-index:1;flex:1;align-items:center;justify-content:center;gap:0;padding:90px 32px 40px;text-align:center}
-[data-page="contact"] h1{font-size:clamp(44px,6vw,80px);font-weight:250;letter-spacing:-.045em}
-.narrow,.where,[data-page="contact"] figcaption{display:none}
-.mail{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 56px;padding:44px 0 32px}
-.mail li{display:flex;flex-direction:column;align-items:center;gap:4px}
-.mail span{font-size:14px;color:var(--soft)}
-.mail a{padding:4px 0 10px;border-bottom:1px solid;font-size:clamp(20px,2.1vw,28px);line-height:1.4;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
-.mail i{display:inline-block;padding-left:8px;font-size:.75em;font-style:normal}
-[data-page="contact"] .apps{justify-content:center}
-.mail a:hover{border-bottom-width:2px;padding-bottom:9px}
+/* ============ contact: black on white, the lake's trees printed in dots ============ */
+[data-page="contact"] .strip{box-shadow:inset -1px 0 var(--rule)}
 [data-page="contact"] .site{position:relative}
+[data-page="contact"] .page{flex:1;display:flex;flex-direction:column}
+[data-page="contact"] main{position:relative;z-index:1;flex:1;align-items:flex-start;justify-content:center;gap:0;padding:110px var(--pad) 92px}
+[data-page="contact"] h1{font-size:clamp(48px,6vw,86px);letter-spacing:-.075em}
+.narrow,.where{display:none}
+.trees{
+  inset:72px max(0px,calc(var(--pad) - 60px)) 4px auto;margin-block:auto;width:min(36vw,max(398px,66.3vh - 50px));aspect-ratio:118/178;
+  background:var(--ink);-webkit-mask:var(--dots) 0 0/100% 100% no-repeat;mask:var(--dots) 0 0/100% 100% no-repeat;
+}
+.building .trees{animation:land-right .6s cubic-bezier(.6,0,.2,1) .85s both}
+.mail{width:min(560px,44vw);margin-top:44px;border-top:1px solid}
+.mail li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0 14px;border-bottom:1px solid}
+.mail span{font-size:14px;color:var(--soft)}
+.mail a{font-size:clamp(20px,2.1vw,28px);line-height:1.4;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
+.mail a:hover{text-decoration:underline}
+.mail i{display:inline-block;padding-left:8px;font-size:.75em;font-style:normal}
+[data-page="contact"] .apps{padding-top:28px;gap:12px}
+[data-page="contact"] .apps a{gap:12px;padding:0 20px;border-color:currentColor;border-radius:0;line-height:46px}
+[data-page="contact"] .apps a:is(:hover,:focus-visible){border-color:transparent}
 
 /* ============ narrow windows ============ */
 @media(max-width:1000px){
   .path li:is(.done,.now){width:78%}
   .path li:nth-child(even):is(.done,.now){margin-left:22%}
-  .mail{flex-direction:column}
   .part .hero{padding-top:96px}
   .part .dots{display:none}
 }
@@ -505,19 +511,14 @@ html:has(.sheet[open]){overflow:hidden}
   .part h1{font-size:clamp(38px,11.4vw,64px)}
   [data-part="other"] h1{white-space:normal;max-width:5em}
 
-  [data-page="contact"] main{flex:none;align-items:flex-start;padding:108px 20px 44px;text-align:left}
+  [data-page="contact"] main{flex:none;padding:108px 20px 44px}
   .wide{display:none}
-  .narrow,.where,[data-page="contact"] figcaption{display:block}
-  [data-page="contact"] h1{font-size:52px}
-  .mail{flex-direction:column;justify-content:flex-start;padding:36px 0 24px}
-  .mail li{align-items:flex-start}
-  [data-page="contact"] .apps{justify-content:flex-start}
+  .narrow,.where{display:block}
+  [data-page="contact"] h1{font-size:52px;letter-spacing:-.07em}
+  .mail{width:100%;margin-top:36px}
   .where{padding-top:28px;font-size:14px;color:var(--soft)}
   [data-page="contact"] .art{position:relative;inset:auto;margin:0 20px}
-  [data-page="contact"] .art::after{display:none}
-  [data-page="contact"] .art>*{position:static}
-  [data-page="contact"] .art .full{height:auto;aspect-ratio:6/5}
-  [data-page="contact"] figcaption{font-style:italic}
+  .art .trees{position:static;width:78%;margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -527,6 +528,6 @@ html:has(.sheet[open]){overflow:hidden}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
-  .building :is(.strip,.top nav,.page .art img,.wires,.me,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
+  .building :is(.strip,.top nav,.page .art img,.trees,.wires,.me,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }

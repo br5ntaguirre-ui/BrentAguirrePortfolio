@@ -12,15 +12,14 @@
       <p class="where">SFU Burnaby<br />Engineering Science</p>
     </main>
     <figure class="art">
-      <ArtPhoto class="full" name="contact" alt="Evergreens on the shore of Garibaldi Lake, reflected in turquoise water" />
-      <figcaption>Garibaldi Lake</figcaption>
+      <!-- a one-colour picture used as a mask, so the dots follow the text colour in dark mode -->
+      <div class="trees" role="img" aria-label="Evergreens on the shore of Garibaldi Lake and their reflection, drawn in dots" style="--dots: url('/images/art/trees.png')"></div>
     </figure>
   </div>
 </template>
 
 <script setup lang="ts">
 import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
-import ArtPhoto from '@/components/ArtPhoto.vue'
 
 const emails = [
   { use: 'job opportunities', address: 'br5ntaguirre@gmail.com' },
