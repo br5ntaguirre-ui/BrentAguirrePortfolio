@@ -82,16 +82,6 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .dark .bite{transform:translate(10px,-10px)}
 .dark .disc{transform:scale(.62)}
 .dark .rays{opacity:1;transform:none}
-/* background music: the bars move while it plays, and are struck through while it is off */
-.sound path{transform-origin:center;transition:opacity .3s ease,transform .3s ease}
-.sound path:not(.off){transform:scaleY(.6);opacity:.55}
-.sound[aria-pressed="true"] path:not(.off){opacity:1;animation:level .9s ease-in-out calc(var(--n) * -.37s) infinite alternate}
-.sound[aria-pressed="true"] .off{opacity:0}
-@keyframes level{from{transform:scaleY(.45)}to{transform:none}}
-.song{position:absolute;right:0;top:calc(100% + 8px);max-width:min(320px,80vw);padding:6px 14px;border-radius:16px;background:var(--bar);box-shadow:0 1px 10px rgba(16,20,24,.12);font-size:13px;line-height:1.4;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s ease,transform .3s ease,visibility .3s}
-.song.show{opacity:1;visibility:visible;transform:none}
-.song span{padding-left:8px;opacity:.7}
-.sound+.song+.lamp{margin-left:-20px}
 .mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 
@@ -479,7 +469,6 @@ html:has(.sheet[open]){overflow:hidden}
   .top{top:8px;right:8px}
   .top nav{gap:0 clamp(10px,3.6vw,18px);padding:0 6px 0 14px}
   .lamp{width:28px;margin-left:-4px}
-  .sound+.song+.lamp{margin-left:-10px}
   .top a{font-size:14px}
 
   [data-page="home"] .hero{padding:300px 20px 32px}
