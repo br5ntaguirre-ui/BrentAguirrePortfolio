@@ -20,13 +20,7 @@
               I document my life as an engineering student here. I started the account in my first
               year of engineering.
             </p>
-            <p class="links">
-              <a href="https://instagram.com/1030kbt" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://www.tiktok.com/@1030kbt" target="_blank" rel="noopener">TikTok</a>
-              <a href="https://www.youtube.com/@1030kbt" target="_blank" rel="noopener">YouTube</a>
-              <a href="https://open.spotify.com/user/0vfukv3d3e0gb5i0fbahgjoxq" target="_blank" rel="noopener">Spotify</a>
-              <a href="https://www.pinterest.com/1030kbt" target="_blank" rel="noopener">Pinterest</a>
-            </p>
+            <AppLinks :links="accounts" />
           </div>
         </div>
       </PageSection>
@@ -38,7 +32,13 @@
 
       <PageSection title="what I film with">
         <div class="with">
-          <LineDrawing class="gear" name="camera" alt="Line drawing of a small point-and-shoot camera" />
+          <figure class="gear">
+            <img src="/images/powershot-a570.jpg" alt="A silver Canon PowerShot A570 IS seen from the front" width="860" height="747" loading="lazy" />
+            <figcaption>
+              Photo: <a href="https://commons.wikimedia.org/wiki/File:Canon_powershot_a570_is.jpg" target="_blank" rel="noopener">Vibrantspirit</a>,
+              <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped
+            </figcaption>
+          </figure>
           <div class="text">
             <p>
               A <a href="https://global.canon/en/c-museum/product/dcc542.html" target="_blank" rel="noopener">Canon PowerShot A570 IS</a>,
@@ -73,11 +73,18 @@
 </template>
 
 <script setup lang="ts">
+import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
-import LineDrawing from '@/components/LineDrawing.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import kbt from '@/data/kbt.json'
+
+const accounts: AppLink[] = [
+  { app: 'instagram', label: 'Instagram', href: 'https://instagram.com/1030kbt' },
+  { app: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@1030kbt' },
+  { app: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@1030kbt' },
+  { app: 'spotify', label: 'Spotify', href: 'https://open.spotify.com/user/0vfukv3d3e0gb5i0fbahgjoxq' }
+]
 
 interface Partner {
   name: string

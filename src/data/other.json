@@ -1,0 +1,25 @@
+[
+  {
+    "title": "art and music",
+    "text": "The Instagram account for my art and my music.",
+    "links": [{ "app": "instagram", "label": "@leu.teri0", "href": "https://www.instagram.com/leu.teri0/" }]
+  },
+  {
+    "title": "pinterest",
+    "text": "@1030kbt on Pinterest.",
+    "links": [{ "app": "pinterest", "label": "Pinterest", "href": "https://www.pinterest.com/1030kbt" }]
+  },
+  {
+    "title": "education reels",
+    "text": "I’m making two YouTube accounts for education reels.",
+    "links": [
+      { "app": "youtube", "label": "first account, coming soon" },
+      { "app": "youtube", "label": "second account, coming soon" }
+    ]
+  },
+  {
+    "title": "social media club",
+    "text": "I was in my high school’s social media club.",
+    "links": []
+  }
+]
