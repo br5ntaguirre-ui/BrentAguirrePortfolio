@@ -2,6 +2,7 @@
   <header class="top">
     <nav ref="nav" aria-label="Site">
       <RouterLink v-for="tab in tabs" :key="tab.to" :to="tab.to" @pointerenter="fetchPhotos(tab.photos)" @focus="fetchPhotos(tab.photos)">{{ tab.label }}</RouterLink>
+      <MusicButton />
       <button type="button" class="lamp" aria-label="dark mode" title="dark mode" :aria-pressed="dark" @click="toggleDark">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <mask id="lamp-cut">
@@ -20,6 +21,7 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import MusicButton from '@/components/MusicButton.vue'
 import { dark, toggleDark } from '@/composables/theme'
 
 const tabs = [
