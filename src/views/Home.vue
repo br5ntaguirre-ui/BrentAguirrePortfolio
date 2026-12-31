@@ -62,6 +62,13 @@
         </PageSection>
         <PageSection title="achievements">
           <dl>
+            <div>
+              <dt>certificate</dt>
+              <dd>
+                <a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-WDQ6G25UN3" target="_blank" rel="noopener">SolidWorks Design Associate (CSWA)</a>,
+                December 2026
+              </dd>
+            </div>
             <div><dt>scholarship</dt><dd>C.W. Mackenzie Fund scholarship, $500</dd></div>
             <div>
               <dt>award</dt>
