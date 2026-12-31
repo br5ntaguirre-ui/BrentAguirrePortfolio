@@ -18,6 +18,7 @@
             <RouterLink v-if="entry.to" :to="entry.to">{{ entry.link }}</RouterLink>
             <a v-else-if="entry.href" :href="entry.href" target="_blank" rel="noopener">{{ entry.link }}</a>
           </div>
+          <img v-if="entry.logo" class="crest" :src="entry.logo" alt="" loading="lazy" />
         </article>
         <p v-if="!group.entries.length" class="slot">This part is waiting for your own words.</p>
       </div>
@@ -29,7 +30,7 @@
 import { nextTick, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
-interface Entry { when: string; title: string; where?: string; text?: string; to?: string; href?: string; link?: string }
+interface Entry { when: string; title: string; where?: string; text?: string; to?: string; href?: string; link?: string; logo?: string }
 const props = defineProps<{ groups: { title: string; entries: Entry[] }[] }>()
 
 // opens on the first section that has something in it

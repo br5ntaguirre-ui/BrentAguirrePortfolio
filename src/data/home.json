@@ -8,7 +8,7 @@
   ],
   "experience": [
     {
-      "title": "leadership",
+      "title": "leadership / work",
       "entries": [
         {
           "when": "may 2026 to now",
@@ -16,7 +16,14 @@
           "where": "Engineering Science Student Society, SFU",
           "text": "I keep students engaged between events and make the events worth showing up to. I film, interview, edit and help run them.",
           "to": "/media#esss",
-          "link": "See the events"
+          "link": "See the events",
+          "logo": "/images/esss-logo.png"
+        },
+        {
+          "when": "2023 to now",
+          "title": "Cook",
+          "where": "Boston Pizza",
+          "logo": "/images/logos/boston-pizza.svg"
         }
       ]
     },
@@ -27,12 +34,14 @@
           "when": "2025 to 2029 or 2030",
           "title": "BASc in Engineering Science",
           "where": "Simon Fraser University",
-          "text": "Systems engineering option."
+          "text": "Systems engineering option.",
+          "logo": "/images/logos/sfu.png"
         },
         {
           "when": "september 2021 to june 2025",
           "title": "High school diploma, general studies",
           "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png",
           "text": "I played on the junior and senior boys volleyball teams, led in Rock Band 12, ran social media and tutored on the tech team."
         }
       ]
@@ -44,30 +53,35 @@
           "when": "fall 2026",
           "title": "SolidWorks CAD-OFF",
           "where": "Engineering Science Student Society",
-          "text": "Helped lead and run the society's first 1v1 speed-modelling tournament."
+          "text": "Helped lead and run the society's first 1v1 speed-modelling tournament.",
+          "logo": "/images/esss-logo.png"
         },
         {
           "when": "fall 2026",
           "title": "SolidWorks and PCB workshops",
           "where": "Engineering Science Student Society",
-          "text": "Helped lead and run both workshops, from a first SolidWorks sketch to a circuit board designed in Altium."
+          "text": "Helped lead and run both workshops, from a first SolidWorks sketch to a circuit board designed in Altium.",
+          "logo": "/images/esss-logo.png"
         },
         {
           "when": "summer and fall 2026",
           "title": "Student events",
           "where": "Engineering Science Student Society",
-          "text": "Volunteered at the summer BBQ, Frosh, ProtoHacks and the engineering competition."
+          "text": "Volunteered at the summer BBQ, Frosh, ProtoHacks and the engineering competition.",
+          "logo": "/images/esss-logo.png"
         },
         {
           "when": "high school",
           "title": "Peer IT tutor, tech team",
           "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png",
           "text": "Helped other students with their tech."
         },
         {
           "when": "high school",
           "title": "Social media manager",
           "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png",
           "text": "Helped manage the school's social media."
         }
       ]
@@ -80,18 +94,21 @@
           "title": "SolidWorks Design Associate (CSWA)",
           "where": "SolidWorks",
           "href": "https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-WDQ6G25UN3",
-          "link": "Check the certificate"
+          "link": "Check the certificate",
+          "logo": "/images/logos/dassault-systemes.svg"
         },
         {
           "when": "november 2025",
           "title": "WHMIS 2015",
           "where": "Faculty of Applied Sciences, Simon Fraser University",
-          "text": "Valid until August 2028."
+          "text": "Valid until August 2028.",
+          "logo": "/images/logos/sfu.png"
         },
         {
           "when": "january 2025",
           "title": "FOODSAFE Level 1",
-          "text": "Valid until January 2030."
+          "text": "Valid until January 2030.",
+          "logo": "/images/logos/foodsafe.png"
         }
       ]
     },
@@ -101,24 +118,28 @@
         {
           "when": "received twice",
           "title": "Engineering Science Undergraduate Student Project Award (ESSEF)",
-          "where": "with the wire jumper factory team, including $550 in 2026"
+          "where": "with the wire jumper factory team, including $550 in 2026",
+          "logo": "/images/logos/sfu.png"
         },
         {
           "when": "june 2025",
           "title": "Riverside Rapids Scholarship",
-          "where": "C.W. Mackenzie Fund, $500"
+          "where": "C.W. Mackenzie Fund, $500",
+          "logo": "/images/logos/riverside.png"
         },
         {
           "when": "june 2025",
           "title": "Honour roll with distinction",
-          "where": "École Riverside Secondary School"
+          "where": "École Riverside Secondary School",
+          "logo": "/images/logos/riverside.png"
         },
         {
           "when": "press",
           "title": "Featured in STEM Pioneers magazine, issue 2",
           "where": "for the wire jumper factory",
           "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/",
-          "link": "Read the feature"
+          "link": "Read the feature",
+          "logo": "/images/logos/eim.png"
         }
       ]
     },
