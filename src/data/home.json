@@ -1,11 +1,16 @@
 {
   "draft": false,
   "about": [
-    "I like volleyball, music, making art and hiking. My favourite hike was to Garibaldi Lake.",
-    "I document my life as an engineering student on @1030kbt."
+    "I’m an Engineering Science student at Simon Fraser University who likes building things and bringing people together.",
+    "I recently finished my first personal project, the Wire Jumper Factory for the SFU ENSC lab. What originally was an ENSC100W design project, is now carried on by me and my partner Bryan Ma that focuses on scoring and cutting jumper wires automatically. More details on our website, jumperfactory.ca.",
+    "While I'm a full-time student, I serve as Spirit Director for the Engineering Science Student Society (ESSS), the student-run society that runs social events, community-building and career-focused programming for engineering students. In this role I help run and recap the events that engage our students, keep our social media page active, and deliver on sponsors that fund our events.",
+    "If I'm not studying or in the lab, you'll usually find me in the weightlifting room, a volleyball court, or hiking outback in BC. I love these activities for being able to simply input hard work, and output clear progress and enjoyment. I also love playing music, public speaking, and producing content for social media. These are my breathers from my coursework, and what keeps me going after a long day of studying."
   ],
   "experience": [
-    { "title": "work", "entries": [] },
+    {
+      "title": "work",
+      "entries": []
+    },
     {
       "title": "leadership",
       "entries": [
@@ -27,6 +32,12 @@
           "title": "BASc in Engineering Science",
           "where": "Simon Fraser University",
           "text": "Systems engineering option."
+        },
+        {
+          "when": "september 2021 to june 2025",
+          "title": "High school diploma, general studies",
+          "where": "École Riverside Secondary School",
+          "text": "I played on the junior and senior boys volleyball teams, led in Rock Band 12, ran social media and tutored on the tech team."
         }
       ]
     },
@@ -50,6 +61,18 @@
           "title": "Student events",
           "where": "Engineering Science Student Society",
           "text": "Volunteered at the summer BBQ, Frosh, ProtoHacks and the engineering competition."
+        },
+        {
+          "when": "high school",
+          "title": "Peer IT tutor, tech team",
+          "where": "École Riverside Secondary School",
+          "text": "Helped other students with their tech."
+        },
+        {
+          "when": "high school",
+          "title": "Social media manager",
+          "where": "École Riverside Secondary School",
+          "text": "Helped manage the school's social media."
         }
       ]
     },
@@ -62,6 +85,17 @@
           "where": "SolidWorks",
           "href": "https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-WDQ6G25UN3",
           "link": "Check the certificate"
+        },
+        {
+          "when": "november 2025",
+          "title": "WHMIS 2015",
+          "where": "Faculty of Applied Sciences, Simon Fraser University",
+          "text": "Valid until August 2028."
+        },
+        {
+          "when": "january 2025",
+          "title": "FOODSAFE Level 1",
+          "text": "Valid until January 2030."
         }
       ]
     },
@@ -74,9 +108,14 @@
           "where": "with the wire jumper factory team, including $550 in 2026"
         },
         {
-          "when": "may 2025",
-          "title": "C.W. Mackenzie Fund scholarship",
-          "where": "$500"
+          "when": "2025",
+          "title": "Riverside Rapids Scholarship",
+          "where": "C.W. Mackenzie Fund, $500"
+        },
+        {
+          "when": "june 2025",
+          "title": "Honour roll with distinction",
+          "where": "École Riverside Secondary School"
         },
         {
           "when": "press",
@@ -90,9 +129,26 @@
     {
       "title": "skills",
       "entries": [
-        { "when": "design", "title": "SolidWorks, Fusion" },
-        { "when": "lab", "title": "Oscilloscopes and other electronics lab equipment" },
-        { "when": "media", "title": "Filming, interviewing, video and photo editing" }
+        {
+          "when": "design",
+          "title": "SolidWorks, Fusion 360"
+        },
+        {
+          "when": "electronics",
+          "title": "LTspice, oscilloscopes and other lab equipment"
+        },
+        {
+          "when": "code",
+          "title": "C++, MATLAB, web development"
+        },
+        {
+          "when": "media",
+          "title": "Content creation, filming, interviewing, video and photo editing"
+        },
+        {
+          "when": "people",
+          "title": "Event planning, teamwork, project management"
+        }
       ]
     }
   ]

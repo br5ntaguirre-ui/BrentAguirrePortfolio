@@ -8,7 +8,7 @@
     </div>
     <!-- every panel shares one grid cell, so the page never jumps when a tab changes -->
     <div class="exp-panels">
-      <div v-for="(group, n) in groups" :id="`exp-${n}`" :key="group.title" role="tabpanel" :aria-labelledby="`exp-tab-${n}`" :class="{ on: n === open }">
+      <div v-for="(group, n) in groups" :id="`exp-${n}`" :key="group.title" role="tabpanel" :aria-labelledby="`exp-tab-${n}`" :class="{ shown: n === open }">
         <article v-for="entry in group.entries" :key="entry.title">
           <p class="m">{{ entry.when }}</p>
           <div>

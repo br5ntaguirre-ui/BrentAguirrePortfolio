@@ -13,8 +13,9 @@
       "name": "leu.teri0",
       "text": "My art and my music.",
       "href": "https://www.instagram.com/leu.teri0/",
-      "picture": "",
-      "colour": "#8a2f8f"
+      "picture": "/images/leuterio.jpg",
+      "colour": "#9be3fb",
+      "ink": "#0c1118"
     },
     {
       "app": "pinterest",

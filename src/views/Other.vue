@@ -28,6 +28,6 @@ import PageSection from '@/components/PageSection.vue'
 import other from '@/data/other.json'
 
 // Add to src/data/other.json to grow the list. An account without an "href" shows as coming soon,
-// and "colour" is the main colour of its profile picture.
+// "colour" is the main colour of its profile picture, and "ink" is a dark text colour for a light one.
 const accounts = other.accounts as Account[]
 </script>

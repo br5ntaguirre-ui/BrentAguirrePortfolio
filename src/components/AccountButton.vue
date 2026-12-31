@@ -3,7 +3,7 @@
        Without an href it is a placeholder for an account that isn't up yet.
        Until there is a picture, the app's logo takes its place. -->
   <component
-    :is="account.href ? 'a' : 'div'" class="account" :class="{ soon: !account.href }" :style="account.colour ? { '--own': account.colour } : undefined"
+    :is="account.href ? 'a' : 'div'" class="account" :class="{ soon: !account.href }" :style="{ '--own': account.colour, '--own-ink': account.ink }"
     v-bind="account.href ? { href: account.href, target: '_blank', rel: 'noopener' } : {}"
   >
     <span class="face">
@@ -23,7 +23,7 @@ import logos from '@/data/logos.json'
 
 const names = { youtube: 'YouTube', instagram: 'Instagram', pinterest: 'Pinterest' }
 
-export interface Account { app: keyof typeof names; name: string; text: string; href?: string; picture?: string; colour?: string }
+export interface Account { app: keyof typeof names; name: string; text: string; href?: string; picture?: string; colour?: string; ink?: string }
 
 defineProps<{ account: Account }>()
 </script>

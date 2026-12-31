@@ -45,7 +45,11 @@
     <main>
       <PageSection v-if="home.about.length || home.draft" title="about me">
         <div class="text own">
-          <p v-for="line in home.about" :key="line">{{ line }}</p>
+          <p v-for="line in home.about" :key="line">
+            <template v-for="(part, n) in line.split(/(jumperfactory\.ca)/)" :key="n">
+              <a v-if="n % 2" :href="`https://${part}/`" target="_blank" rel="noopener">{{ part }}</a><template v-else>{{ part }}</template>
+            </template>
+          </p>
           <p v-if="!home.about.length" class="slot">This part is waiting for your own words.</p>
         </div>
       </PageSection>

@@ -200,7 +200,7 @@ main{padding-bottom:88px}
 
 /* an account as one long button in the colour of its picture */
 .accounts{display:flex;flex-direction:column;gap:14px}
-.account{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:20px;padding:12px 36px 12px 12px;border:1px solid transparent;border-radius:49px;background:var(--own);color:#fff;text-decoration:none;transition:background-color .2s ease}
+.account{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:20px;padding:12px 36px 12px 12px;border:1px solid transparent;border-radius:49px;background:var(--own);color:var(--own-ink,#fff);text-decoration:none;transition:background-color .2s ease}
 a.account:hover{background:color-mix(in srgb,var(--own) 82%,#fff)}
 a.account:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .face{display:grid;place-items:center;width:72px;height:72px;overflow:hidden;border-radius:50%;background:#fff;color:var(--own)}
@@ -208,7 +208,7 @@ a.account:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .face svg{width:34px;height:34px}
 .says{display:flex;flex-direction:column;gap:2px;line-height:1.45}
 .says b{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
-.on{width:24px;height:24px;transition:transform .3s ease}
+.account .on{width:24px;height:24px;transition:transform .3s ease}
 a.account:hover .on{transform:scale(1.18)}
 .dark a.account{border-color:rgb(255 255 255/.16)}
 .account.soon{border:1px dashed var(--rule);background:none;color:var(--soft)}
@@ -348,7 +348,7 @@ figcaption{padding-top:8px;color:var(--soft)}
 .exp-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .exp-panels{display:grid;padding-top:32px}
 .exp-panels>div{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transition:opacity .3s ease}
-.exp-panels>.on{visibility:visible;opacity:1}
+.exp-panels>.shown{visibility:visible;opacity:1}
 .exp article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px}
 .exp article div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .exp h3{font-size:21px}
