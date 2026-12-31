@@ -1,0 +1,10 @@
+{
+  "emails": [
+    { "use": "job opportunities", "address": "br5ntaguirre@gmail.com" },
+    { "use": "sponsors and @1030kbt", "address": "kaboomtoon@gmail.com" }
+  ],
+  "links": [
+    { "app": "linkedin", "label": "LinkedIn", "href": "https://ca.linkedin.com/in/brent-aguirre-84153b336" },
+    { "app": "instagram", "label": "Instagram", "href": "https://instagram.com/1030kbt" }
+  ]
+}

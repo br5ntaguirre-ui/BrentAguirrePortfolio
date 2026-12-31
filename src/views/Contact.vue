@@ -20,14 +20,8 @@
 
 <script setup lang="ts">
 import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
+import contact from '@/data/contact.json'
 
-const emails = [
-  { use: 'job opportunities', address: 'br5ntaguirre@gmail.com' },
-  { use: 'sponsors and @1030kbt', address: 'kaboomtoon@gmail.com' }
-]
-
-const links: AppLink[] = [
-  { app: 'linkedin', label: 'LinkedIn', href: 'https://ca.linkedin.com/in/brent-aguirre-84153b336' },
-  { app: 'instagram', label: 'Instagram', href: 'https://instagram.com/1030kbt' }
-]
+const emails = contact.emails
+const links = contact.links as AppLink[]
 </script>
