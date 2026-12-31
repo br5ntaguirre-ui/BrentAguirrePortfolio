@@ -68,6 +68,8 @@
         {
           "cap": "riverside fit checks",
           "src": "/videos/riverside-fit-checks.mp4",
+          "full": "/videos/riverside-fit-checks-full.mp4",
+          "sound": true,
           "small": "/videos/riverside-fit-checks.jpg",
           "video": true,
           "shape": 1.778,
@@ -76,6 +78,8 @@
         {
           "cap": "g25 signout",
           "src": "/videos/riverside-signout.mp4",
+          "full": "/videos/riverside-signout-full.mp4",
+          "sound": true,
           "small": "/videos/riverside-signout.jpg",
           "video": true,
           "shape": 1.333,

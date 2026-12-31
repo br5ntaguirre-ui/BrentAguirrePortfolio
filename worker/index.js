@@ -11,6 +11,7 @@ export default {
     headers.set('accept-ranges', 'bytes')
     if (request.method !== 'GET' || !wanted || (!wanted[1] && !wanted[2])) return new Response(whole.body, { headers })
 
+    // The size isn't known until the file is read. Cloudflare allows 25 MB a file at most, so it fits in memory.
     const video = await whole.arrayBuffer()
     const size = video.byteLength
     // "bytes=5-9" is a stretch, "bytes=5-" is everything from there, "bytes=-5" is the last five
@@ -21,8 +22,9 @@ export default {
       headers.delete('content-length')
       return new Response(null, { status: 416, headers })
     }
+    const length = end - start + 1
     headers.set('content-range', `bytes ${start}-${end}/${size}`)
-    headers.set('content-length', String(end - start + 1))
-    return new Response(video.slice(start, end + 1), { status: 206, headers })
+    headers.set('content-length', String(length))
+    return new Response(new Uint8Array(video, start, length), { status: 206, headers })
   }
 }
