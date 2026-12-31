@@ -23,13 +23,17 @@
 
     <div class="doors">
       <RouterLink class="door" to="/projects">
-        <video ref="clip" src="/videos/jumper-cut.mp4" poster="/videos/jumper-cut.jpg" muted loop playsinline preload="metadata" aria-hidden="true" @play="playing = true" @pause="playing = false"></video>
+        <div class="scene">
+          <video ref="clip" src="/videos/jumper-cut.mp4" poster="/videos/jumper-cut.jpg" muted loop playsinline preload="metadata" aria-hidden="true" @play="playing = true" @pause="playing = false"></video>
+        </div>
         <h2>projects</h2>
         <p>wire jumper factory, handmade CNC machine</p>
       </RouterLink>
       <RouterLink class="door media" to="/media">
-        <span class="esss"><img src="/images/esss-logo.png" alt="" /></span>
-        <span class="kbt"><img src="/images/kbt-avatar.png" alt="" /></span>
+        <div class="scene">
+          <div class="half"><i class="dots"></i><img src="/images/esss-logo.png" alt="" /></div>
+          <div class="half"><img src="/images/kbt-avatar.png" alt="" /></div>
+        </div>
         <h2>media</h2>
         <p>engineering student society, @1030kbt</p>
       </RouterLink>
