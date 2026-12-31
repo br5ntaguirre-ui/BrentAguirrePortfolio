@@ -218,7 +218,7 @@ a.account:hover .on{transform:scale(1.18)}
 .pieces>span:empty{display:none}
 .green-pin{--pin:#2f9e5b;--pin-lit:#8fe0ac;--pin-dark:#14572f}
 .blue-pin{--pin:#1f6fd0;--pin-lit:#94c6ff;--pin-dark:#0c3570}
-.pinned h2::before,.polaroid::before{content:"";border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--pin-lit) 0 12%,var(--pin) 42%,var(--pin-dark))}
+.pinned h2::before,.polaroid::before,.postline li::before{content:"";border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--pin-lit) 0 12%,var(--pin) 42%,var(--pin-dark))}
 .pinned h2::before{display:inline-block;width:13px;height:13px;margin-right:9px}
 .board{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 34px;padding:10px 0 26px}
 .polaroid{position:relative;flex:0 1 min(350px,(100% - 68px)/3);padding:14px 14px 0;background:#fbfaf6;color:#23211d;box-shadow:0 1px 2px rgb(20 24 20/.22),0 16px 30px -10px rgb(20 30 24/.42);transform:translateY(var(--drop,0)) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.3,.7,.2,1)}
@@ -229,6 +229,23 @@ a.account:hover .on{transform:scale(1.18)}
 .blue-pin .polaroid:nth-child(1){--tilt:3.5deg;--drop:0px;--off:12px}
 .blue-pin .polaroid:nth-child(2){--tilt:-5deg;--drop:28px;--off:-16px}
 .polaroid:is(:hover,:focus-within){z-index:2;transform:translateY(var(--drop,0)) rotate(0deg) scale(1.03)}
+/* Instagram posts pinned in a line that scrolls sideways */
+.postline{margin-top:34px}
+.lead{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.c .lead p{flex:1;max-width:none;font-weight:600;color:var(--ink)}
+.nudge{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.nudge:hover:enabled{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.nudge:disabled{opacity:.28;cursor:default}
+.nudge:focus-visible,.postline ul:focus-visible{outline:2px solid var(--pin);outline-offset:2px}
+.postline ul{display:flex;align-items:flex-start;gap:30px;margin:0 -8px;padding:22px 14px 40px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:14px;scrollbar-width:thin;scrollbar-color:var(--pin) transparent}
+.postline li{position:relative;flex:0 0 min(326px,86%);padding:12px 12px 0;scroll-snap-align:start;background:#fbfaf6;color:#23211d;box-shadow:0 1px 2px rgb(20 24 20/.22),0 14px 24px -12px rgb(20 30 24/.42)}
+.postline li:nth-child(odd){transform:rotate(-.7deg)}
+.postline li:nth-child(even){margin-top:12px;transform:rotate(.8deg)}
+.postline li::before{position:absolute;z-index:1;top:-10px;left:calc(50% - 10px);width:20px;height:20px;box-shadow:3px 7px 6px -1px rgb(0 0 0/.42)}
+.postline .frame{background:#ecebe5}
+.c .postline .frame p{color:#6a675f}
+.postline figcaption{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 4px;color:#23211d}
+.postline figcaption a{color:#23211d;padding:10px 0}
 .shot{display:block;width:100%;aspect-ratio:9/10;padding:0;border:0;background:#0c0d0f;overflow:hidden;cursor:zoom-in}
 .shot :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
 /* a wide one, for a picture that needs its sides */

@@ -3,7 +3,7 @@
   <figure class="reel">
     <div class="frame" :style="height ? { height: `${height}px` } : undefined">
       <p aria-hidden="true">loading from Instagram</p>
-      <iframe ref="frame" :src="`${href}embed/`" :title="`Instagram post: ${label}`" :loading="lazy ? 'lazy' : 'eager'" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <iframe v-if="!wait" ref="frame" :src="`${href}embed/`" :title="`Instagram post: ${label}`" :loading="lazy ? 'lazy' : 'eager'" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
     </div>
     <figcaption><slot /></figcaption>
   </figure>
@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 
-defineProps<{ href: string; label: string; lazy?: boolean }>()
+defineProps<{ href: string; label: string; lazy?: boolean; wait?: boolean }>()
 
 // Instagram's frame says how tall its post is once it has loaded. Until then it keeps the usual height of a reel and can scroll.
 const frame = ref<HTMLIFrameElement | null>(null)

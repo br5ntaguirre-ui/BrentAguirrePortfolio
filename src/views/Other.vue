@@ -18,7 +18,10 @@
         <PageSection class="pinned" :class="board.pin" :title="board.title">
           <p>{{ board.text }}</p>
         </PageSection>
-        <PageSection class="across pieces" :class="board.pin"><PinBoard :pieces="board.pieces" /></PageSection>
+        <PageSection class="across pieces" :class="board.pin">
+          <PinBoard :pieces="board.pieces" />
+          <PostLine v-if="board.posts" :posts="board.posts" />
+        </PageSection>
       </template>
     </div>
   </section>
@@ -29,6 +32,7 @@ import AccountButton, { type Account } from '@/components/AccountButton.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
 import PinBoard, { type Piece } from '@/components/PinBoard.vue'
+import PostLine, { type Post } from '@/components/PostLine.vue'
 import other from '@/data/other.json'
 
 // Add to src/data/other.json to grow the list. An account without an "href" shows as coming soon,
@@ -36,5 +40,6 @@ import other from '@/data/other.json'
 const accounts = other.accounts as Account[]
 
 // Polaroids, one board per section, and "pin" is the colour that marks it: green-pin or blue-pin.
-const boards = other.boards as { title: string; pin: string; text: string; pieces: Piece[] }[]
+// "posts" are Instagram posts shown in a line under them, newest first.
+const boards = other.boards as { title: string; pin: string; text: string; pieces: Piece[]; posts?: Post[] }[]
 </script>
