@@ -13,7 +13,7 @@
         const root = document.documentElement
         if (localStorage.getItem('theme') === 'dark') root.classList.add('dark')
         // the page builds itself once each time the site is opened, not on refreshes or tab changes
-        if (!sessionStorage.getItem('opened') && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('building')
+        if (!sessionStorage.getItem('opened')) root.classList.add('building')
         sessionStorage.setItem('opened', '1')
       } catch {}
     </script>

@@ -4,10 +4,10 @@ const root = document.documentElement
 let latest = 0
 
 // Cross-fades the page around `update`. `move` picks one of the tab moves in main.css; without it everything just fades.
-// Browsers without view transitions, and visitors who ask for less motion, get the change straight away.
+// Visitors who ask for less motion get the fade without the drift; browsers without view transitions get the change straight away.
 export function crossfade(update: () => Promise<void>, move?: string) {
   const page = document as Fading
-  if (!page.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!page.startViewTransition) {
     update()
     return
   }

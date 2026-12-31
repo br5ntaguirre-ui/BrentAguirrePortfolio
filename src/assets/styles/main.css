@@ -416,6 +416,12 @@ figcaption{padding-top:8px;color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .s{opacity:1;transform:none}
+  /* nothing slides, spins or draws itself; plain fades stay */
+  :root:not(.building) *,::before,::after,.turn{animation:none!important}
+  :not(.s,.strip),::before,::after{transition:none!important}
+  .s{transform:none;transition-property:opacity}
+  [data-move]{--drift:0px!important}
+  /* the opening still goes from wireframe to page, but every piece fades in where it stands */
+  .building :is(.strip,.top nav,.page .art img,.wires,.me,h1,.lede,.mail,.boxes),.build :is(rect,path){animation-name:land-fade!important}
+  .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }
