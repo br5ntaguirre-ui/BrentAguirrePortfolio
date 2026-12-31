@@ -23,15 +23,16 @@ import { RouterLink, useRoute } from 'vue-router'
 import { dark, toggleDark } from '@/composables/theme'
 
 const tabs = [
-  { to: '/', label: 'home', photos: ['home'] },
+  { to: '/', label: 'home', photos: ['dream.webp'] },
   { to: '/projects', label: 'projects', photos: ['projects-a', 'projects-b', 'projects-c'] },
   { to: '/media', label: 'media', photos: ['esss'] },
   { to: '/contact', label: 'contact', photos: [] }
 ]
 
 // Pointing at a tab fetches its header photos, so they are ready by the time it opens.
+// A name with its ending is one picture for both light and dark mode.
 function fetchPhotos(names: string[]) {
-  for (const name of names) new Image().src = `/images/art/${name}${dark.value ? '-dark' : ''}.jpg`
+  for (const name of names) new Image().src = `/images/art/${name.includes('.') ? name : `${name}${dark.value ? '-dark' : ''}.jpg`}`
 }
 
 const route = useRoute()

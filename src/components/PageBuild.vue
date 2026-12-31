@@ -21,7 +21,6 @@ const pieces: [selector: string, at: number, photo?: boolean][] = [
   ['.strip', 550],
   ['.top nav', 700],
   ['.art img, .trees', 850, true],
-  ['.me img', 1200, true],
   ['h1', 1150],
   ['.lede', 1300],
   ['.door', 1350, true],
@@ -35,7 +34,7 @@ function measure() {
     [...document.querySelectorAll(selector)]
       .map((piece, n) => {
         const r = piece.getBoundingClientRect()
-        const x = Math.max(r.left, 0) + 0.5
+        const x = Math.max(r.left, piece.closest('.art')?.getBoundingClientRect().left ?? 0) + 0.5
         const y = Math.max(r.top, 0) + 0.5
         const w = Math.min(r.right, root.clientWidth) - x - 0.5
         const h = Math.min(r.bottom, window.innerHeight) - y - 0.5

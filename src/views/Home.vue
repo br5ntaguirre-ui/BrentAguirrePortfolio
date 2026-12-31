@@ -1,9 +1,9 @@
 <template>
   <div class="page">
     <div class="hero">
-      <div class="art" aria-hidden="true">
-        <ArtPhoto class="full" name="home" />
-        <svg class="flowers" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+      <div class="art">
+        <img class="blend" src="/images/art/dream.webp" alt="Brent Aguirre in two blended photos: playing a guitar, and sitting beside a train track among green trees" width="1950" height="705" />
+        <svg class="flowers" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
           <g v-for="([x, y, turn, size, opacity], n) in flowers" :key="n" :transform="`translate(${x} ${y}) rotate(${turn}) scale(${size})`" :opacity="opacity">
             <g class="turn" :style="{ animationDuration: `${36 + n * 5}s` }">
               <ellipse v-for="petal in 6" :key="petal" cy="-9.5" rx="3.1" ry="6" :transform="`rotate(${petal * 60})`" />
@@ -12,9 +12,6 @@
           </g>
         </svg>
       </div>
-      <figure class="me">
-        <img src="/images/brent.jpg" alt="Brent Aguirre in the SFU lab, holding a spool of black wire" width="480" height="600" />
-      </figure>
       <div class="cap">
         <h1><span>brent</span> <span>aguirre</span></h1>
         <p class="lede">I study engineering at Simon Fraser University.</p>
@@ -71,7 +68,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
 import ExperienceTabs from '@/components/ExperienceTabs.vue'
 import home from '@/data/home.json'
