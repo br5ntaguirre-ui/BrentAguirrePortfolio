@@ -1,7 +1,7 @@
 <template>
   <figure ref="el" class="tube">
     <div>
-      <img :src="poster" alt="" width="1280" height="720" loading="lazy" />
+      <img v-if="poster" :src="poster" alt="" width="1280" height="720" loading="lazy" />
       <iframe
         v-if="started" ref="frame" :src="src" :title="title" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin" @load="send({ event: 'listening' })"
@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 
-const props = defineProps<{ id: string; title: string; poster: string }>()
+const props = defineProps<{ id: string; title: string; poster?: string }>()
 
 // Plays without sound while it is on screen, using YouTube's own player. Nothing loads from YouTube until it is first seen.
 const player = 'https://www.youtube-nocookie.com'

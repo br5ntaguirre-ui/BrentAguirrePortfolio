@@ -14,13 +14,12 @@
           <li v-for="account in accounts" :key="account.name"><AccountButton :account="account" /></li>
         </ul>
       </PageSection>
-      <PageSection title="my art">
-        <p>{{ other.art.text }}</p>
-      </PageSection>
-      <PageSection class="across pieces"><ArtWall :pieces="other.art.pieces" /></PageSection>
-      <PageSection title="social media club">
-        <p>{{ other.club }}</p>
-      </PageSection>
+      <template v-for="board in boards" :key="board.title">
+        <PageSection class="pinned" :class="board.pin" :title="board.title">
+          <p>{{ board.text }}</p>
+        </PageSection>
+        <PageSection class="across pieces" :class="board.pin"><PinBoard :pieces="board.pieces" /></PageSection>
+      </template>
     </div>
   </section>
 </template>
@@ -28,11 +27,14 @@
 <script setup lang="ts">
 import AccountButton, { type Account } from '@/components/AccountButton.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
-import ArtWall from '@/components/ArtWall.vue'
 import PageSection from '@/components/PageSection.vue'
+import PinBoard, { type Piece } from '@/components/PinBoard.vue'
 import other from '@/data/other.json'
 
 // Add to src/data/other.json to grow the list. An account without an "href" shows as coming soon,
 // "colour" is the main colour of its profile picture, and "ink" is a dark text colour for a light one.
 const accounts = other.accounts as Account[]
+
+// Polaroids, one board per section, and "pin" is the colour that marks it: green-pin or blue-pin.
+const boards = other.boards as { title: string; pin: string; text: string; pieces: Piece[] }[]
 </script>

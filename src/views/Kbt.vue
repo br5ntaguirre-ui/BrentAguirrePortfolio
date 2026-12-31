@@ -57,6 +57,13 @@
         </div>
       </PageSection>
 
+      <PageSection title="teaching">
+        <div class="text">
+          <p>I also use the account to teach and speak in public. This is a talk I gave on object-oriented programming, explained in Minecraft terms.</p>
+          <TubeVideo id="WQRgbkbcZ3U" title="Explaining object-oriented programming in Minecraft terms, uncut." />
+        </div>
+      </PageSection>
+
       <PageSection title="partners">
         <ul v-if="partners.length" class="posts">
           <li v-for="partner in partners" :key="partner.name">
@@ -77,6 +84,7 @@ import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
+import TubeVideo from '@/components/TubeVideo.vue'
 import kbt from '@/data/kbt.json'
 
 const accounts: AppLink[] = [

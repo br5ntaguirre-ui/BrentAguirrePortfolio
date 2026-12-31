@@ -214,13 +214,32 @@ a.account:hover .on{transform:scale(1.18)}
 .account.soon{border:1px dashed var(--rule);background:none;color:var(--soft)}
 .soon .face{background:color-mix(in srgb,var(--strip) 12%,transparent);color:inherit}
 
-/* artwork, large, two to a row; picking one shows it on its own */
+/* Polaroids pinned up at odd angles, with a pin colour for each section */
 .pieces>span:empty{display:none}
-.wall{display:grid;gap:20px}
-@container (min-width:640px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.wall button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.wall button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.wall img{display:block;width:100%;height:auto}
+.green-pin{--pin:#2f9e5b;--pin-lit:#8fe0ac;--pin-dark:#14572f}
+.blue-pin{--pin:#1f6fd0;--pin-lit:#94c6ff;--pin-dark:#0c3570}
+.pinned h2::before,.polaroid::before{content:"";border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--pin-lit) 0 12%,var(--pin) 42%,var(--pin-dark))}
+.pinned h2::before{display:inline-block;width:13px;height:13px;margin-right:9px}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 34px;padding:10px 0 26px}
+.polaroid{position:relative;flex:0 1 min(350px,(100% - 68px)/3);padding:14px 14px 0;background:#fbfaf6;color:#23211d;box-shadow:0 1px 2px rgb(20 24 20/.22),0 16px 30px -10px rgb(20 30 24/.42);transform:translateY(var(--drop,0)) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.polaroid::before{position:absolute;z-index:1;top:-11px;left:calc(50% - 11px + var(--off,0px));width:22px;height:22px;box-shadow:3px 7px 6px -1px rgb(0 0 0/.42)}
+.polaroid:nth-child(1){--tilt:-4.5deg;--drop:10px;--off:-14px}
+.polaroid:nth-child(2){--tilt:3deg;--drop:34px;--off:10px}
+.polaroid:nth-child(3){--tilt:-2deg;--drop:-6px;--off:18px}
+.blue-pin .polaroid:nth-child(1){--tilt:3.5deg;--drop:0px;--off:12px}
+.blue-pin .polaroid:nth-child(2){--tilt:-5deg;--drop:28px;--off:-16px}
+.polaroid:is(:hover,:focus-within){z-index:2;transform:translateY(var(--drop,0)) rotate(0deg) scale(1.03)}
+.shot{display:block;width:100%;aspect-ratio:9/10;padding:0;border:0;background:#0c0d0f;overflow:hidden;cursor:zoom-in}
+.shot :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
+/* a wide one, for a picture that needs its sides */
+.polaroid.landscape{flex-basis:min(480px,(100% - 34px)*.58)}
+.landscape .shot{aspect-ratio:4/3}
+.shot:focus-visible{outline:3px solid var(--pin);outline-offset:3px}
+.c .polaroid p{display:flex;align-items:center;justify-content:space-between;max-width:none;min-height:62px;padding-left:4px;color:#23211d;font-size:16px;letter-spacing:-.01em}
+.stop{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:50%;background:none;color:#55524b;cursor:pointer}
+.stop:hover{background:rgb(0 0 0/.07);color:#000}
+.stop:focus-visible{outline:2px solid var(--pin)}
+.artview video{display:block;width:min(100vw - 32px,(100dvh - 32px)*var(--shape,1.5));height:auto;aspect-ratio:var(--shape,1.5);background:#000}
 .artview{width:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible;cursor:zoom-out;animation:sheet-in .3s cubic-bezier(.2,.7,.2,1)}
 .artview::backdrop{background:rgb(4 8 12/.88)}
 .artview img{display:block;width:min(100vw - 32px,(100dvh - 32px)*4/3);height:auto}
@@ -613,6 +632,11 @@ html:has(.sheet[open]){overflow:hidden}
   .about h3{font-size:26px}
   .top-reel .reel{flex:1 1 100%}
   .part h1{font-size:clamp(38px,11.4vw,64px)}
+  .board{flex-direction:column;align-items:center;gap:0}
+  .polaroid{flex:none;width:min(300px,86%)}
+  .polaroid:nth-child(odd){--drop:0px;align-self:flex-start}
+  .polaroid:nth-child(even){--drop:0px;align-self:flex-end}
+  .polaroid+.polaroid{margin-top:22px}
   .account{grid-template-columns:60px minmax(0,1fr) auto;gap:14px;padding:10px 22px 10px 10px;border-radius:41px}
   .face{width:60px;height:60px}
   .says{font-size:15px}
