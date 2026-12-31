@@ -17,90 +17,65 @@
       </figure>
       <div class="cap">
         <h1><span>brent</span> <span>aguirre</span></h1>
-        <p class="lede">
-          I started Engineering Science at Simon Fraser University in 2025, in the systems
-          engineering option, and I expect to graduate in 2029 or 2030. I work on the wire jumper
-          factory, and I film, edit and help run events for the Engineering Science Student Society.
-        </p>
+        <p class="lede">I study engineering at Simon Fraser University.</p>
       </div>
     </div>
 
-    <main>
-      <div class="col">
-        <PageSection title="projects">
-          <article v-for="project in projects" :key="project.slug" class="e">
-            <p class="m">{{ project.when }}</p>
-            <div class="b">
-              <h3><RouterLink :to="`/projects#${project.slug}`">{{ project.title }}</RouterLink></h3>
-              <p class="r">{{ project.role }}</p>
-              <p>{{ project.summary }}</p>
-            </div>
-          </article>
-        </PageSection>
-        <PageSection title="experience">
-          <article class="e">
-            <p class="m">may 2026 to now</p>
-            <div class="b">
-              <h3><RouterLink to="/media#esss">Spirit Director, Engineering Science Student Society</RouterLink></h3>
-              <p class="r">film, interview, edit, help run events</p>
-              <p>
-                I keep students engaged between events and make the events worth showing up to. 16
-                posts so far, with about 179K likes in total.
-              </p>
-            </div>
-          </article>
-        </PageSection>
-      </div>
+    <div class="doors">
+      <RouterLink class="door" to="/projects">
+        <video ref="clip" src="/videos/jumper-cut.mp4" poster="/videos/jumper-cut.jpg" muted loop playsinline preload="metadata" aria-hidden="true" @play="playing = true" @pause="playing = false"></video>
+        <h2>projects</h2>
+        <p>wire jumper factory, handmade CNC machine</p>
+      </RouterLink>
+      <RouterLink class="door media" to="/media">
+        <span class="esss"><img src="/images/esss-logo.png" alt="" /></span>
+        <span class="kbt"><img src="/images/kbt-avatar.png" alt="" /></span>
+        <h2>media</h2>
+        <p>engineering student society, @1030kbt</p>
+      </RouterLink>
+      <button type="button" class="hold" :aria-label="playing ? 'Pause the video' : 'Play the video'" @click="toggle">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12-7.5z'" /></svg>
+      </button>
+    </div>
 
-      <div class="col">
-        <PageSection title="skills">
-          <dl>
-            <div><dt>design</dt><dd>SolidWorks, Fusion</dd></div>
-            <div><dt>lab</dt><dd>Oscilloscopes and other electronics lab equipment</dd></div>
-            <div><dt>media</dt><dd>Filming, interviewing, video and photo editing</dd></div>
-          </dl>
-        </PageSection>
-        <PageSection title="achievements">
-          <dl>
-            <div>
-              <dt>certificate</dt>
-              <dd>
-                <a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-WDQ6G25UN3" target="_blank" rel="noopener">SolidWorks Design Associate (CSWA)</a>,
-                December 2026
-              </dd>
-            </div>
-            <div><dt>scholarship</dt><dd>C.W. Mackenzie Fund scholarship, $500, May 2025</dd></div>
-            <div>
-              <dt>award</dt>
-              <dd>
-                Engineering Science Undergraduate Student Project Award (ESSEF), received twice with
-                the wire jumper factory team, including $550 in 2026
-              </dd>
-            </div>
-            <div>
-              <dt>press</dt>
-              <dd>
-                <a href="https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/" target="_blank" rel="noopener">Wire jumper factory featured in STEM Pioneers magazine, issue&nbsp;2</a>
-              </dd>
-            </div>
-          </dl>
-        </PageSection>
-        <PageSection title="outside school">
-          <div class="text">
-            <p>Volleyball, music, making art and hiking. My favourite hike was to Garibaldi Lake.</p>
-            <p>I document my life as an engineering student on <RouterLink to="/media#kbt">@1030kbt</RouterLink>.</p>
-          </div>
-        </PageSection>
-      </div>
+    <main>
+      <PageSection v-if="home.about.length || home.draft" title="about me">
+        <div class="text own">
+          <p v-for="line in home.about" :key="line">{{ line }}</p>
+          <p v-if="!home.about.length" class="slot">This part is waiting for your own words.</p>
+        </div>
+      </PageSection>
+      <PageSection title="experience">
+        <ExperienceTabs :groups="groups" />
+      </PageSection>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
-import projects from '@/data/projects.json'
+import ExperienceTabs from '@/components/ExperienceTabs.vue'
+import home from '@/data/home.json'
+
+// While home.json says "draft", empty parts show where the missing words go. Otherwise they stay hidden.
+const groups = home.experience.filter((group) => group.entries.length || home.draft)
+
+// The clip has no sound, so it plays for everyone, and the button stops it.
+const clip = ref<HTMLVideoElement | null>(null)
+const playing = ref(false)
+function toggle() {
+  if (!clip.value) return
+  if (clip.value.paused) clip.value.play().catch(() => {})
+  else clip.value.pause()
+}
+onMounted(() => {
+  if (!clip.value) return
+  clip.value.muted = true
+  clip.value.play().catch(() => {})
+})
 
 // x, y, rotation, scale, opacity
 const flowers = [

@@ -1,0 +1,99 @@
+{
+  "draft": false,
+  "about": [
+    "I like volleyball, music, making art and hiking. My favourite hike was to Garibaldi Lake.",
+    "I document my life as an engineering student on @1030kbt."
+  ],
+  "experience": [
+    { "title": "work", "entries": [] },
+    {
+      "title": "leadership",
+      "entries": [
+        {
+          "when": "may 2026 to now",
+          "title": "Spirit Director",
+          "where": "Engineering Science Student Society, SFU",
+          "text": "I keep students engaged between events and make the events worth showing up to. I film, interview, edit and help run them.",
+          "to": "/media#esss",
+          "link": "See the events"
+        }
+      ]
+    },
+    {
+      "title": "education",
+      "entries": [
+        {
+          "when": "2025 to 2029 or 2030",
+          "title": "BASc in Engineering Science",
+          "where": "Simon Fraser University",
+          "text": "Systems engineering option."
+        }
+      ]
+    },
+    {
+      "title": "volunteering",
+      "entries": [
+        {
+          "when": "fall 2026",
+          "title": "SolidWorks CAD-OFF",
+          "where": "Engineering Science Student Society",
+          "text": "Helped lead and run the society's first 1v1 speed-modelling tournament."
+        },
+        {
+          "when": "fall 2026",
+          "title": "SolidWorks and PCB workshops",
+          "where": "Engineering Science Student Society",
+          "text": "Helped lead and run both workshops, from a first SolidWorks sketch to a circuit board designed in Altium."
+        },
+        {
+          "when": "summer and fall 2026",
+          "title": "Student events",
+          "where": "Engineering Science Student Society",
+          "text": "Volunteered at the summer BBQ, Frosh, ProtoHacks and the engineering competition."
+        }
+      ]
+    },
+    {
+      "title": "certifications",
+      "entries": [
+        {
+          "when": "december 2026",
+          "title": "SolidWorks Design Associate (CSWA)",
+          "where": "SolidWorks",
+          "href": "https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-WDQ6G25UN3",
+          "link": "Check the certificate"
+        }
+      ]
+    },
+    {
+      "title": "achievements",
+      "entries": [
+        {
+          "when": "received twice",
+          "title": "Engineering Science Undergraduate Student Project Award (ESSEF)",
+          "where": "with the wire jumper factory team, including $550 in 2026"
+        },
+        {
+          "when": "may 2025",
+          "title": "C.W. Mackenzie Fund scholarship",
+          "where": "$500"
+        },
+        {
+          "when": "press",
+          "title": "Featured in STEM Pioneers magazine, issue 2",
+          "where": "for the wire jumper factory",
+          "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/",
+          "link": "Read the feature"
+        }
+      ]
+    },
+    {
+      "title": "skills",
+      "entries": [
+        { "when": "design", "title": "SolidWorks, Fusion" },
+        { "when": "lab", "title": "Oscilloscopes and other electronics lab equipment" },
+        { "when": "media", "title": "Filming, interviewing, video and photo editing" }
+      ]
+    }
+  ]
+}

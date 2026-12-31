@@ -133,6 +133,8 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .building .flowers>g:nth-child(3n+1){animation-delay:1.5s}
 .building .wires{animation-delay:1.1s;animation-fill-mode:both}
 .building .me{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.2s both}
+.building .door{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.35s both}
+.building .door+.door{animation-delay:1.46s}
 .building h1{animation:land-rise .5s ease-out 1.15s both}
 .building .lede{animation:land-rise .5s ease-out 1.3s both}
 .building :is(.mail,.apps){animation:land-rise .5s ease-out 1.45s both}
@@ -277,8 +279,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 
 /* ============ home: red strip, photo burning out to white ============ */
 /* the name lines up with the second column below it */
-[data-page="home"] .hero{min-height:600px;padding:176px var(--pad) 72px calc(50% + 36px)}
-[data-page="home"] .art{bottom:auto;height:620px}
+[data-page="home"] .hero{min-height:470px;padding:112px var(--pad) 48px calc(50% + 36px)}
+[data-page="home"] .art{bottom:auto;height:470px}
 /* stretched, not cropped, so the burn to white always lands behind the text */
 [data-page="home"] .art .full{object-fit:fill}
 .me{position:absolute;z-index:1;left:var(--pad);bottom:0;width:min(232px,24%)}
@@ -296,11 +298,42 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] h2{font-weight:300;letter-spacing:.18em}
 [data-page="home"] h2{font-size:20px}
 [data-page="home"] h3{font-weight:500}
-[data-page="home"] main{padding-top:24px}
-[data-page="home"] .col{display:flex;flex-direction:column;gap:48px}
-@media(min-width:1000px){
-  [data-page="home"] main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
-}
+[data-page="home"] main{padding-top:72px;gap:72px}
+[data-page="home"] .own{font-size:19px;line-height:1.65}
+.slot{max-width:none!important;padding:22px 24px;border:1px dashed var(--rule);font-size:16px}
+/* two big ways in: the one you point at opens wider */
+.doors{position:relative;display:flex;height:clamp(340px,calc(100vh - 470px),520px)}
+.door{position:relative;flex:1 1 0;overflow:hidden;background:#141015;color:#fff;text-decoration:none;transition:flex-grow .55s cubic-bezier(.3,.7,.2,1)}
+.door:is(:hover,:focus-visible){flex-grow:1.35}
+.door:focus-visible{outline-color:#fff;outline-offset:-8px}
+.door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,10,14,.85))}
+.door :is(h2,p){position:absolute;z-index:1;left:32px;right:32px}
+.door:first-child :is(h2,p){left:var(--pad)}
+.door h2{bottom:58px}
+[data-page="home"] .door h2{font-size:34px;letter-spacing:.12em}
+.door p{bottom:28px;font-size:16px}
+.door span{position:absolute;inset:0 50% 0 0;display:grid;place-items:center;padding-bottom:64px;background:#1b75bb}
+.door .kbt{inset:0 0 0 50%;background:#dfe5ea}
+.door span img{width:min(56%,210px);height:auto}
+.door .esss img{filter:brightness(0) invert(1)}
+.door .kbt img{width:min(82%,290px)}
+.hold{position:absolute;z-index:2;top:16px;left:calc(var(--pad) - 14px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(16,10,14,.55);color:#fff;cursor:pointer}
+.hold:hover{background:#141015}
+.hold:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* experience: one section at a time */
+.exp-tabs{display:flex;flex-wrap:wrap;gap:0 32px;border-bottom:1px solid var(--rule)}
+.exp-tabs button{margin-bottom:-1px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:inherit;font-size:17px;line-height:48px;cursor:pointer}
+.exp-tabs button:hover{color:var(--ink)}
+.exp-tabs [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--hi)}
+.exp-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.exp-panels{display:grid;padding-top:32px}
+.exp-panels>div{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transition:opacity .3s ease}
+.exp-panels>.on{visibility:visible;opacity:1}
+.exp article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px}
+.exp article div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.exp h3{font-size:21px}
+.exp .m{padding-top:5px}
 
 /* ============ projects: white sleeve with blue and orange wires ============ */
 /* section titles get the same 200px as the other tabs, or more where the wires need the room to swing */
@@ -500,6 +533,14 @@ html:has(.sheet[open]){overflow:hidden}
   [data-page="home"] h1{font-size:clamp(44px,13vw,72px)}
   [data-page="home"] h1 span:first-child::after{left:-20px}
   [data-page="home"] h2{letter-spacing:.14em}
+  [data-page="home"] main{padding-top:52px;gap:52px}
+  .doors{flex-direction:column;height:auto}
+  .door{flex:none;height:280px}
+  .hold{left:12px;top:12px}
+  .door :is(h2,p),.door:first-child :is(h2,p){left:20px;right:20px}
+  .exp-tabs{gap:0 22px}
+  .exp-tabs button{font-size:16px;line-height:44px}
+  .exp article{grid-template-columns:minmax(0,1fr)}
 
   [data-page="projects"] .hero{padding:290px 20px 40px}
   [data-page="projects"] .art{height:260px}
@@ -554,6 +595,6 @@ html:has(.sheet[open]){overflow:hidden}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
-  .building :is(.strip,.top nav,.page .art img,.trees,.wires,.me,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
+  .building :is(.strip,.top nav,.page .art img,.trees,.wires,.me,.door,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }

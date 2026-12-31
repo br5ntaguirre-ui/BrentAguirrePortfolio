@@ -24,6 +24,7 @@ const pieces: [selector: string, at: number, photo?: boolean][] = [
   ['.me img', 1200, true],
   ['h1', 1150],
   ['.lede', 1300],
+  ['.door', 1350, true],
   ['.s, .mail, .apps', 1450]
 ]
 const inputs = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const
