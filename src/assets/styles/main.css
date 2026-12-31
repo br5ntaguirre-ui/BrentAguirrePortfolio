@@ -384,9 +384,15 @@ figcaption{padding-top:8px;color:var(--soft)}
 .door p{bottom:44px;font-size:16px}
 /* media: the society above @1030kbt, each over the same train photo in its own colour */
 .scene .half{position:relative;display:flex;align-items:center;justify-content:flex-end;height:50%;padding-right:var(--in,18%);background:#1b75bb url(/images/art/home.jpg) 0 40%/190% auto;background-blend-mode:multiply}
-.half+.half{border-top:1px solid rgba(255,255,255,.6);background-color:#d3dbe2}
+.half+.half{border-top:1px solid rgba(255,255,255,.6);background:#c9ccd0}
+.media .scene::after{background:linear-gradient(transparent 50%,rgba(16,17,19,.4) 50%,rgba(16,17,19,.88))}
+/* leaning strips: each one is skewed and what is inside is skewed back */
+.slants{position:absolute;inset:0 -8%;display:flex;gap:3px}
+.slants span{position:relative;flex:1;overflow:hidden;transform:skewX(-20deg)}
+.half .slants :is(video,img){position:absolute;top:0;left:-30%;width:160%;max-width:none;height:100%;margin:0;object-fit:cover;object-position:50% 30%;transform:skewX(20deg);filter:none}
+.half .slants span:last-child img{left:-60%}
 .half img{position:relative;z-index:1;height:62%;width:auto;filter:brightness(0) invert(1)}
-.half+.half img{height:88%;align-self:flex-end;margin-right:-14px;filter:none}
+.half .kbt{height:88%;align-self:flex-end;margin-right:-14px;filter:drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 -1.5px #fff)}
 .scene .half .dots{position:absolute;left:46px;top:46px;width:80px;height:50px;opacity:.7}
 .hold{position:absolute;z-index:2;top:32px;left:32px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(16,10,14,.55);color:#fff;cursor:pointer}
 .hold:hover{background:#141015}
@@ -612,6 +618,7 @@ html:has(.sheet[open]){overflow:hidden}
   .door p{bottom:auto;top:calc(100% - 82px);font-size:15px;line-height:1.35}
   .door h2{bottom:86px}
   .half{--in:10%}
+  .slants span:is(:nth-child(2),:nth-child(5)){display:none}
   .door+.door p{right:44%}
   .door :is(h2,p),.door:first-child :is(h2,p){left:38px;right:30px}
   .exp-tabs{gap:0 22px}

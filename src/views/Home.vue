@@ -21,10 +21,10 @@
       </div>
     </div>
 
-    <div class="doors">
+    <div ref="doors" class="doors">
       <RouterLink class="door" to="/projects">
         <div class="scene">
-          <video ref="clip" src="/videos/jumper-cut.mp4" poster="/videos/jumper-cut.jpg" muted loop playsinline preload="metadata" aria-hidden="true" @play="playing = true" @pause="playing = false"></video>
+          <video src="/videos/jumper-cut.mp4" poster="/videos/jumper-cut.jpg" muted loop playsinline preload="metadata" aria-hidden="true" @play="playing = true" @pause="playing = false"></video>
         </div>
         <h2>projects</h2>
         <p>wire jumper factory, handmade CNC machine</p>
@@ -32,12 +32,20 @@
       <RouterLink class="door media" to="/media">
         <div class="scene">
           <div class="half"><i class="dots"></i><img src="/images/esss-logo.png" alt="" /></div>
-          <div class="half"><img src="/images/kbt-avatar.png" alt="" /></div>
+          <div class="half">
+            <div class="slants" aria-hidden="true">
+              <span v-for="name in slants" :key="name">
+                <video v-if="name.startsWith('/videos')" :src="`${name}.mp4`" :poster="`${name}.jpg`" muted loop playsinline preload="metadata"></video>
+                <img v-else :src="`${name}.jpg`" alt="" />
+              </span>
+            </div>
+            <img class="kbt" src="/images/kbt-avatar.png" alt="" />
+          </div>
         </div>
         <h2>media</h2>
         <p>engineering student society, @1030kbt</p>
       </RouterLink>
-      <button type="button" class="hold" :aria-label="playing ? 'Pause the video' : 'Play the video'" @click="toggle">
+      <button type="button" class="hold" :aria-label="playing ? 'Pause the videos' : 'Play the videos'" @click="toggle">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12-7.5z'" /></svg>
       </button>
     </div>
@@ -71,19 +79,23 @@ import home from '@/data/home.json'
 // While home.json says "draft", empty parts show where the missing words go. Otherwise they stay hidden.
 const groups = home.experience.filter((group) => group.entries.length || home.draft)
 
-// The clip has no sound, so it plays for everyone, and the button stops it.
-const clip = ref<HTMLVideoElement | null>(null)
+// Brent's own clips and photo blends, in gray, from left to right behind the @1030kbt drawing.
+const slants = ['/videos/strip-1', '/images/art/strip-1', '/videos/strip-2', '/videos/strip-3', '/images/art/strip-2']
+
+// The clips have no sound, so they play for everyone, and one button stops them all.
+const doors = ref<HTMLElement | null>(null)
 const playing = ref(false)
-function toggle() {
-  if (!clip.value) return
-  if (clip.value.paused) clip.value.play().catch(() => {})
-  else clip.value.pause()
+function setPlaying(on: boolean) {
+  doors.value?.querySelectorAll('video').forEach((clip) => {
+    clip.muted = true
+    if (on) clip.play().catch(() => {})
+    else clip.pause()
+  })
 }
-onMounted(() => {
-  if (!clip.value) return
-  clip.value.muted = true
-  clip.value.play().catch(() => {})
-})
+function toggle() {
+  setPlaying(!playing.value)
+}
+onMounted(() => setPlaying(true))
 
 // x, y, rotation, scale, opacity
 const flowers = [
