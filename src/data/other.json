@@ -1,25 +1,34 @@
-[
-  {
-    "title": "art and music",
-    "text": "The Instagram account for my art and my music.",
-    "links": [{ "app": "instagram", "label": "@leu.teri0", "href": "https://www.instagram.com/leu.teri0/" }]
-  },
-  {
-    "title": "pinterest",
-    "text": "@1030kbt on Pinterest.",
-    "links": [{ "app": "pinterest", "label": "Pinterest", "href": "https://www.pinterest.com/1030kbt" }]
-  },
-  {
-    "title": "education reels",
-    "text": "I’m making two YouTube accounts for education reels.",
-    "links": [
-      { "app": "youtube", "label": "first account, coming soon" },
-      { "app": "youtube", "label": "second account, coming soon" }
-    ]
-  },
-  {
-    "title": "social media club",
-    "text": "I was in my high school’s social media club.",
-    "links": []
-  }
-]
+{
+  "accounts": [
+    {
+      "app": "youtube",
+      "name": "Extrudition",
+      "text": "CAD exam problems, solved step by step. I started it while I was doing my CSWA exam.",
+      "href": "https://www.youtube.com/@Extrudition",
+      "picture": "",
+      "colour": "#1b5fc4"
+    },
+    {
+      "app": "instagram",
+      "name": "leu.teri0",
+      "text": "My art and my music.",
+      "href": "https://www.instagram.com/leu.teri0/",
+      "picture": "",
+      "colour": "#8a2f8f"
+    },
+    {
+      "app": "pinterest",
+      "name": "1030kbt",
+      "text": "My Pinterest.",
+      "href": "https://www.pinterest.com/1030kbt",
+      "picture": "/images/kbt-avatar-head.png",
+      "colour": "#1b1d20"
+    },
+    {
+      "app": "youtube",
+      "name": "One more education channel",
+      "text": "Coming soon."
+    }
+  ],
+  "club": "I was in my high school’s social media club."
+}

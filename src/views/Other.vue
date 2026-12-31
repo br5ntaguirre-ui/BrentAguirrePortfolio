@@ -9,20 +9,25 @@
     </div>
 
     <div class="main">
-      <PageSection v-for="item in items" :key="item.title" :title="item.title">
-        <p>{{ item.text }}</p>
-        <AppLinks v-if="item.links.length" :links="item.links" />
+      <PageSection title="accounts">
+        <ul class="accounts">
+          <li v-for="account in accounts" :key="account.name"><AccountButton :account="account" /></li>
+        </ul>
+      </PageSection>
+      <PageSection title="social media club">
+        <p>{{ other.club }}</p>
       </PageSection>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
+import AccountButton, { type Account } from '@/components/AccountButton.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
 import PageSection from '@/components/PageSection.vue'
 import other from '@/data/other.json'
 
-// Add to src/data/other.json to grow this part. A link without an "href" shows as coming soon.
-const items = other as { title: string; text: string; links: AppLink[] }[]
+// Add to src/data/other.json to grow the list. An account without an "href" shows as coming soon,
+// and "colour" is the main colour of its profile picture.
+const accounts = other.accounts as Account[]
 </script>
