@@ -11,7 +11,7 @@ body{--strip-w:104px;--pad:max(40px,(100vw - var(--strip-w) - 1180px)/2);--bg:#f
 body[data-page="home"]{--strip:#a3123a;--spine:#fff;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a3123a}
 body[data-page="projects"]{--strip:#f07818;--spine:#241000;--ink:#0c1420;--soft:#424c58;--rule:#0c1420;--hi:#0b62b0}
 :is(body[data-page="media"],[data-part="esss"]){--end:#d3e6f5;--strip:#1b75bb;--spine:#fff;--ink:#101820;--soft:#3d4d5b;--rule:#9db4c8;--hi:#1b6ba8}
-:is(body[data-strip="kbt"],[data-part="kbt"],[data-page="media"] .foot){--end:#dfe5ea;--strip:#0b0c0e;--spine:#fff;--ink:#101316;--soft:#444c54;--rule:#a5adb5;--hi:#101316}
+:is(body[data-strip="kbt"],[data-part="kbt"]){--end:#dfe5ea;--strip:#0b0c0e;--spine:#fff;--ink:#101316;--soft:#444c54;--rule:#a5adb5;--hi:#101316}
 body[data-page="contact"]{--strip:#f0b3c1;--spine:#4a1526;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a23a5e}
 
 /* the same pages at night: the strips keep their colours */
@@ -19,7 +19,7 @@ html.dark{--bar:#23272d;--bar-ink:#f3f4f5;color-scheme:dark}
 .dark body[data-page="home"]{--bg:#140a0e;--ink:#f6ecef;--soft:#c4b3b8;--rule:#5a4149;--hi:#ff8ba6}
 .dark body[data-page="projects"]{--bg:#0b1118;--ink:#eef3f8;--soft:#adb8c4;--rule:#eef3f8;--hi:#62b2f2}
 .dark :is(body[data-page="media"],[data-part="esss"]){--end:#122a3d;--bg:#0b141c;--ink:#edf4fa;--soft:#aebecb;--rule:#36495a;--hi:#79bff0}
-.dark :is(body[data-strip="kbt"],[data-part="kbt"],[data-page="media"] .foot){--end:#23292f;--strip:#000;--bg:#15181b;--ink:#f1f3f5;--soft:#b3bac1;--rule:#454c53;--hi:#f1f3f5}
+.dark :is(body[data-strip="kbt"],[data-part="kbt"]){--end:#23292f;--strip:#000;--bg:#15181b;--ink:#f1f3f5;--soft:#b3bac1;--rule:#454c53;--hi:#f1f3f5}
 .dark body[data-page="contact"]{--bg:#120b0f;--veil:18 11 15;--ink:#f8edf1;--soft:#cbb8bf;--rule:#5a4149;--hi:#f3a9bf}
 
 /* ============ base ============ */
@@ -52,7 +52,7 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .spine:focus-visible{outline-color:currentColor;outline-offset:-6px}
 .site{margin-left:var(--strip-w);min-height:100vh;display:flex;flex-direction:column}
 
-/* ============ navigation and footer ============ */
+/* ============ navigation ============ */
 /* one tab bar for every page: same place, same size, same colours */
 .top{position:fixed;z-index:5;top:12px;right:max(20px,var(--pad));color:var(--bar-ink)}
 .top nav{position:relative;display:flex;gap:0 24px;padding:0 14px 0 20px;background:var(--bar);border-radius:24px;box-shadow:0 1px 10px rgba(16,20,24,.12)}
@@ -78,7 +78,6 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .sound+.song+.lamp{margin-left:-20px}
 .mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
-.foot{margin-top:auto;padding:72px var(--pad) 28px;font-size:14px;color:var(--soft)}
 
 /* ============ opening the site: a wireframe draws, then each piece lands in its box ============ */
 .build{position:fixed;z-index:8;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink)}
@@ -108,8 +107,7 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .building .me{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.2s both}
 .building h1{animation:land-rise .5s ease-out 1.15s both}
 .building .lede{animation:land-rise .5s ease-out 1.3s both}
-.building :is(.mail,.boxes){animation:land-rise .5s ease-out 1.45s both}
-.building .foot{animation:land-fade .5s ease 1.7s both}
+.building :is(.mail,.apps){animation:land-rise .5s ease-out 1.45s both}
 .building .s{transition-delay:1.5s}
 @keyframes land-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes land-left{from{clip-path:inset(-14px -14px -14px 100%)}to{clip-path:inset(-14px)}}
@@ -144,6 +142,7 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 @keyframes settle{from{transform:scale(1.05)}}
 .cap{position:relative;z-index:2}
 :is(main,.main){display:flex;flex-direction:column;gap:56px;padding:0 var(--pad)}
+main{padding-bottom:88px}
 .s{display:flex;flex-direction:column;gap:18px}
 .c{display:flex;flex-direction:column;gap:28px;container-type:inline-size}
 .c p,.lede{max-width:62ch}
@@ -152,6 +151,20 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .text{display:flex;flex-direction:column;gap:14px}
 .links{display:flex;flex-wrap:wrap;gap:0 24px}
 .links a{line-height:36px;color:var(--ink)}
+/* profiles on other sites: pointing at one turns it the app's own colours */
+.apps{display:flex;flex-wrap:wrap;gap:10px}
+.apps a{display:flex;align-items:center;gap:10px;padding:0 18px 0 14px;border:1px solid var(--rule);border-radius:23px;color:var(--ink);line-height:44px;font-size:15px;text-decoration:none;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.apps svg{flex:none}
+.instagram{--app:#d62976;--app-bg:linear-gradient(70deg,#f58529,#dd2a7b 42%,#8134af 80%,#515bd4)}
+.tiktok{--app:currentColor;--app-bg:#000}
+.youtube{--app:#e60000}
+.spotify{--app:#1ed760;--app-ink:#000}
+.pinterest{--app:#e60023}
+.linkedin{--app:#0a66c2}
+.apps a:is(:hover,:focus-visible){background:var(--app-bg,var(--app)) border-box;border-color:transparent;color:var(--app-ink,#fff)}
+.apps .tiktok:is(:hover,:focus-visible) svg{filter:drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55)}
+/* no pointer to hover with, so the logos are in colour from the start */
+@media(hover:none){.apps svg{color:var(--app)}.apps a:is(:hover,:focus-visible) svg{color:inherit}}
 
 /* sections fade up the first time they are seen */
 .s{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
@@ -336,7 +349,6 @@ figcaption{padding-top:8px;color:var(--soft)}
 .part{color:var(--ink);background:linear-gradient(180deg,var(--start,#fbfcfd) 60%,var(--end));padding-bottom:88px}
 .dark .part{--start:var(--bg)}
 .club{background:var(--end);padding-bottom:0}
-[data-page="media"] .foot{background:var(--end)}
 @media(min-width:1000px){
   .part .s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px}
 }
@@ -351,12 +363,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 .mail li{display:flex;flex-direction:column;align-items:center;gap:4px}
 .mail span{font-size:14px;color:var(--soft)}
 .mail a{padding:4px 0 10px;border-bottom:1px solid;font-size:clamp(20px,2.1vw,28px);line-height:1.4;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
-.mail i,.boxes i{display:inline-block;padding-left:8px;font-size:.75em;font-style:normal}
-.boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.boxes a{padding:0 20px;border:1px solid;line-height:46px;font-size:15px;text-decoration:none}
+.mail i{display:inline-block;padding-left:8px;font-size:.75em;font-style:normal}
+[data-page="contact"] .apps{justify-content:center}
 .mail a:hover{border-bottom-width:2px;padding-bottom:9px}
-.boxes a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-[data-page="contact"] .foot{position:absolute;z-index:1;bottom:0;left:0;padding:0 40px 28px;color:#fff;text-shadow:0 1px 6px rgba(20,10,20,.9)}
 [data-page="contact"] .site{position:relative}
 
 /* ============ narrow windows ============ */
@@ -414,16 +423,13 @@ figcaption{padding-top:8px;color:var(--soft)}
   [data-page="contact"] h1{font-size:52px}
   .mail{flex-direction:column;justify-content:flex-start;padding:36px 0 24px}
   .mail li{align-items:flex-start}
-  .boxes{gap:24px;justify-content:flex-start}
-  .boxes a{padding:0;border:0;text-decoration:underline}
-  .boxes a:hover{background:none;color:inherit}
+  [data-page="contact"] .apps{justify-content:flex-start}
   .where{padding-top:28px;font-size:14px;color:var(--soft)}
   [data-page="contact"] .art{position:relative;inset:auto;margin:0 20px}
   [data-page="contact"] .art::after{display:none}
   [data-page="contact"] .art>*{position:static}
   [data-page="contact"] .art .full{height:auto;aspect-ratio:6/5}
   [data-page="contact"] figcaption{font-style:italic}
-  [data-page="contact"] .foot{position:static;padding:32px 20px 24px;color:var(--soft);text-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -433,6 +439,6 @@ figcaption{padding-top:8px;color:var(--soft)}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
-  .building :is(.strip,.top nav,.page .art img,.wires,.me,h1,.lede,.mail,.boxes),.build :is(rect,path){animation-name:land-fade!important}
+  .building :is(.strip,.top nav,.page .art img,.wires,.me,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }

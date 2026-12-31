@@ -24,7 +24,7 @@ const pieces: [selector: string, at: number, photo?: boolean][] = [
   ['.me img', 1200, true],
   ['h1', 1150],
   ['.lede', 1300],
-  ['.s, .mail, .boxes', 1450]
+  ['.s, .mail, .apps', 1450]
 ]
 const inputs = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const
 let timer = 0

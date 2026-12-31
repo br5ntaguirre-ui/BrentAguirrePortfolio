@@ -69,12 +69,12 @@
                 December 2026
               </dd>
             </div>
-            <div><dt>scholarship</dt><dd>C.W. Mackenzie Fund scholarship, $500</dd></div>
+            <div><dt>scholarship</dt><dd>C.W. Mackenzie Fund scholarship, $500, May 2025</dd></div>
             <div>
               <dt>award</dt>
               <dd>
                 Engineering Science Undergraduate Student Project Award (ESSEF), received twice with
-                the wire jumper factory team
+                the wire jumper factory team, including $550 in 2026
               </dd>
             </div>
             <div>

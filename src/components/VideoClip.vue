@@ -15,7 +15,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 defineProps<{ src: string; poster: string; alt: string; cap: string }>()
 
-// Silent clips play only while they are on screen, and never on their own for visitors who ask for less motion.
+// Silent clips play by themselves while they are on screen. Each has a pause button, and stays paused once it is used.
 const el = ref<HTMLVideoElement | null>(null)
 const playing = ref(false)
 let stopped = false
@@ -30,7 +30,6 @@ function toggle() {
 }
 
 onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   seen = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) el.value?.pause()
     else if (!stopped) play()

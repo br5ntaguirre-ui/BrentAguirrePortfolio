@@ -7,7 +7,6 @@
   <div class="site">
     <Navigation />
     <RouterView :key="pageKey" />
-    <Footer />
   </div>
 </template>
 
@@ -15,7 +14,6 @@
 import { computed, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import Navigation from '@/components/Navigation.vue'
-import Footer from '@/components/Footer.vue'
 import PageBuild from '@/components/PageBuild.vue'
 
 const route = useRoute()
