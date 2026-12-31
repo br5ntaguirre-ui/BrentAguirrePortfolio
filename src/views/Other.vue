@@ -14,6 +14,10 @@
           <li v-for="account in accounts" :key="account.name"><AccountButton :account="account" /></li>
         </ul>
       </PageSection>
+      <PageSection title="my art">
+        <p>{{ other.art.text }}</p>
+      </PageSection>
+      <PageSection class="across pieces"><ArtWall :pieces="other.art.pieces" /></PageSection>
       <PageSection title="social media club">
         <p>{{ other.club }}</p>
       </PageSection>
@@ -24,6 +28,7 @@
 <script setup lang="ts">
 import AccountButton, { type Account } from '@/components/AccountButton.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
+import ArtWall from '@/components/ArtWall.vue'
 import PageSection from '@/components/PageSection.vue'
 import other from '@/data/other.json'
 

@@ -31,5 +31,20 @@
       "text": "Coming soon."
     }
   ],
-  "club": "I was in my high school’s social media club."
+  "art": {
+    "text": "I make photo blends inspired by the 2000s, a bit like dreamscapes. This is my art as leu.teri0.",
+    "pieces": [
+      {
+        "src": "/images/art/leuterio-1.jpg",
+        "small": "/images/art/leuterio-1-small.jpg",
+        "alt": "Photo blend of a figure in a dark coat leaning on a railing by the water, with pixelated white wings, music notes and a pale forest in a bright blue sky, signed leuterio"
+      },
+      {
+        "src": "/images/art/leuterio-2.jpg",
+        "small": "/images/art/leuterio-2-small.jpg",
+        "alt": "Photo blend of Brent making hand signs in front of a harbour pier, with an upside-down pixelated forest for a sky, city lights on the water and the words the world is music"
+      }
+    ]
+  },
+  "club": "I was in the social media club at École Riverside Secondary School, where I helped manage the school’s social media."
 }

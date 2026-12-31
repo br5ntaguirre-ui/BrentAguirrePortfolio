@@ -214,6 +214,20 @@ a.account:hover .on{transform:scale(1.18)}
 .account.soon{border:1px dashed var(--rule);background:none;color:var(--soft)}
 .soon .face{background:color-mix(in srgb,var(--strip) 12%,transparent);color:inherit}
 
+/* artwork, large, two to a row; picking one shows it on its own */
+.pieces>span:empty{display:none}
+.wall{display:grid;gap:20px}
+@container (min-width:640px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wall button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.wall button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wall img{display:block;width:100%;height:auto}
+.artview{width:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible;cursor:zoom-out;animation:sheet-in .3s cubic-bezier(.2,.7,.2,1)}
+.artview::backdrop{background:rgb(4 8 12/.88)}
+.artview img{display:block;width:min(100vw - 32px,(100dvh - 32px)*4/3);height:auto}
+html:has(.artview[open]){overflow:hidden}
+.shut{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(10 12 16/.7);color:#fff;cursor:pointer}
+.shut:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
 /* sections fade up the first time they are seen */
 .s{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .s.in{opacity:1;transform:none}
