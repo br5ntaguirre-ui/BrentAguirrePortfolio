@@ -8,6 +8,7 @@
   <div class="site">
     <Navigation />
     <RouterView :key="pageKey" />
+    <PageFoot />
   </div>
   <MusicButton />
 </template>
@@ -17,6 +18,7 @@ import { computed, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import Navigation from '@/components/Navigation.vue'
 import MusicButton from '@/components/MusicButton.vue'
+import PageFoot from '@/components/PageFoot.vue'
 import PageBuild from '@/components/PageBuild.vue'
 import StripIcon from '@/components/StripIcon.vue'
 
