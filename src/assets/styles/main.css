@@ -351,16 +351,17 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] .own{font-size:19px;line-height:1.65}
 .slot{max-width:none!important;padding:22px 24px;border:1px dashed var(--rule);font-size:16px}
 /* two big ways in: the one you point at opens wider */
-.doors{position:relative;display:flex;gap:20px;height:clamp(360px,calc(100vh - 490px),520px);margin-top:20px;padding:0 max(24px,var(--pad) - 160px)}
+.doors{position:relative;display:flex;height:clamp(360px,calc(100vh - 470px),520px)}
 .door{position:relative;flex:1 1 0;color:#fff;text-decoration:none;transition:flex-grow .55s cubic-bezier(.3,.7,.2,1)}
 .door:is(:hover,:focus-visible){flex-grow:1.2}
-.door:focus-visible{outline-offset:4px}
-/* the picture burns out to the page at its edges, like the train photo, with a hairline frame inside it */
-.scene{position:absolute;inset:0;overflow:hidden;--burn:transparent,#000 26px,#000 calc(100% - 26px),transparent;-webkit-mask:linear-gradient(var(--burn)),linear-gradient(90deg,var(--burn));-webkit-mask-composite:source-in;mask:linear-gradient(var(--burn)) intersect,linear-gradient(90deg,var(--burn))}
+.door:focus-visible{outline-color:#fff;outline-offset:-8px}
+/* each picture fills its half edge to edge, with a hairline frame inside it */
+.scene{position:absolute;inset:0;overflow:hidden}
 .scene video{width:100%;height:100%;object-fit:cover;display:block}
-.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 60% at 72% 0,rgba(255,244,242,.42),transparent),linear-gradient(transparent 50%,rgba(40,8,20,.82))}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(40,8,20,.82))}
 .door::after{content:"";position:absolute;inset:22px;border:1px solid rgba(255,255,255,.6);pointer-events:none}
 .door :is(h2,p){position:absolute;z-index:1;left:46px;right:46px}
+.door:first-child :is(h2,p){left:max(46px,var(--pad))}
 .door h2{bottom:74px}
 [data-page="home"] .door h2{font-size:34px;letter-spacing:.12em}
 .door p{bottom:44px;font-size:16px}
@@ -370,7 +371,7 @@ figcaption{padding-top:8px;color:var(--soft)}
 .half img{position:relative;z-index:1;height:62%;width:auto;filter:brightness(0) invert(1)}
 .half+.half img{height:88%;align-self:flex-end;margin-right:-14px;filter:none}
 .scene .half .dots{position:absolute;left:46px;top:46px;width:80px;height:50px;opacity:.7}
-.hold{position:absolute;z-index:2;top:32px;left:calc(max(24px,var(--pad) - 160px) + 32px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(16,10,14,.55);color:#fff;cursor:pointer}
+.hold{position:absolute;z-index:2;top:32px;left:32px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(16,10,14,.55);color:#fff;cursor:pointer}
 .hold:hover{background:#141015}
 .hold:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* experience: one section at a time */
@@ -382,7 +383,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 .exp-panels{display:grid;padding-top:32px}
 .exp-panels>div{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transition:opacity .3s ease}
 .exp-panels>.shown{visibility:visible;opacity:1}
-.exp article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px}
+.exp article{display:grid;grid-template-columns:200px minmax(0,1fr) 64px;gap:4px 28px}
+/* the organisation's logo, on the right of its entry; a white tile keeps it readable at night */
+.crest{box-sizing:border-box;width:64px;height:64px;padding:8px;object-fit:contain;background:#fff;border:1px solid var(--rule)}
 .exp article div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .exp h3{font-size:21px}
 .exp .m{padding-top:5px}
@@ -593,11 +596,12 @@ html:has(.sheet[open]){overflow:hidden}
   .door h2{bottom:86px}
   .half{--in:10%}
   .door+.door p{right:44%}
-  .door :is(h2,p){left:38px;right:30px}
-  .doors{margin-top:0;padding:0 8px;gap:8px}
+  .door :is(h2,p),.door:first-child :is(h2,p){left:38px;right:30px}
   .exp-tabs{gap:0 22px}
   .exp-tabs button{font-size:16px;line-height:44px}
-  .exp article{grid-template-columns:minmax(0,1fr)}
+  .exp article{grid-template-columns:minmax(0,1fr) 48px;gap:4px 16px}
+  .exp article .m{grid-column:1/-1}
+  .crest{width:48px;height:48px;padding:5px}
 
   [data-page="projects"] .hero{padding:290px 20px 40px}
   [data-page="projects"] .art{height:260px}
