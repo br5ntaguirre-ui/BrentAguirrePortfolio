@@ -1,67 +1,94 @@
 <template>
-  <div ref="root" class="page" id="page-home">
-    <header class="hero wrap">
-      <span class="label rv">• 001 — portfolio</span>
-      <div class="logo-stack" data-parallax="-0.03">
-        <div class="logo-ghost logotype" aria-hidden="true">brent aguirre</div>
-        <h1 class="logotype chrome-sheen rv" style="--rvd:90ms">brent aguirre</h1>
+  <div class="page">
+    <div class="hero">
+      <div class="art" aria-hidden="true">
+        <ArtPhoto class="full" name="home" />
+        <svg class="flowers" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+          <g v-for="([x, y, turn, size, opacity], n) in flowers" :key="n" :transform="`translate(${x} ${y}) rotate(${turn}) scale(${size})`" :opacity="opacity">
+            <g class="turn" :style="{ animationDuration: `${36 + n * 5}s` }">
+              <ellipse v-for="petal in 6" :key="petal" cy="-9.5" rx="3.1" ry="6" :transform="`rotate(${petal * 60})`" />
+              <circle r="2.4" />
+            </g>
+          </g>
+        </svg>
       </div>
-      <p class="editorial rv" style="--rvd:200ms">
-        Engineering student with a focus on digital creation and community impact. Placeholder for
-        your about description here.
-      </p>
-      <div class="hero-meta rv" style="--rvd:280ms">
-        <span class="label">portfolio / 2026</span>
-        <span class="label">•2026 — ver 2.0</span>
-      </div>
-      <div class="clover-wrap rv" style="--rvd:360ms" data-parallax="0.06">
-        <svg class="bob" width="58" height="58" viewBox="0 0 100 100" aria-hidden="true"><use href="#cloverArt" /></svg>
-      </div>
-    </header>
-
-    <section class="about wrap">
-      <div class="ghost-word" aria-hidden="true" data-parallax="0.05">about</div>
-      <div class="about-head">
-        <span class="label rv">about — who i am</span>
-        <h2 class="display text-chrome rv" style="--rvd:100ms">who i am</h2>
-      </div>
-      <div class="about-grid">
-        <p class="editorial rv">
-          I'm Brent Aguirre, an engineering student passionate about creating digital experiences
-          that matter. My journey spans from building robust technical solutions to crafting
-          compelling digital narratives.
-        </p>
-        <p class="editorial rv" style="--rvd:130ms">
-          Beyond the code, I've built a strong presence in social media content creation—managing
-          campaigns for student societies and personal projects that have reached and inspired
-          thousands. I believe in the power of combining technical excellence with creative vision
-          to build something truly impactful.
-        </p>
-      </div>
-      <figure class="about-band rv" style="--rvd:200ms;margin-left:auto;margin-right:auto">
-        <img src="/images/rain-glass.jpg" alt="rain droplets on glass, city lights in bokeh" />
-        <span class="cap">signal through glass — 10:30pm</span>
+      <figure class="me">
+        <img src="/images/brent.jpg" alt="Brent Aguirre in the SFU lab, holding a spool of black wire" width="480" height="600" />
       </figure>
-      <!-- placeholder hrefs — insert real links later -->
-      <div class="else-row rv" style="--rvd:280ms">
-        <span class="label">my tastes —</span>
-        <a class="else-pill else-pill--spotify" href="#" @click.prevent title="link coming soon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-          spotify
-        </a>
-        <a class="else-pill else-pill--pinterest" href="#" @click.prevent title="link coming soon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>
-          pinterest
-        </a>
+      <div class="cap">
+        <h1><span>brent</span> <span>aguirre</span></h1>
+        <p class="lede">I study engineering at Simon Fraser University.</p>
       </div>
-    </section>
+    </div>
+
+    <div class="doors">
+      <RouterLink class="door" to="/projects">
+        <div class="scene">
+          <video ref="clip" src="/videos/jumper-cut.mp4" poster="/videos/jumper-cut.jpg" muted loop playsinline preload="metadata" aria-hidden="true" @play="playing = true" @pause="playing = false"></video>
+        </div>
+        <h2>projects</h2>
+        <p>wire jumper factory, handmade CNC machine</p>
+      </RouterLink>
+      <RouterLink class="door media" to="/media">
+        <div class="scene">
+          <div class="half"><i class="dots"></i><img src="/images/esss-logo.png" alt="" /></div>
+          <div class="half"><img src="/images/kbt-avatar.png" alt="" /></div>
+        </div>
+        <h2>media</h2>
+        <p>engineering student society, @1030kbt</p>
+      </RouterLink>
+      <button type="button" class="hold" :aria-label="playing ? 'Pause the video' : 'Play the video'" @click="toggle">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12-7.5z'" /></svg>
+      </button>
+    </div>
+
+    <main>
+      <PageSection v-if="home.about.length || home.draft" title="about me">
+        <div class="text own">
+          <p v-for="line in home.about" :key="line">
+            <template v-for="(part, n) in line.split(/(jumperfactory\.ca)/)" :key="n">
+              <a v-if="n % 2" :href="`https://${part}/`" target="_blank" rel="noopener">{{ part }}</a><template v-else>{{ part }}</template>
+            </template>
+          </p>
+          <p v-if="!home.about.length" class="slot">This part is waiting for your own words.</p>
+        </div>
+      </PageSection>
+      <PageSection title="experience">
+        <ExperienceTabs :groups="groups" />
+      </PageSection>
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { usePageEffects } from '@/composables/usePageEffects'
+import { onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
+import ArtPhoto from '@/components/ArtPhoto.vue'
+import PageSection from '@/components/PageSection.vue'
+import ExperienceTabs from '@/components/ExperienceTabs.vue'
+import home from '@/data/home.json'
 
-const root = ref<HTMLElement | null>(null)
-usePageEffects(root)
+// While home.json says "draft", empty parts show where the missing words go. Otherwise they stay hidden.
+const groups = home.experience.filter((group) => group.entries.length || home.draft)
+
+// The clip has no sound, so it plays for everyone, and the button stops it.
+const clip = ref<HTMLVideoElement | null>(null)
+const playing = ref(false)
+function toggle() {
+  if (!clip.value) return
+  if (clip.value.paused) clip.value.play().catch(() => {})
+  else clip.value.pause()
+}
+onMounted(() => {
+  if (!clip.value) return
+  clip.value.muted = true
+  clip.value.play().catch(() => {})
+})
+
+// x, y, rotation, scale, opacity
+const flowers = [
+  [92, 92, 8, 1.4, 0.55], [150, 178, 30, 1.9, 0.9], [262, 96, 12, 1, 0.8], [228, 292, 40, 1.9, 0.35],
+  [360, 148, 20, 1.4, 0.95], [474, 104, 50, 1.9, 0.9], [212, 436, 33, 1, 0.8], [560, 236, 14, 1.4, 0.7],
+  [300, 352, 48, 1, 0.6], [96, 398, 26, 1.4, 0.5]
+]
 </script>

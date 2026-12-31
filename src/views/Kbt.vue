@@ -1,62 +1,106 @@
 <template>
-  <div ref="root" class="page" id="page-kbt">
-    <div class="kbt-bg" data-parallax="-0.09" aria-hidden="true"></div>
-    <div class="bub" style="width:110px;height:110px;left:5%;top:18%" data-parallax="0.07"></div>
-    <div class="bub" style="width:48px;height:48px;left:12%;top:46%" data-parallax="0.1"></div>
-    <div class="bub" style="width:24px;height:24px;left:8%;top:62%" data-parallax="0.13"></div>
-    <svg class="k-clover bob" width="66" height="66" viewBox="0 0 100 100" aria-hidden="true"><use href="#cloverArt" /></svg>
-    <div class="wrap inner">
-      <hr class="rule rule--marks" />
-      <div class="kbt-head">
-        <span class="label rv">003 — @1030kbt</span>
-        <h2 class="display rv" style="--rvd:100ms">@1030kbt</h2>
+  <section id="kbt" class="part" data-part="kbt">
+    <div class="hero">
+      <div class="art" aria-hidden="true">
+        <ArtPhoto class="full" name="kbt" />
+        <i class="dots"></i>
       </div>
-      <p class="kbt-desc rv" style="--rvd:150ms">
-        Your account description goes here — replace this with how you'd describe @1030kbt in your
-        own words.
-      </p>
-
-      <div class="kbt-sub"><span class="label rv">recent posts</span></div>
-      <div class="kbt-grid">
-        <a
-          v-for="(post, n) in posts"
-          :key="n"
-          class="kbt-card gloss rv"
-          :style="{ '--rvd': `${post.delay}ms` }"
-          href="https://instagram.com/1030kbt"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="card-img"><img :src="post.src" :alt="`Recent post ${n + 1}`" /></div>
-          <h3 class="card-title">recent post {{ String(n + 1).padStart(2, '0') }}</h3>
-          <p class="card-desc">placeholder — swap for your latest post</p>
-        </a>
-      </div>
-
-      <div class="kbt-sub" style="margin-top:clamp(2rem,4.5vw,3rem)"><span class="label rv">other platforms</span></div>
-      <div class="platforms rv">
-        <a class="plat-pill" href="https://instagram.com/1030kbt" target="_blank" rel="noopener noreferrer">instagram<span class="streak"></span></a>
-        <a class="plat-pill" href="https://youtube.com/@yourusername" target="_blank" rel="noopener noreferrer">youtube<span class="streak"></span></a>
-        <a class="plat-pill" href="https://tiktok.com/@yourusername" target="_blank" rel="noopener noreferrer">tiktok<span class="streak"></span></a>
-        <a class="plat-pill" href="https://facebook.com/yourusername" target="_blank" rel="noopener noreferrer">facebook<span class="streak"></span></a>
-      </div>
+      <div class="cap"><h1>@1030kbt</h1></div>
     </div>
-  </div>
+
+    <div class="main">
+      <PageSection title="the account">
+        <div class="with">
+          <picture>
+            <source srcset="/images/kbt-avatar.png" media="(prefers-reduced-motion: reduce)" />
+            <img class="ava" src="/images/kbt-avatar-spin.gif" alt="@1030kbt avatar: a drawn character with dark hair and goggles" />
+          </picture>
+          <div class="text">
+            <p>
+              I document my life as an engineering student here. I started the account in my first
+              year of engineering.
+            </p>
+            <AppLinks :links="accounts" />
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection title="so far">
+        <StatRow :stats="kbt.totals.stats" />
+        <p class="m">counted {{ kbt.totals.countedOn }}</p>
+      </PageSection>
+
+      <PageSection title="what I film with">
+        <div class="with">
+          <figure class="gear">
+            <img src="/images/powershot-a570.jpg" alt="A silver Canon PowerShot A570 IS seen from the front" width="860" height="747" loading="lazy" />
+            <figcaption>
+              Photo: <a href="https://commons.wikimedia.org/wiki/File:Canon_powershot_a570_is.jpg" target="_blank" rel="noopener">Vibrantspirit</a>,
+              <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped
+            </figcaption>
+          </figure>
+          <div class="text">
+            <p>
+              A <a href="https://global.canon/en/c-museum/product/dcc542.html" target="_blank" rel="noopener">Canon PowerShot A570 IS</a>,
+              a point-and-shoot from 2007. It has 7.1 megapixels, records 640 by 480 video and runs on
+              two AA batteries.
+            </p>
+            <p>
+              The rest of what I use for videos is on
+              <a href="https://www.amazon.ca/shop/1030kbt?tag=1030kbt-20" target="_blank" rel="sponsored noopener">my Amazon storefront</a>.
+            </p>
+            <p class="fine">
+              The storefront is an affiliate link. As an Amazon Associate I earn from qualifying
+              purchases.
+            </p>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection title="teaching">
+        <div class="text">
+          <p>I also use the account to teach and speak in public. This is a talk I gave on object-oriented programming, explained in Minecraft terms.</p>
+          <TubeVideo id="WQRgbkbcZ3U" title="Explaining object-oriented programming in Minecraft terms, uncut." />
+        </div>
+      </PageSection>
+
+      <PageSection title="partners">
+        <ul v-if="partners.length" class="posts">
+          <li v-for="partner in partners" :key="partner.name">
+            <a :href="partner.href" target="_blank" rel="sponsored noopener">{{ partner.name }}</a> {{ partner.what }}
+          </li>
+        </ul>
+        <div v-else class="text">
+          <p>No brand partners yet. If your brand would fit @1030kbt, I'd like to hear from you.</p>
+        </div>
+        <p class="links"><a href="mailto:kaboomtoon@gmail.com">kaboomtoon@gmail.com</a></p>
+      </PageSection>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { usePageEffects } from '@/composables/usePageEffects'
+import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
+import ArtPhoto from '@/components/ArtPhoto.vue'
+import PageSection from '@/components/PageSection.vue'
+import StatRow from '@/components/StatRow.vue'
+import TubeVideo from '@/components/TubeVideo.vue'
+import kbt from '@/data/kbt.json'
 
-const posts = [
-  { src: '/images/kbt-post-01.jpg', delay: 0 },
-  { src: '/images/rain-glass.jpg', delay: 110 },
-  { src: '/images/kbt-post-03.jpg', delay: 220 },
-  { src: '/images/kbt-post-04.jpg', delay: 160 },
-  { src: '/images/city-night.jpg', delay: 270 },
-  { src: '/images/kbt-post-06.jpg', delay: 330 }
+const accounts: AppLink[] = [
+  { app: 'instagram', label: 'Instagram', href: 'https://instagram.com/1030kbt' },
+  { app: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@1030kbt' },
+  { app: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@1030kbt' },
+  { app: 'spotify', label: 'Spotify', href: 'https://open.spotify.com/user/0vfukv3d3e0gb5i0fbahgjoxq' }
 ]
 
-const root = ref<HTMLElement | null>(null)
-usePageEffects(root)
+interface Partner {
+  name: string
+  what: string
+  href: string
+}
+
+// Add a partner here once an agreement is confirmed, e.g.
+// { name: 'Brand', what: 'What we make together', href: 'https://…' }
+const partners: Partner[] = []
 </script>

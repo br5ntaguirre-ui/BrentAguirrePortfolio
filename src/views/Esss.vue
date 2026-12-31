@@ -1,77 +1,70 @@
 <template>
-  <div ref="root" class="page" id="page-esss">
-    <div class="bgimg"></div>
-    <div class="bgfade"></div>
-    <div class="n-dots halftone halftone-fade"></div>
-    <div class="wrap inner">
-      <div class="esss-ghost" aria-hidden="true" data-parallax="-0.04">
-        <span class="g1">esss</span><span class="g2">esss</span>
+  <section id="esss" class="part" data-part="esss">
+    <div class="hero">
+      <div class="art" aria-hidden="true">
+        <ArtPhoto class="full" name="esss" />
+        <i class="dots"></i>
       </div>
-      <hr class="rule rule--marks" />
-      <div class="sec-head">
-        <span class="label rv">002 — esss</span>
-      </div>
-
-      <div class="esss-intro rv">
-        <span class="logo-chip"><img src="/images/esss-logo.png" alt="ESSS logo" /></span>
-        <p class="esss-role">
-          <strong>Spirit Director</strong> at the SFU Engineering Science Student Society.
-          Placeholder for your role description — what you do, the energy you bring, and why it
-          matters.
-        </p>
-      </div>
-
-      <div class="esss-sub"><span class="label rv">videos — what i work on</span></div>
-      <div class="video-grid">
-        <article class="video-card rv">
-          <div class="v-thumb">
-            <img src="/images/city-night.jpg" alt="Video title placeholder" />
-            <span class="v-play" aria-hidden="true"></span>
-          </div>
-          <div class="v-body">
-            <h3 class="card-title">Video Title Placeholder</h3>
-            <p class="card-desc">Short description of a video you produced or edited for the ESSS.</p>
-          </div>
-        </article>
-        <article class="video-card rv" style="--rvd:130ms">
-          <div class="v-thumb">
-            <img src="/images/rain-glass.jpg" alt="Video title placeholder" />
-            <span class="v-play" aria-hidden="true"></span>
-          </div>
-          <div class="v-body">
-            <h3 class="card-title">Another Video Placeholder</h3>
-            <p class="card-desc">Short description of another video — swap in the real embed or link later.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="esss-sub"><span class="label rv">events — what i help set up</span></div>
-      <div class="event-grid">
-        <article class="event-card rv">
-          <figure class="card-img" style="margin:0 0 1rem">
-            <img src="/images/esss-event-01.jpg" alt="ESSS Event 1" />
-          </figure>
-          <h3 class="card-title">ESSS Event 1</h3>
-          <p class="card-desc">Your ESSS Spirit Director achievements and highlights</p>
-          <span class="role">role: spirit director</span>
-        </article>
-        <article class="event-card rv" style="--rvd:130ms">
-          <figure class="card-img" style="margin:0 0 1rem">
-            <img src="/images/esss-event-02.jpg" alt="ESSS Campaign" />
-          </figure>
-          <h3 class="card-title">ESSS Campaign</h3>
-          <p class="card-desc">Society initiatives and community impact</p>
-          <span class="role">role: spirit director</span>
-        </article>
-      </div>
+      <div class="cap"><h1>esss</h1></div>
     </div>
-  </div>
+
+    <div class="main">
+      <PageSection title="spirit director">
+        <div class="with">
+          <img class="logo" src="/images/esss-logo.png" alt="Engineering Science Student Society logo" />
+          <div class="text">
+            <p>
+              Since May 2026 I’ve been the Spirit Director for the SFU Engineering Science Student
+              Society. My job is to keep students engaged and make our events feel worth showing up
+              to: filming, interviewing, editing, and helping lead and run events on the ground.
+            </p>
+            <LinkRow :links="links" />
+          </div>
+        </div>
+        <StatRow :stats="esss.stats" />
+      </PageSection>
+
+      <PageSection title="most-liked reel">
+        <div class="with top-reel">
+          <ReelEmbed :href="featured.href" :label="featured.title" lazy>
+            <a :href="featured.href" target="_blank" rel="noopener">Watch on Instagram</a>
+          </ReelEmbed>
+          <div class="text">
+            <p class="big">{{ featured.likes }}<span>likes, {{ featured.comments }} comments</span></p>
+            <h3>{{ featured.title }}</h3>
+            <p class="r">{{ roles(featured.role) }}</p>
+            <p>{{ featured.desc }}</p>
+            <p>{{ featured.takeaway }}</p>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection class="across" title="events">
+        <p>Pick an event to see its reels.</p>
+        <EventGrid :events="esss.events" />
+        <p class="fine">
+          Likes and comments as of {{ esss.countedOn }}. Event photos from
+          <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>.
+        </p>
+      </PageSection>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { usePageEffects } from '@/composables/usePageEffects'
+import ArtPhoto from '@/components/ArtPhoto.vue'
+import EventGrid from '@/components/EventGrid.vue'
+import LinkRow from '@/components/LinkRow.vue'
+import PageSection from '@/components/PageSection.vue'
+import ReelEmbed from '@/components/ReelEmbed.vue'
+import StatRow from '@/components/StatRow.vue'
+import esss from '@/data/esss.json'
 
-const root = ref<HTMLElement | null>(null)
-usePageEffects(root)
+const featured = esss.featured
+const roles = (role: string) => role.split(' / ').join(', ')
+
+const links = [
+  { label: '@sfuengineers', href: 'https://www.instagram.com/sfuengineers/' },
+  { label: 'My LinkedIn', href: 'https://ca.linkedin.com/in/brent-aguirre-84153b336' }
+]
 </script>

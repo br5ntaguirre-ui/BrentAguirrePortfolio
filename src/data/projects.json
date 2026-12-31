@@ -1,51 +1,180 @@
 [
   {
     "slug": "jumper",
-    "featured": true,
-    "index": "project 001 — wire jumper factory",
     "title": "wire jumper factory",
-    "role": "hardware, software team",
-    "tileDesc": "Automates cutting and preparing jumper wires for engineering lab prep.",
-    "featuredDesc": "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
-    "thumb": "/images/jumper-01.jpg",
-    "thumbAlt": "wire jumper factory",
-    "body": [
-      "The Jumper Wire Factory is a machine that automates cutting and preparing jumper wires for educational environments. The system can accurately cut wires to designed lengths and precisely notch insulation, without damaging the conductor.",
-      "The project started as a way to give something back to the school. The engineering labs at SFU go through an enormous number of jumper wires every semester, and preparing them by hand is slow, repetitive work. We wanted a machine that could take that job over completely, so lab prep no longer depends on someone standing at a bench with a pair of strippers.",
-      "We kept the build resourceful. The motion system was recycled from an old Prusa i3 3D printer, and the frame came together from unused aluminum extrusions and screws we found around the SFU workshop. Nearly every custom part — the spool holder, the wire feed, the cutting carriage — was modelled in CAD and 3D printed in-house, which meant a part that failed in the morning could be redesigned and back on the machine by the afternoon.",
-      "The project was featured in EIM Technology’s STEM Pioneers magazine — issue 2, pages 21–23."
-    ],
-    "links": [
+    "when": "fall 2025 to now",
+    "role": "media, testing, hardware support, cad",
+    "summary": "A machine that cuts jumper wires to length and notches the insulation without damaging the conductor, so SFU's engineering labs don't have to prepare them by hand. I edit the photos and video, help test it, and handled the filament sensor design in Fusion.",
+    "stats": [
       {
-        "label": "read the feature — stem pioneers, issue 2 →",
-        "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/"
+        "value": "10 to 12 s",
+        "label": "for each wire"
+      },
+      {
+        "value": "0.5 mm",
+        "label": "cutting accuracy"
+      },
+      {
+        "value": "2,000+",
+        "label": "wires cut for one term of labs"
       }
     ],
-    "slides": [
-      { "src": "/images/jumper-01.jpg", "cap": "fig. 01 — early prototype of the wire jumper factory" },
-      { "src": "/images/jumper-02.jpg", "cap": "fig. 02 — wiring the control electronics at the bench" },
-      { "src": "/images/jumper-03.jpg", "cap": "fig. 03 — mid-build: frame, drivers and test wiring" }
+    "body": [
+      "It measures, cuts and notches jumper wires on its own, so SFU’s engineering labs don’t have to prepare them by hand.",
+      "We recycled the motion system from an old Prusa i3 printer, built the frame from spare aluminum extrusions and 3D printed nearly every custom part."
+    ],
+    "sections": [
+      {
+        "title": "my part",
+        "body": [
+          "I edit the photos and video, help with testing and hardware, and handled the filament sensor design in Fusion."
+        ],
+        "links": [],
+        "photo": {
+          "src": "/images/jumper-team.jpg",
+          "alt": "David Yin, Bryan Ma and Brent Aguirre holding bins and a spool of jumper wire, with the machine on the bench behind them",
+          "cap": "David Yin, Bryan Ma and me with a finished batch, in the SFU lab",
+          "width": 1600,
+          "height": 1067
+        }
+      },
+      {
+        "title": "what was hard",
+        "body": [
+          "Stripping was one of the hardest parts, so we switched to V-shaped blades. The feed motors needed gearboxes to push the wire. The rest was mostly chasing software problems and correcting parts in Fusion."
+        ],
+        "links": [],
+        "gallery": [
+          {
+            "size": "large",
+            "src": "/videos/jumper-carriage.mp4",
+            "poster": "/videos/jumper-carriage.jpg",
+            "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
+            "cap": "the carriage during a cut"
+          },
+          {
+            "size": "small",
+            "src": "/images/jumper-blade.jpg",
+            "width": 1220,
+            "height": 900,
+            "alt": "Close-up of the cutting head as it cuts a blue wire",
+            "cap": "the blades, up close"
+          }
+        ]
+      },
+      {
+        "title": "recognition",
+        "body": [
+          "The team received the Engineering Science Undergraduate Student Project Award (ESSEF) twice, and EIM Technology’s STEM Pioneers magazine featured the machine in issue 2."
+        ],
+        "links": [
+          {
+            "label": "Read the feature",
+            "href": "https://eimtechnology.com/stem-pioneers-pdf-read/#flipbook-df_6307/21/"
+          }
+        ]
+      }
+    ],
+    "links": [],
+    "site": {
+      "href": "https://jumperfactory.ca/",
+      "label": "jumperfactory.ca",
+      "photo": "/images/jumper-machine.jpg"
+    },
+    "video": {
+      "id": "xP4stNH-eFo",
+      "title": "I Spent a Year Building a Machine That Cuts Wire",
+      "poster": "/images/jumper-video.jpg"
+    },
+    "gallery": [
+      {
+        "size": "large",
+        "src": "/images/jumper-01.jpg",
+        "width": 1154,
+        "height": 815,
+        "alt": "Early prototype of the wire jumper factory on a lab bench",
+        "cap": "early prototype"
+      },
+      {
+        "size": "small",
+        "src": "/images/jumper-midbuild.jpg",
+        "width": 960,
+        "height": 1200,
+        "alt": "The frame, motor drivers and test wiring on a crowded bench",
+        "cap": "mid-build"
+      },
+      {
+        "size": "full",
+        "src": "/videos/jumper-cut.mp4",
+        "poster": "/videos/jumper-cut.jpg",
+        "alt": "The finished blue and orange machine feeding white wire off a spool and cutting it",
+        "cap": "one cut cycle"
+      },
+      {
+        "size": "small",
+        "src": "/images/jumper-wiring.jpg",
+        "width": 960,
+        "height": 1200,
+        "alt": "Two people wiring the control electronics at the bench",
+        "cap": "wiring the electronics"
+      },
+      {
+        "size": "large",
+        "src": "/videos/jumper-output.mp4",
+        "poster": "/videos/jumper-output.jpg",
+        "alt": "Finished white wires dropping from the machine into a blue bin",
+        "cap": "finished wires, into the bin"
+      }
     ]
   },
   {
     "slug": "cnc",
-    "featured": false,
-    "index": "project 002 — handmade diy cnc machine",
-    "title": "handmade diy cnc machine",
+    "title": "handmade CNC machine",
+    "when": "in progress",
     "role": "hardware, software",
-    "tileDesc": "Scratch-built cnc machine — early days, watch this space.",
-    "featuredDesc": "",
-    "thumb": null,
-    "thumbAlt": "handmade diy cnc machine",
+    "summary": "A CNC machine built from scratch by hand.",
+    "stats": [],
     "body": [
-      "Placeholder — this build is just getting started. A cnc machine built from scratch by hand; the full write-up, photos and progress notes will land here as the project takes shape."
+      "A CNC machine built from scratch by hand."
     ],
+    "sections": [],
     "links": [
       {
-        "label": "the tutorial we’re building from →",
+        "label": "The tutorial we’re building from",
         "href": "https://www.youtube.com/watch?v=iIKaBGbAQsc"
       }
     ],
-    "slides": []
+    "log": [
+      {
+        "title": "the plan",
+        "state": "now",
+        "text": "We picked Mindsparx’s step-by-step guide to a full-size CNC for about €500. The build is just getting started.",
+        "image": "/images/art/cnc-plan.jpg"
+      },
+      {
+        "title": "frame",
+        "state": "next",
+        "text": "Two sheets of 12 mm MDF, marked out with paper stencils. Then 15 m of metal angle and a short aluminum profile.",
+        "alt": "Line drawing of a CNC frame: a flat bed with a gantry across it"
+      },
+      {
+        "title": "motion",
+        "state": "next",
+        "text": "Four Nema 23 motors turn timing belts and a lead screw. Twenty V-groove bearings keep it all on track.",
+        "alt": "Line drawing of a motor turning a toothed belt"
+      },
+      {
+        "title": "electronics",
+        "state": "next",
+        "text": "An Arduino with a CNC shield and four DRV8825 drivers. A 24 V supply powers the motors.",
+        "alt": "Line drawing of a control board with four driver modules and two wires"
+      },
+      {
+        "title": "first cut",
+        "state": "next",
+        "text": "A compact router goes into the clamp. Then it cuts its first part.",
+        "alt": "Line drawing of a router bit cutting into a sheet"
+      }
+    ]
   }
 ]

@@ -1,175 +1,119 @@
 <template>
-  <div ref="root" class="page" id="page-projects">
-    <div class="p-streaks" aria-hidden="true">
-      <!-- intact wires — drift vertically at differing rates while scrolling -->
-      <span class="wire" style="top:14%" data-parallax="0.07"><i class="wl wl--b"></i></span>
-      <span class="wire" style="top:17.5%" data-parallax="-0.05"><i class="wl wl--o" style="height:2.5px"></i></span>
-      <span class="wire" style="top:21%" data-parallax="0.10"><i class="wl wl--b" style="opacity:.5"></i></span>
-      <span class="wire" style="top:52%" data-parallax="-0.08"><i class="wl wl--o" style="opacity:.6"></i></span>
-      <span class="wire" style="top:85.5%" data-parallax="0.06"><i class="wl wl--b" style="opacity:.7"></i></span>
-
-      <!-- severed wires — halves pull apart from the cut as you scroll -->
-      <span class="wire wire--cut" style="top:33%">
-        <i class="cut cut--l" data-parallax-x="-0.13" data-parallax-abs></i>
-        <i class="cut cut--r" data-parallax-x="0.13" data-parallax-abs></i>
-        <i class="spark"></i>
-      </span>
-      <span class="wire wire--cut" style="top:55.5%">
-        <i class="cut cut--l is-o" data-parallax-x="-0.09" data-parallax-abs></i>
-        <i class="cut cut--r is-o" data-parallax-x="0.09" data-parallax-abs></i>
-        <i class="spark spark--o" style="animation-delay:-1.4s"></i>
-      </span>
-      <span class="wire wire--cut" style="top:82%">
-        <i class="cut cut--l" data-parallax-x="-0.16" data-parallax-abs></i>
-        <i class="cut cut--r" data-parallax-x="0.16" data-parallax-abs></i>
-        <i class="spark" style="animation-delay:-2.6s"></i>
-      </span>
+  <div class="page">
+    <div class="hero">
+      <div ref="art" class="art" aria-hidden="true">
+        <ArtPhoto name="projects-a" class="pa" />
+        <ArtPhoto name="projects-b" class="pb" />
+        <ArtPhoto name="projects-c" class="pc" />
+        <i class="dots d1"></i>
+        <i class="dots d2"></i>
+        <!-- Two jumper wires run out of the side strip. The orange one is cut, and its ends drift apart on scroll. -->
+        <svg class="wires" viewBox="0 0 1176 520" preserveAspectRatio="none" fill="none">
+          <g class="wire blue">
+            <path d="M-20 118C180 96 268 300 420 342S640 210 520 128 250 176 330 330 700 470 860 366 1060 214 1200 262" />
+          </g>
+          <g class="wire orange left">
+            <path d="M-20 398C130 430 236 372 300 262S470 40 610 104 640 300 566 338" />
+            <path class="copper" d="M566 338L538 354" />
+          </g>
+          <g class="wire orange right">
+            <path d="M494 392C430 452 560 508 720 452S980 96 1200 74" />
+            <path class="copper" d="M494 392L518 374" />
+          </g>
+        </svg>
+      </div>
+      <div class="cap">
+        <h1>projects</h1>
+        <p class="lede">What I build, and the part I play in it.</p>
+      </div>
     </div>
-    <div class="p-dots halftone halftone-fade"></div>
-    <div class="p-dots2 halftone halftone-fade" aria-hidden="true"></div>
-    <svg class="p-swirl" viewBox="0 0 300 160" fill="none" aria-hidden="true">
-      <path d="M8 140 C 60 20, 150 10, 190 60 S 260 150, 292 70" stroke="currentColor" stroke-width="1.1" />
-      <path d="M30 152 C 90 60, 170 46, 205 88 S 268 158, 296 96" stroke="currentColor" stroke-width=".7" opacity=".6" />
-    </svg>
-    <span class="p-side-note" aria-hidden="true">built, broken, rebuilt — sfu burnaby</span>
-    <div class="wrap inner">
-      <!-- list view -->
-      <div v-if="!current" class="proj-list">
-        <hr class="rule rule--marks" />
-        <div class="sec-head">
-          <span class="label rv">001 — my projects</span>
-        </div>
 
-        <!-- present — projects being built right now -->
-        <div class="sec-head tile-head">
-          <span class="label rv">present — what i'm building right now</span>
-          <span class="label rv" style="--rvd:100ms">select to view detail</span>
-        </div>
-        <div class="present">
-          <button
-            v-for="project in featured"
-            :key="project.slug"
-            type="button"
-            class="present-card rv"
-            @click="openDetail(project.slug)"
-          >
-            <figure class="print-frame">
-              <img v-if="project.thumb" class="p-img" :src="project.thumb" :alt="project.slides[0]?.cap || project.thumbAlt" />
-              <figcaption>{{ project.slides[0]?.cap || `fig. — ${project.title}` }}</figcaption>
+    <main>
+      <template v-for="(project, n) in projects" :key="project.slug">
+        <PageSection :id="project.slug" :title="project.title">
+          <p class="r">{{ project.when }}<br />{{ project.role }}</p>
+          <StatRow v-if="project.stats.length" :stats="project.stats" />
+          <div class="text">
+            <p v-for="para in project.body" :key="para">{{ para }}</p>
+          </div>
+          <p v-if="project.site" class="more"><a :href="project.site.href" target="_blank" rel="noopener">how it works <i aria-hidden="true">↗</i></a></p>
+          <LinkRow v-if="project.links.length" :links="project.links" />
+        </PageSection>
+
+        <!-- the big pictures use the title's column as well -->
+        <PageSection v-if="project.site" class="wide"><SiteWindow v-bind="project.site" /></PageSection>
+        <PageSection v-if="project.video" class="wide"><TubeVideo v-bind="project.video" /></PageSection>
+        <PageSection v-if="project.gallery" class="wide"><PhotoRun :items="project.gallery" /></PageSection>
+
+        <template v-for="(section, k) in project.sections" :key="section.title">
+          <WireRun :shape="k + 1" />
+          <PageSection class="sub" :title="section.title">
+            <div class="text">
+              <p v-for="para in section.body" :key="para">{{ para }}</p>
+            </div>
+            <LinkRow v-if="section.links.length" :links="section.links" />
+            <figure v-if="section.photo">
+              <img :src="section.photo.src" :alt="section.photo.alt" :width="section.photo.width" :height="section.photo.height" loading="lazy" />
+              <figcaption>{{ section.photo.cap }}</figcaption>
             </figure>
-            <div class="present-info">
-              <span class="label">now — 001</span>
-              <h2 class="display">{{ project.title }}</h2>
-              <span class="role-line">role — {{ project.role }}</span>
-              <p class="card-desc">{{ project.featuredDesc }}</p>
-              <span class="p-open">view detail →</span>
-            </div>
-          </button>
-        </div>
+            <PhotoRun v-if="section.gallery" :items="section.gallery" />
+          </PageSection>
+        </template>
 
-        <!-- all projects -->
-        <hr class="rule" />
-        <div class="sec-head tile-head">
-          <span class="label rv">all projects — select to view detail</span>
-        </div>
-        <div class="tiles">
-          <button
-            v-for="(project, n) in projects"
-            :key="project.slug"
-            type="button"
-            class="tile rv"
-            :style="{ '--rvd': `${n * 110}ms` }"
-            @click="openDetail(project.slug)"
-          >
-            <div class="t-img">
-              <img v-if="project.thumb" :src="project.thumb" :alt="project.thumbAlt" />
-              <div v-else class="ph-img"><span class="label">in progress</span></div>
-            </div>
-            <h3 class="card-title">{{ project.title }}</h3>
-            <p class="card-desc">{{ project.tileDesc }}</p>
-            <span class="t-open">view detail →</span>
-          </button>
-          <div class="tile tile--slot rv" style="--rvd:220ms" aria-hidden="true">
-            <span class="plus">+</span>
-            <span class="label">future project slot — add via one json file</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- detail view (/projects/:slug) -->
-      <div v-else class="proj-detail">
-        <button type="button" class="back-link" @click="backToList">← back to all projects</button>
-        <hr class="rule rule--marks" />
-        <div class="sec-head">
-          <span class="label">{{ current.index }}</span>
-        </div>
-        <div class="detail-grid">
-          <ProjectCarousel :slides="current.slides" />
-          <div class="detail-info">
-            <h2 class="display">{{ current.title }}</h2>
-            <span class="role-line">role — {{ current.role }}</span>
-            <div class="detail-body">
-              <p v-for="(para, n) in current.body" :key="n">{{ para }}</p>
-            </div>
-            <div class="detail-links">
-              <a
-                v-for="link in current.links"
-                :key="link.href"
-                class="btn-ink"
-                :href="link.href"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ link.label }}</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <BuildPath v-if="project.log" :log="project.log" />
+        <WireRun v-if="n < projects.length - 1" :shape="n + 2" />
+      </template>
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import ProjectCarousel, { type Slide } from '@/components/ProjectCarousel.vue'
-import { usePageEffects } from '@/composables/usePageEffects'
+import { onMounted, onUnmounted, ref } from 'vue'
+import ArtPhoto from '@/components/ArtPhoto.vue'
+import BuildPath, { type Stop } from '@/components/BuildPath.vue'
+import LinkRow from '@/components/LinkRow.vue'
+import PageSection from '@/components/PageSection.vue'
+import PhotoRun, { type Item, type Photo } from '@/components/PhotoRun.vue'
+import SiteWindow from '@/components/SiteWindow.vue'
+import StatRow from '@/components/StatRow.vue'
+import TubeVideo from '@/components/TubeVideo.vue'
+import WireRun from '@/components/WireRun.vue'
 import projectsData from '@/data/projects.json'
 
+interface Link { label: string; href: string }
 interface Project {
   slug: string
-  featured: boolean
-  index: string
   title: string
+  when: string
   role: string
-  tileDesc: string
-  featuredDesc: string
-  thumb: string | null
-  thumbAlt: string
+  stats: { value: string; label: string }[]
   body: string[]
-  links: { label: string; href: string }[]
-  slides: Slide[]
+  links: Link[]
+  site?: { href: string; label: string; photo: string }
+  video?: { id: string; title: string; poster: string }
+  gallery?: Item[]
+  sections: { title: string; body: string[]; links: Link[]; photo?: Photo; gallery?: Item[] }[]
+  // To add a stop to a build log, set its state to "done" and give it a when, image and alt.
+  log?: Stop[]
 }
 
 const projects = projectsData as Project[]
-const featured = projects.filter((p) => p.featured)
 
-const route = useRoute()
-const router = useRouter()
+const art = ref<HTMLElement | null>(null)
+let ticking = false
 
-const current = computed(() =>
-  projects.find((p) => p.slug === route.params.slug) ?? null
-)
-
-const root = ref<HTMLElement | null>(null)
-const { refresh } = usePageEffects(root)
-
-// Re-run reveals when switching between list and detail (same component instance).
-watch(current, () => nextTick(refresh))
-
-function openDetail(slug: string) {
-  router.push(`/projects/${slug}`)
+function onScroll() {
+  if (ticking) return
+  ticking = true
+  requestAnimationFrame(() => {
+    ticking = false
+    art.value?.style.setProperty('--gap', `${Math.min(window.scrollY / 6, 60)}px`)
+  })
 }
-function backToList() {
-  router.push('/projects')
-}
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
