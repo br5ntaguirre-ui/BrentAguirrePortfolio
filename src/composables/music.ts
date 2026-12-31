@@ -3,7 +3,7 @@ import music from '@/data/music.json'
 
 export interface Song { title: string; artist?: string; src: string; volume?: number }
 
-// One song per section, listed in src/data/music.json under home, projects, esss, kbt or contact.
+// One song per section, listed in src/data/music.json under home, projects, esss, kbt, other or contact.
 // A section without a song keeps the last one going, and with no songs at all the button isn't shown.
 const songs: Record<string, Song> = music.songs
 export const hasMusic = Object.keys(songs).length > 0
@@ -19,6 +19,7 @@ const players = new Map<string, { el: HTMLAudioElement; level: GainNode }>()
 const gestures = ['click', 'keydown'] as const
 let context: AudioContext | undefined
 let turn = 0
+let held = false
 
 function saved() {
   try {
@@ -64,6 +65,7 @@ const pauseAll = () => players.forEach(({ el }) => el.pause())
 
 async function start() {
   const mine = ++turn
+  held = false
   if (!context) build()
   playing.value = true
   context!.resume().catch(() => {})
@@ -85,6 +87,17 @@ export function toggleMusic() {
   save(playing.value ? 'off' : 'on')
   if (playing.value) stop()
   else start()
+}
+
+// For videos with sound: the music steps aside, then comes back if it was on. The visitor's saved choice doesn't change.
+export function holdMusic() {
+  if (!playing.value) return
+  stop()
+  held = true
+}
+
+export function releaseMusic() {
+  if (held) start()
 }
 
 // Browsers refuse sound until a click or key press, so for someone who left music on last time, their first one brings it back.

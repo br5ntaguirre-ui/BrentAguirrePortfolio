@@ -18,7 +18,7 @@
   </ul>
 
   <!-- The browser's own dialog: Escape closes it, and focus goes back to the Polaroid that opened it. -->
-  <dialog ref="sheet" class="artview" :aria-label="open?.cap" @close="open = null" @click.self="sheet?.close()">
+  <dialog ref="sheet" class="artview" :aria-label="open?.cap" @close="closed" @click.self="sheet?.close()">
     <template v-if="open">
       <video v-if="open.video" :src="open.full ?? open.src" :poster="open.small" :style="{ '--shape': open.shape }" :muted="!open.sound" :aria-label="open.alt" controls autoplay :loop="!open.full" playsinline></video>
       <img v-else :src="open.src" :alt="open.alt" width="2048" height="1536" @click="sheet?.close()" />
@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
-import { playing as musicPlaying, toggleMusic } from '@/composables/music'
+import { holdMusic, releaseMusic } from '@/composables/music'
 
 export interface Piece {
   src: string // the full picture, or the video
@@ -69,10 +69,15 @@ function toggle(n: number) {
 }
 
 async function show(piece: Piece) {
-  if (piece.sound && musicPlaying.value) toggleMusic()
+  if (piece.sound) holdMusic()
   open.value = piece
   await nextTick()
   sheet.value?.showModal()
+}
+
+function closed() {
+  open.value = null
+  releaseMusic()
 }
 
 onMounted(() => {
@@ -85,5 +90,8 @@ onMounted(() => {
   }, { threshold: 0.3 })
   videos().forEach((video) => seen?.observe(video))
 })
-onUnmounted(() => seen?.disconnect())
+onUnmounted(() => {
+  seen?.disconnect()
+  releaseMusic() // the browser's back button can leave the page with a video still open
+})
 </script>
