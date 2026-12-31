@@ -132,7 +132,6 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .building .flowers>g:nth-child(3n){animation-delay:1.35s}
 .building .flowers>g:nth-child(3n+1){animation-delay:1.5s}
 .building .wires{animation-delay:1.1s;animation-fill-mode:both}
-.building .me{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.2s both}
 .building .door{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.35s both}
 .building .door+.door{animation-delay:1.46s}
 .building h1{animation:land-rise .5s ease-out 1.15s both}
@@ -348,9 +347,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] .hero{min-height:470px;padding:112px var(--pad) 48px calc(50% + 36px)}
 [data-page="home"] .art{bottom:auto;height:470px}
 /* stretched, not cropped, so the burn to white always lands behind the text */
-[data-page="home"] .art .full{object-fit:fill}
-.me{position:absolute;z-index:1;left:var(--pad);bottom:0;width:min(232px,24%)}
-.me img{display:block;width:100%;height:auto}
+/* the photo blend hangs from the middle of the header, so the people stay clear of the name at every width */
+.art .blend{top:0;right:calc(50% - 60px);width:auto;min-width:calc(50% + 60px);height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
+.dark .blend{filter:brightness(.72)}
 .flowers{inset:0;width:100%;height:100%;fill:#fff}
 .dark .flowers{fill:#f3d3db}
 .turn{animation:turn 40s linear infinite}
@@ -618,9 +617,8 @@ html:has(.sheet[open]){overflow:hidden}
   .top a{font-size:14px}
 
   [data-page="home"] .hero{padding:300px 20px 32px}
-  .me{top:92px;bottom:auto;width:140px}
   [data-page="home"] .art{height:340px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
-  [data-page="home"] .art .full{width:170%;max-width:none}
+  .art .blend{right:-64px}
   [data-page="home"] h1{font-size:clamp(44px,13vw,72px)}
   [data-page="home"] h1 span:first-child::after{left:-20px}
   [data-page="home"] h2{letter-spacing:.14em}
@@ -704,7 +702,7 @@ html:has(.sheet[open]){overflow:hidden}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
-  .building :is(.strip,.top nav,.page .art img,.trees,.wires,.me,.door,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
+  .building :is(.strip,.top nav,.page .art img,.trees,.wires,.door,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }
 /* the narrowest phones: room for a third line under "media" */
