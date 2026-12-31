@@ -2,6 +2,7 @@
   <PageBuild />
   <!-- The side strip stays mounted between pages so its colour can fade from one tab to the next. -->
   <div class="strip">
+    <StripIcon />
     <RouterLink to="/" class="spine">brent aguirre</RouterLink>
   </div>
   <div class="site">
@@ -15,6 +16,7 @@ import { computed, watchEffect } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import Navigation from '@/components/Navigation.vue'
 import PageBuild from '@/components/PageBuild.vue'
+import StripIcon from '@/components/StripIcon.vue'
 
 const route = useRoute()
 

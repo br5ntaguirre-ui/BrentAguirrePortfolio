@@ -47,6 +47,20 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
   content:"";position:absolute;left:18px;top:120px;width:68px;height:150px;opacity:.6;
   background:radial-gradient(circle,currentColor 1.9px,transparent 2.5px) 0 0/9px 9px;
 }
+/* side strip icon: the old one lifts away while the new one rises and draws itself */
+.sign{
+  position:absolute;left:18px;top:28px;width:68px;height:68px;opacity:0;transform:translateY(14px) scale(.9);
+  transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1);
+}
+svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sign path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease .1s}
+.sign .tip{stroke:#fff;stroke-width:4}
+.sign.esss{object-fit:contain;filter:brightness(0) invert(1)}
+.sign.kbt{border-radius:50%;background:#fff}
+/* on media it follows body[data-strip], the part in the middle of the screen; esss until that is known */
+:is([data-page="home"] .home,[data-page="projects"] .projects,[data-page="contact"] .contact,
+[data-page="media"]:not([data-strip="kbt"],[data-strip="other"]) .esss,[data-strip="kbt"] .kbt,[data-strip="other"] .other).sign{opacity:1;transform:none}
+:is([data-page="home"] .home,[data-page="projects"] .projects,[data-page="contact"] .contact,[data-strip="other"] .other).sign path{stroke-dashoffset:0}
 .spine{
   position:absolute;left:0;bottom:24px;width:100%;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);
   font-size:26px;line-height:1;font-stretch:125%;font-weight:500;letter-spacing:-.05em;text-decoration:none;white-space:nowrap;
@@ -461,7 +475,7 @@ html:has(.sheet[open]){overflow:hidden}
 /* ============ phones ============ */
 @media(max-width:760px){
   body{--strip-w:14px;--pad:20px}
-  .strip::before,.spine{display:none}
+  .strip::before,.signs,.spine{display:none}
   .top{top:8px;right:8px}
   .top nav{gap:0 clamp(10px,3.6vw,18px);padding:0 6px 0 14px}
   .lamp{width:28px;margin-left:-4px}
@@ -524,7 +538,8 @@ html:has(.sheet[open]){overflow:hidden}
   html{scroll-behavior:auto}
   /* nothing slides, spins or draws itself; plain fades stay */
   :root:not(.building) *,::before,::after,.turn{animation:none!important}
-  :not(.s,.strip),::before,::after{transition:none!important}
+  :not(.s,.strip,.sign),::before,::after{transition:none!important}
+  .sign{transform:none;transition-property:opacity}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
