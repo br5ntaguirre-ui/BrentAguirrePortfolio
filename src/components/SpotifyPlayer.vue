@@ -1,5 +1,8 @@
 <template>
-  <div class="spot"><div ref="slot"></div></div>
+  <div class="spot" :class="{ changing }">
+    <div class="bubble"><div ref="slot"></div></div>
+    <i class="cd" aria-hidden="true"></i>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -18,6 +21,16 @@ let starting = true // from loading a song until it is first heard; being paused
 let last = 0
 let wait = 0
 
+// Spotify gives sites no volume control, so songs can't fade. Instead the old one stops, the player closes into a spinning CD,
+// and it opens again once the new one can be heard.
+const CLOSING = 400
+const changing = ref(false)
+let opening = 0
+function open() {
+  clearTimeout(opening)
+  changing.value = false
+}
+
 const wanted = () => on.value && !paused.value && !held.value
 
 // If the browser refuses to start it, Spotify's own play button is right there.
@@ -30,12 +43,22 @@ function begin() {
 // scrolling past several sections shouldn't start every song on the way
 watch(() => props.song, (song) => {
   clearTimeout(wait)
-  wait = window.setTimeout(() => {
+  clearTimeout(opening)
+  const change = () => {
     wait = 0
     starting = true
     player?.loadEntity(song)
     if (wanted()) begin()
-  }, props.next ? 0 : 500)
+    opening = window.setTimeout(open, wanted() ? 2500 : 600) // in case it never starts
+  }
+  const close = () => {
+    if (!player) return change()
+    changing.value = true
+    starting = true
+    if (playing.value) player.pause()
+    wait = window.setTimeout(change, CLOSING)
+  }
+  wait = window.setTimeout(close, props.next ? 0 : 500)
 })
 watch([on, held, paused], () => {
   if (wait) return // a new song is on its way
@@ -60,11 +83,19 @@ onMounted(async () => {
     })
     made.addListener('playback_update', ({ data }) => {
       if (gone) return
+      if (changing.value && wait) { // the old song, on its way out
+        playing.value = false
+        return
+      }
       const was = playing.value
       playing.value = !data.isPaused
       if (!data.isPaused) {
         starting = false
         last = data.position
+        if (changing.value) {
+          clearTimeout(opening)
+          opening = window.setTimeout(open, 350) // long enough to see the CD turn
+        }
         // started with Spotify's own button
         if (!on.value) setMusic(true)
         paused.value = false
@@ -85,6 +116,7 @@ onMounted(async () => {
 onUnmounted(() => {
   gone = true
   clearTimeout(wait)
+  clearTimeout(opening)
   playing.value = false
   player?.destroy()
 })
