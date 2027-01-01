@@ -2,6 +2,7 @@
   {
     "slug": "jumper",
     "title": "wire jumper factory",
+    "logo": "/images/jumper-logo.webp",
     "when": "fall 2025 to now",
     "role": "media, testing, hardware support, cad",
     "summary": "A machine that cuts jumper wires to length and notches the insulation without damaging the conductor, so SFU's engineering labs don't have to prepare them by hand. I edit the photos and video, help test it, and handled the filament sensor design in Fusion.",

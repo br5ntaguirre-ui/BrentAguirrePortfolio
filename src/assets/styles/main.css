@@ -120,7 +120,27 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 [data-move]::view-transition-old(music){display:none}
 [data-move]::view-transition-new(music){animation:none}
 
-/* ============ opening the site: a wireframe draws, then each piece lands in its box ============ */
+/* ============ opening the site: the tunnel or the 3D drift (src/intro) ============ */
+/* dark from the first paint, until the backdrop is ready */
+.opening:not(.go) body{background:#060b0c}
+.opening:not(.go) #app{visibility:hidden}
+.opening :is(.strip,.top nav,.player,.art,.door,.cap,h1,.s,.mail,.apps,.daily,.where){will-change:transform,opacity}
+.opening .s{transition:none}
+.opening .hero{overflow:visible}
+.opening .hold{opacity:0}
+/* part backgrounds would cover the backdrop */
+.opening .part{background:none}
+.backdrop{position:fixed;z-index:-1;inset:0;width:100%;height:100%}
+.flash{position:fixed;z-index:9;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--at,50% 30%),#fff,rgb(235 255 244/.55) 30%,transparent 75%)}
+/* skip, and its sound: across from the tab bar */
+.remote{position:fixed;z-index:10;left:calc(var(--strip-w) + 20px);top:12px;display:flex;gap:10px}
+.remote button{display:flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--bar);color:var(--bar-ink);box-shadow:0 1px 10px rgba(16,20,24,.18);font:inherit;font-size:15px;white-space:nowrap;cursor:pointer}
+.remote button:hover{text-decoration:underline;text-underline-offset:3px}
+.remote button:focus-visible{outline:2px solid;outline-offset:3px}
+.remote-enter-active,.remote-leave-active{transition:opacity .35s ease}
+.remote-enter-from,.remote-leave-to{opacity:0}
+
+/* ============ opening the site, the calm way: a wireframe draws, then each piece lands in its box ============ */
 .build{position:fixed;z-index:8;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink)}
 .build g{animation:box-out .35s ease calc(var(--at) + .3s) both}
 .build :is(rect,path){stroke:currentColor;stroke-width:1;opacity:.5;stroke-dasharray:1 2;animation:box-in .5s ease calc(var(--n) * 55ms) both}
@@ -375,13 +395,13 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] h3{font-weight:500}
 [data-page="home"] main{padding-top:72px;gap:72px}
 [data-page="home"] .own{font-size:19px;line-height:1.65}
-/* two snapshots pinned up beside the words, one overlapping the other */
+/* two snapshots pinned up beside the words, one below the other */
 .beside{display:flex;align-items:center;gap:44px 64px}
 .beside .own{flex:1 1 560px}
 .snaps{flex:0 1 420px;flex-direction:column;flex-wrap:nowrap;gap:0;padding:10px 0}
 .snaps .polaroid{flex:none;width:min(300px,80%)}
 .snaps .polaroid:nth-child(1){align-self:flex-start;--drop:0px}
-.snaps .polaroid:nth-child(2){align-self:flex-end;--drop:0px;margin-top:-22px}
+.snaps .polaroid:nth-child(2){align-self:flex-end;--drop:0px;margin-top:6px}
 .snaps .shot{aspect-ratio:4/3;height:auto;object-fit:cover;cursor:auto}
 .c .snaps .polaroid p{min-height:52px;font-size:15px}
 .slot{max-width:none!important;padding:22px 24px;border:1px dashed var(--rule);font-size:16px}
@@ -400,8 +420,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 .door h2{bottom:74px}
 [data-page="home"] .door h2{font-size:34px;letter-spacing:.12em}
 .door p{bottom:44px;font-size:16px}
-/* media: the society above @1030kbt, each over the same train photo in its own colour */
-.scene .half{position:relative;display:flex;align-items:center;justify-content:flex-end;height:50%;padding-right:var(--in,18%);background:#1b75bb url(/images/art/home.jpg) 0 40%/190% auto;background-blend-mode:multiply}
+/* media: the society, with everyone at Midnight Madness in its blue, above @1030kbt */
+.scene .half{position:relative;display:flex;align-items:center;justify-content:flex-end;height:50%;padding-right:var(--in,18%);background:linear-gradient(#1b75bb,#1b75bb),url(/images/events/midnight-madness.jpg) 50% 62%/cover,#888;background-blend-mode:multiply,luminosity}
 .half+.half{border-top:1px solid rgba(255,255,255,.6);background:#c9ccd0}
 .media .scene::after{background:linear-gradient(transparent 50%,rgba(16,17,19,.4) 50%,rgba(16,17,19,.88))}
 /* leaning strips: each one is skewed and what is inside is skewed back */
@@ -412,7 +432,7 @@ figcaption{padding-top:8px;color:var(--soft)}
 .half img{position:relative;z-index:1;height:62%;width:auto;filter:brightness(0) invert(1)}
 .half .kbt{height:88%;align-self:flex-end;margin-right:-14px;filter:drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 -1.5px #fff)}
 .scene .half .dots{position:absolute;left:46px;top:46px;width:80px;height:50px;opacity:.7}
-.hold{position:absolute;z-index:2;top:32px;left:32px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(16,10,14,.55);color:#fff;cursor:pointer}
+.hold{transition:opacity .4s ease;position:absolute;z-index:2;top:32px;left:32px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(16,10,14,.55);color:#fff;cursor:pointer}
 .hold:hover{background:#141015}
 .hold:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* experience: one section at a time */
@@ -459,8 +479,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 :is(.run,.over) .tip{stroke:#e2a26a;stroke-width:3.5;stroke-dasharray:.02 3;stroke-dashoffset:calc(-1 * var(--p))}
 :is(.run,.over) .blue .insulation{stroke:#1479d4}
 :is(.run,.over) .orange .insulation{stroke:#f58220}
-[data-page="projects"] .cap{margin-left:calc(var(--side) + 36px)}
-[data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);letter-spacing:-.07em}
+/* the page's own title is thin and centred; each project's is bold and on the left */
+[data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);font-weight:200;letter-spacing:-.055em;text-align:center}
 /* the rule under the title is a third wire, stripped at the end */
 [data-page="projects"] .cap::after{
   content:"";position:absolute;bottom:-23px;left:-100vw;right:0;height:5px;border-radius:3px;
@@ -476,7 +496,8 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="projects"] main{padding:44px var(--pad) 0}
 .project+.project{margin:0 calc(var(--pad)*-1);padding:120px var(--pad) 72px;background:linear-gradient(transparent,var(--tint) 260px)}
 [data-page="projects"] .foot{padding-top:0;background:var(--tint)}
-[data-page="projects"] .lead-in>h2{grid-column:1/-1;margin-bottom:10px;font-size:clamp(40px,6.6vw,96px);line-height:.98;letter-spacing:-.075em;text-wrap:balance}
+[data-page="projects"] .lead-in>h2{grid-column:1/-1;margin-bottom:10px;font-size:clamp(32px,4.5vw,62px);font-weight:700;line-height:1;letter-spacing:-.06em;text-wrap:balance}
+.badge{display:inline-block;height:1.15em;width:auto;margin-right:.34em;vertical-align:-.24em}
 [data-page="projects"] .lead-in .c{grid-column:1/-1;display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:28px 36px;padding-top:22px;border-top:5px solid var(--strip)}
 [data-page="projects"] .lead-in .c>*{grid-column:2}
 [data-page="projects"] .lead-in .c>.r{grid-area:1/1;color:var(--ink);font-size:15px}
@@ -584,20 +605,17 @@ html:has(.sheet[open]){overflow:hidden}
 .about h3+.m{padding-bottom:6px}
 .spread{display:grid;gap:28px 20px;align-items:start}
 .shots{display:grid;gap:20px}
-/* beside three reels, or on a small screen, a stock photo adds nothing */
-.stock{display:none}
 @media(min-width:760px){
   .spread{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shots{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
   [data-reels="1"] .shots{grid-column:auto;grid-template-columns:none}
-  [data-reels="1"] .stock{display:grid}
 }
 @media(min-width:1080px){
   .spread{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-reels="3"] .shots>:only-child{grid-column:1/-1}
   [data-reels="1"] .shots{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
   [data-reels="1"] .shots>:is(:first-child:nth-last-child(odd),:first-child:nth-last-child(2),:first-child:nth-last-child(2)~*){grid-column:1/-1}
   [data-reels="2"] .shots{grid-column:auto;grid-template-columns:none}
-  [data-reels="2"] .stock{display:grid}
 }
 .shots img{display:block;width:100%;height:auto}
 .frame{position:relative;width:100%;aspect-ratio:33/62;background:color-mix(in srgb,var(--strip) 12%,var(--bg))}
@@ -677,6 +695,8 @@ html:has(.sheet[open]){overflow:hidden}
 @media(max-width:760px){
   body{--strip-w:14px;--pad:20px}
   .strip::before,.signs,.spine{display:none}
+  .badge{display:block;margin:0 0 14px;height:1.5em}
+  .remote{top:60px;left:auto;right:8px;flex-direction:row-reverse}
   .top{top:8px;right:8px}
   .top nav{gap:0 clamp(10px,3.6vw,18px);padding:0 6px 0 14px}
   .lamp{width:28px;margin-left:-4px}
@@ -706,7 +726,6 @@ html:has(.sheet[open]){overflow:hidden}
 
   [data-page="projects"] .hero{padding:290px 20px 40px}
   [data-page="projects"] .art{height:260px}
-  [data-page="projects"] .cap{margin-left:0}
   [data-page="projects"] h1{font-size:clamp(44px,15vw,80px)}
   [data-page="projects"] main,.project{gap:52px}
   .project+.project{padding-top:84px}

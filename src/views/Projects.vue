@@ -29,7 +29,7 @@
 
     <main>
       <div v-for="(project, n) in projects" :key="project.slug" class="project">
-        <PageSection :id="project.slug" class="lead-in" :title="project.title">
+        <PageSection :id="project.slug" class="lead-in" :title="project.title" :logo="project.logo">
           <p class="r">{{ project.when }}<br />{{ project.role }}</p>
           <StatRow v-if="project.stats.length" :stats="project.stats" />
           <div class="text">
@@ -79,6 +79,7 @@ interface Link { label: string; href: string }
 interface Project {
   slug: string
   title: string
+  logo?: string
   when: string
   role: string
   stats: { value: string; label: string }[]

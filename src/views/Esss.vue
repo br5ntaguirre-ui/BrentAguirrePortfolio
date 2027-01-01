@@ -42,9 +42,8 @@
         <p>Pick an event to see its reels.</p>
         <EventGrid :events="esss.events" />
         <p class="fine">
-          Likes and comments as of {{ esss.countedOn }}. Event photos from
-          <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>;
-          the ProtoHacks tile uses a stock photo from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
+          Likes and comments as of {{ esss.countedOn }}. Event photos are my own or from
+          <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>.
         </p>
       </PageSection>
     </div>

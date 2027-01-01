@@ -1,5 +1,6 @@
 <template>
   <PageBuild />
+  <PageIntro />
   <!-- The side strip stays mounted between pages so its colour can fade from one tab to the next. -->
   <div class="strip">
     <StripIcon />
@@ -20,6 +21,7 @@ import Navigation from '@/components/Navigation.vue'
 import MusicButton from '@/components/MusicButton.vue'
 import PageFoot from '@/components/PageFoot.vue'
 import PageBuild from '@/components/PageBuild.vue'
+import PageIntro from '@/components/PageIntro.vue'
 import StripIcon from '@/components/StripIcon.vue'
 
 const route = useRoute()
