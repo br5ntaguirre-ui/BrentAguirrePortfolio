@@ -145,7 +145,7 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .building .door{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.35s both}
 .building .door+.door{animation-delay:1.46s}
 .building h1{animation:land-rise .5s ease-out 1.15s both}
-.building .lede{animation:land-rise .5s ease-out 1.3s both}
+.building .cap::after{animation:land-fade .5s ease-out 1.3s both}
 .building :is(.mail,.apps){animation:land-rise .5s ease-out 1.45s both}
 .building .s{transition-delay:1.5s}
 @keyframes land-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -184,7 +184,7 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 main{padding-bottom:88px}
 .s{display:flex;flex-direction:column;gap:18px}
 .c{display:flex;flex-direction:column;gap:28px;container-type:inline-size}
-.c p,.lede{max-width:62ch}
+.c p{max-width:62ch}
 .c p,dt{color:var(--soft)}
 .c .r,.c .m,dt,figcaption,.c .fine{font-size:14px;line-height:1.5}
 .text{display:flex;flex-direction:column;gap:14px}
@@ -451,10 +451,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 :is(.run,.over) .orange .insulation{stroke:#f58220}
 [data-page="projects"] .cap{margin-left:calc(var(--side) + 36px)}
 [data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);letter-spacing:-.07em}
-[data-page="projects"] .lede{position:relative;margin-top:18px;padding-top:18px;max-width:none}
 /* the rule under the title is a third wire, stripped at the end */
-[data-page="projects"] .lede::before{
-  content:"";position:absolute;top:0;left:-100vw;right:0;height:5px;border-radius:3px;
+[data-page="projects"] .cap::after{
+  content:"";position:absolute;bottom:-23px;left:-100vw;right:0;height:5px;border-radius:3px;
   background:linear-gradient(90deg,#1479d4 calc(100% - 26px),#e2a26a 0);
 }
 [data-page="projects"] main{gap:80px;overflow-x:clip}
@@ -577,17 +576,14 @@ html:has(.sheet[open]){overflow:hidden}
 .top-reel{gap:28px 44px;align-items:center}
 .top-reel .reel{flex:0 1 330px}
 
-/* ============ contact: black on white, the lake's trees printed in dots ============ */
+/* ============ contact: black on white, the lake's trees printed in dots that turn into a sound wave ============ */
 [data-page="contact"] .strip{box-shadow:inset -1px 0 var(--rule)}
 [data-page="contact"] .page{position:relative;flex:none;min-height:100vh;display:flex;flex-direction:column}
-[data-page="contact"] main{position:relative;z-index:1;flex:1;align-items:flex-start;justify-content:center;gap:0;padding:110px var(--pad) 92px}
+[data-page="contact"] main{position:relative;z-index:1;flex:none;align-items:flex-start;gap:0;padding:clamp(96px,13vh,150px) var(--pad) 260px}
 [data-page="contact"] h1{font-size:clamp(48px,6vw,86px);letter-spacing:-.075em}
 .narrow,.where{display:none}
-.trees{
-  inset:72px max(0px,calc(var(--pad) - 60px)) 4px auto;margin-block:auto;width:min(36vw,max(398px,66.3vh - 50px));aspect-ratio:118/178;
-  background:var(--ink);-webkit-mask:var(--dots) 0 0/100% 100% no-repeat;mask:var(--dots) 0 0/100% 100% no-repeat;
-}
-.building .trees{animation:land-right .6s cubic-bezier(.6,0,.2,1) .85s both}
+.wave{inset:0;width:100%;height:100%;color:var(--ink)}
+.building .wave{animation:land-fade .8s ease .85s both}
 .mail{width:min(560px,44vw);margin-top:44px;border-top:1px solid}
 .mail li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0 14px;border-bottom:1px solid}
 .mail span{font-size:14px;color:var(--soft)}
@@ -715,15 +711,14 @@ html:has(.sheet[open]){overflow:hidden}
   .says b{font-size:18px}
   [data-part="other"] h1{white-space:normal;max-width:5em}
 
-  [data-page="contact"] main{flex:none;padding:108px 20px 44px}
+  [data-page="contact"] main{padding:108px 20px 32px}
   .wide{display:none}
   .narrow,.where{display:block}
   [data-page="contact"] h1{font-size:52px;letter-spacing:-.07em}
   .mail{width:100%;margin-top:36px}
   .daily{width:100%}
   .where{padding-top:28px;font-size:14px;color:var(--soft)}
-  [data-page="contact"] .art{position:relative;inset:auto;margin:0 20px}
-  .art .trees{position:static;width:78%;margin-left:auto}
+  [data-page="contact"] .art{position:relative;inset:auto;height:360px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -734,7 +729,7 @@ html:has(.sheet[open]){overflow:hidden}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
-  .building :is(.strip,.top nav,.page .art img,.trees,.wires,.door,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
+  .building :is(.strip,.top nav,.page .art img,.wave,.wires,.door,h1,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }
 /* the narrowest phones: room for a third line under "media" */
