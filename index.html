@@ -19,13 +19,14 @@
         const root = document.documentElement
         if (localStorage.getItem('theme') === 'dark') root.classList.add('dark')
         // The site opens with an animation on every visit and refresh, not when coming back with the back button: the tunnel or the 3D drift, half and half.
-        // Visitors who ask for less motion get the calm version. /?intro=tunnel and /?intro=drift always play theirs.
+        // That includes visitors who have animations turned off: Garett asked for it, and there is a skip button.
+        // /?intro=tunnel and /?intro=drift always play theirs.
         const asked = ['tunnel', 'drift'].find((name) => new URLSearchParams(location.search).get('intro') === name)
         const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
-        if (asked || (!back && !matchMedia('(prefers-reduced-motion:reduce)').matches)) {
+        if (asked || !back) {
           root.classList.add('opening')
           root.dataset.intro = asked || (Math.random() < 0.5 ? 'tunnel' : 'drift')
-        } else if (!back) root.classList.add('building')
+        }
       } catch {}
     </script>
     <title>brent aguirre — portfolio</title>
