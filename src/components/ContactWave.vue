@@ -5,6 +5,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { BANDS, playing, songLevels } from '@/composables/music'
+import { unit } from '@/composables/unit'
 
 // One sheet of dots. Still, they print the trees; with music, or under the pointer, each column becomes part of a sound wave
 // that stands on the shoreline, with a shorter reflection in the water.
@@ -13,6 +14,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const trees = new Image()
 let cell = 4
+let px = 1 // one stylesheet pixel, which grows with very wide windows
 let cols = 0
 let rows = 0
 let shore = 0 // the row the wave stands on
@@ -41,8 +43,9 @@ function measure() {
   const sharp = Math.min(2, window.devicePixelRatio || 1)
   canvas.width = Math.round(box.width * sharp)
   canvas.height = Math.round(box.height * sharp)
+  px = unit()
   // whole screen pixels at every browser zoom, so the dots stay even
-  cell = Math.max(3, Math.round((box.width > 1500 ? 5 : 4) * sharp)) / sharp
+  cell = Math.max(3, Math.round((box.width > 1500 * px ? 5 : 4) * px * sharp)) / sharp
   cols = Math.ceil(box.width / cell)
   rows = Math.ceil(box.height / cell)
 
@@ -51,11 +54,12 @@ function measure() {
   const beside = parts.some((r) => r.bottom > box.top + 4)
   const right = Math.max(...[...words.querySelectorAll('.mail, h1')].map((r) => r.getBoundingClientRect().right)) - box.left
   const under = Math.max(...parts.map((r) => r.bottom)) - box.top
-  shore = Math.round((beside ? Math.max(Math.min(box.height * 0.74, under + 190), under + 70) : box.height * 0.64) / cell)
+  shore = Math.round((beside ? Math.max(Math.min(box.height * 0.74, under + 190 * px), under + 70 * px) : box.height * 0.64) / cell)
   deep = rows - shore - 1
   high = Float32Array.from({ length: cols }, (_, c) => {
-    const full = shore - (beside ? 84 / cell : 2)
-    return beside ? (shore - (under + 22) / cell) * (1 - ease((c * cell - right - 20) / 260)) + full * ease((c * cell - right - 20) / 260) : full
+    const full = shore - (beside ? (84 * px) / cell : 2)
+    const clear = ease((c * cell - right - 20 * px) / (260 * px))
+    return beside ? (shore - (under + 22 * px) / cell) * (1 - clear) + full * clear : full
   })
   rough = Float32Array.from({ length: cols }, (_, c) => 0.42 + 0.58 * Math.abs(Math.sin(c * 12.9898) * 43758.5453 % 1))
   level = new Float32Array(cols)
@@ -70,9 +74,9 @@ function plant(width: number, column: number) {
   const beside = column > 0
   print = new Float32Array(cols * rows)
   if (!trees.naturalWidth || !cols) return
-  const tall = Math.round(Math.min((beside ? 0.62 : 0.9) * shore, (beside ? Math.min(width * 0.4, 640) : width * 0.8) / cell / 1.33))
+  const tall = Math.round(Math.min((beside ? 0.62 : 0.9) * shore, (beside ? Math.min(width * 0.4, 640 * px) : width * 0.8) / cell / 1.33))
   const wide = Math.round(tall * 1.33)
-  const left = Math.round((beside ? Math.min(width * 0.95, width - 20, column + 90) : width - 20) / cell) - wide
+  const left = Math.round((beside ? Math.min(width * 0.95, width - 20, column + 90 * px) : width - 20) / cell) - wide
   const sheet = document.createElement('canvas')
   sheet.width = cols
   sheet.height = rows
@@ -100,7 +104,7 @@ function draw(now: number) {
   // the pull lets go once the pointer has been still for a while
   pointer.pull += ((now - pointer.moved < 1400 ? 1 : 0) - pointer.pull) * Math.min(1, 0.08 * step)
   drops = drops.filter((drop) => now - drop.at < 2600)
-  const reach = 74 / cell
+  const reach = (74 * px) / cell
   const sharp = canvas.width / (canvas.clientWidth || 1)
 
   pen.setTransform(sharp, 0, 0, sharp, 0, 0)

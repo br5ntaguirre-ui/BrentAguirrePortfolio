@@ -1,5 +1,5 @@
 <template>
-  <div class="spot" :class="{ changing }">
+  <div class="spot" :class="{ changing }" :style="{ '--grow': grow }">
     <div class="bubble"><div ref="slot"></div></div>
     <i class="cd" aria-hidden="true"></i>
   </div>
@@ -9,6 +9,7 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { held, on, paused, playing, setMusic } from '@/composables/music'
 import { spotify, type Player } from '@/composables/spotify'
+import { unit } from '@/composables/unit'
 
 // Plays `song` whenever music is on, and changes over when `song` changes. Without `next`, a finished song starts again.
 const props = defineProps<{ song: string; next?: () => void }>()
@@ -16,6 +17,10 @@ const emit = defineEmits<{ failed: [] }>()
 
 const slot = ref<HTMLElement | null>(null)
 let player: Player | undefined
+
+// Spotify draws this player 80px tall and nothing else, so on very wide windows it is scaled up along with the page
+const grow = ref(unit())
+const resize = () => (grow.value = unit())
 let gone = false
 let starting = true // from loading a song until it is first heard; being paused then isn't the visitor's doing
 let last = 0
@@ -69,6 +74,7 @@ watch([on, held, paused], () => {
 })
 
 onMounted(async () => {
+  window.addEventListener('resize', resize)
   const api = await spotify().catch(() => undefined)
   if (gone) return
   if (!api) return emit('failed')
@@ -115,6 +121,7 @@ onMounted(async () => {
 })
 onUnmounted(() => {
   gone = true
+  window.removeEventListener('resize', resize)
   clearTimeout(wait)
   clearTimeout(opening)
   playing.value = false
