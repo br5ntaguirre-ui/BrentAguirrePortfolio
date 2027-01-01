@@ -56,17 +56,22 @@ function leaveSoon() {
   if (!running) timer = window.setTimeout(() => (offer.value = null), 6000)
 }
 
-async function open(aloud: boolean) {
+async function begin(aloud: boolean) {
   const { play } = await import('@/intro/play')
   sound ??= await import('@/intro/sound')
-  running = await play(name!, {
+  return play(name!, {
     force: new URLSearchParams(location.search).has('intro'),
+    // about four seconds after the address was entered, a page that is still empty has waited long enough
+    patience: aloud ? 8000 : Math.max(1200, 4000 - performance.now()),
     started: () =>
       sound!.startSound(name!).then((heard) => {
         offer.value = heard ? 'mute' : 'sound'
         skippable.value = true
       })
   })
+}
+async function open(aloud: boolean) {
+  running = await begin(aloud).catch(() => null) // a file that didn't arrive
   if (!running) {
     root.classList.remove('opening', 'go')
     if (aloud) return
