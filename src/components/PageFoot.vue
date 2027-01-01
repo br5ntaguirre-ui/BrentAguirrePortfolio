@@ -5,7 +5,12 @@
     <div>
       <section v-if="page !== 'contact'" aria-labelledby="foot-contact">
         <h2 id="foot-contact">contact me</h2>
-        <a class="write" :href="`mailto:${contact.emails[0].address}`">{{ contact.emails[0].address }}</a>
+        <ul class="mails">
+          <li v-for="mail in contact.emails" :key="mail.address">
+            <a class="write" :href="`mailto:${mail.address}`">{{ mail.address }}</a>
+            <span>{{ mail.short }}</span>
+          </li>
+        </ul>
         <AppLinks :links="contact.links as AppLink[]" />
       </section>
       <nav aria-labelledby="foot-pages">

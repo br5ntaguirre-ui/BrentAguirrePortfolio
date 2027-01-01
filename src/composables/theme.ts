@@ -19,3 +19,9 @@ export function toggleDark() {
     await photosReady(500)
   })
 }
+
+// The address of a header photo, day or night. "esss.webp" has an ending because its plain side is see-through; the rest are jpgs.
+export function artFile(name: string) {
+  const [base, ending = 'jpg'] = name.split('.')
+  return `/images/art/${base}${dark.value ? '-dark' : ''}.${ending}`
+}
