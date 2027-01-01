@@ -366,7 +366,6 @@ figcaption{padding-top:8px;color:var(--soft)}
 [data-page="home"] h1 span:first-child{position:relative;padding-bottom:14px}
 [data-page="home"] h1 span:first-child::after{content:"";position:absolute;bottom:0;left:-180px;right:0;height:1px;background:var(--ink)}
 [data-page="home"] h1 span+span{padding-top:16px;font-size:.6em;letter-spacing:.42em}
-[data-page="home"] .lede{padding-top:32px;font-size:17px}
 [data-page="home"] h2{font-weight:300;letter-spacing:.18em}
 [data-page="home"] h2{font-size:20px}
 [data-page="home"] h3{font-weight:500}
@@ -500,22 +499,26 @@ figcaption{padding-top:8px;color:var(--soft)}
   content:"";position:absolute;left:0;top:calc(.5em - 26px);width:14px;height:52px;
   background:
     radial-gradient(circle at 7px 7px,var(--bg) 5.5px,var(--ink) 6px 6.8px,transparent 7.2px),
-    radial-gradient(circle at 7px 26px,#5c9bd1 6.5px,transparent 7px),
+    radial-gradient(circle at 7px 26px,#8b9096 6.5px,transparent 7px),
     radial-gradient(circle at 7px 45px,var(--ink) 6.5px,transparent 7px);
 }
 .part .dots{--r:3.2px;--gap-d:20px;right:24px;top:80px;width:380px;height:220px;opacity:.5;clip-path:polygon(0 0,100% 0,100% 100%,47.4% 100%,47.4% 45.5%,0 45.5%)}
-[data-part="kbt"] .dots{--dot:#0f2740}
 /* two words, so a size down to stay on the plain curve */
 [data-part="other"] h1{font-size:clamp(38px,5.4vw,80px)}
+[data-part="kbt"] h1{font-size:clamp(40px,5.6vw,92px)}
 /* no dots over faces */
-[data-part="esss"] .dots{display:none}
-.dark [data-part="kbt"] .dots{--dot:#dfe9f2}
+:is([data-part="esss"],[data-part="kbt"]) .dots{display:none}
 /* the photo moves in with the column, so the title always has the plain curve behind it */
 .part .art .full{left:calc(var(--pad) - 40px);width:calc(100% - var(--pad) + 40px);max-width:none}
 .part h2{font-weight:700;font-size:21px;letter-spacing:-.05em}
 .part .main{padding-top:48px}
 .part{color:var(--ink);background:linear-gradient(180deg,var(--start,#fbfcfd) 60%,var(--end));padding-bottom:88px}
+/* at night the parts run into each other: each one ends in the colour the next one starts with, and its photo fades out below */
 .dark .part{--start:var(--bg)}
+.dark .part[data-part="esss"]{--end:#15181b}
+.dark .part[data-part="kbt"]{--end:#0c1512}
+.dark .part .art .full{-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.part h2 small{display:block;padding-top:4px;font-size:15px;line-height:1.4;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--soft)}
 @media(min-width:1000px){
   .part .s:not(.across){display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px}
 }
@@ -599,8 +602,10 @@ html:has(.sheet[open]){overflow:hidden}
 [data-page="media"] .foot{padding-top:0;background:var(--end);color:var(--ink)}
 .foot>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:34px 60px;padding:30px 0 48px;border-top:1px solid var(--rule)}
 .foot>div h2{margin-bottom:10px;font-size:14px;line-height:1.5;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--soft)}
-.foot .write{display:block;margin-bottom:16px;font-size:clamp(20px,1.9vw,25px);line-height:1.4;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
+.foot .write{display:block;font-size:clamp(20px,1.9vw,25px);line-height:1.4;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
 .foot .write:hover{text-decoration:underline}
+.mails{display:flex;flex-wrap:wrap;gap:14px 40px;margin-bottom:18px}
+.mails span{font-size:14px;color:var(--soft)}
 .foot nav ul{display:flex;flex-wrap:wrap;gap:0 34px}
 .foot nav a{display:flex;align-items:center;gap:11px;line-height:44px;font-size:clamp(20px,1.9vw,25px);font-stretch:125%;letter-spacing:-.045em;text-decoration:none}
 .foot nav a::before{content:"";width:7px;height:24px;background:var(--tab);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent);transition:width .25s ease}
@@ -670,7 +675,11 @@ html:has(.sheet[open]){overflow:hidden}
   .wire path{stroke-width:6}
   .wire .copper{stroke-width:3}
 
-  .part .hero{min-height:360px;padding-top:84px}
+  /* the photo on top and the title under it, like the home page */
+  .part .hero{min-height:0;padding-top:292px}
+  .part .art{bottom:auto;height:320px}
+  .part .art .full{height:100%;object-position:72% 50%;-webkit-mask:linear-gradient(#000 66%,transparent)!important;mask:linear-gradient(#000 66%,transparent)!important}
+  [data-part="kbt"] .art .full{object-position:90% 50%}
   .tiles .name{font-size:15px}
   .sheet{width:100vw;max-height:100dvh;height:100dvh;margin:0}
   .inner{gap:28px;padding:24px 20px 40px}
@@ -683,6 +692,7 @@ html:has(.sheet[open]){overflow:hidden}
   .polaroid:nth-child(odd){--drop:0px;align-self:flex-start}
   .polaroid:nth-child(even){--drop:0px;align-self:flex-end}
   .polaroid+.polaroid{margin-top:22px}
+  body:has(.player) .foot>div{padding-bottom:112px} /* room for the music player */
   .foot nav ul{gap:0 17px}
   .foot nav a{gap:9px;font-size:17px}
   .account{grid-template-columns:60px minmax(0,1fr) auto;gap:14px;padding:10px 22px 10px 10px;border-radius:41px}

@@ -20,19 +20,19 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { dark, toggleDark } from '@/composables/theme'
+import { artFile, dark, toggleDark } from '@/composables/theme'
 
 const tabs = [
-  { to: '/', label: 'home', photos: ['dream.webp'] },
+  { to: '/', label: 'home', photos: ['/images/art/dream.webp'] },
   { to: '/projects', label: 'projects', photos: ['projects-a', 'projects-b', 'projects-c'] },
-  { to: '/media', label: 'media', photos: ['esss'] },
+  { to: '/media', label: 'media', photos: ['esss.webp'] },
   { to: '/contact', label: 'contact', photos: [] }
 ]
 
 // Pointing at a tab fetches its header photos, so they are ready by the time it opens.
-// A name with its ending is one picture for both light and dark mode.
+// A full address is one picture for both light and dark mode.
 function fetchPhotos(names: string[]) {
-  for (const name of names) new Image().src = `/images/art/${name.includes('.') ? name : `${name}${dark.value ? '-dark' : ''}.jpg`}`
+  for (const name of names) new Image().src = name.startsWith('/') ? name : artFile(name)
 }
 
 const route = useRoute()

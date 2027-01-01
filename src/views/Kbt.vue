@@ -2,7 +2,7 @@
   <section id="kbt" class="part" data-part="kbt">
     <div class="hero">
       <div class="art" aria-hidden="true">
-        <ArtPhoto class="full" name="kbt" />
+        <ArtPhoto class="full" name="kbt.webp" />
         <i class="dots"></i>
       </div>
       <div class="cap"><h1>@1030kbt</h1></div>

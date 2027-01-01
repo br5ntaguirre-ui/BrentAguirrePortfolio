@@ -14,7 +14,6 @@
       </div>
       <div class="cap">
         <h1><span>brent</span> <span>aguirre</span></h1>
-        <p class="lede">I study engineering at Simon Fraser University.</p>
       </div>
     </div>
 

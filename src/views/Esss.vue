@@ -2,7 +2,7 @@
   <section id="esss" class="part" data-part="esss">
     <div class="hero">
       <div class="art" aria-hidden="true">
-        <ArtPhoto class="full" name="esss" />
+        <ArtPhoto class="full" name="esss.webp" />
         <i class="dots"></i>
       </div>
       <div class="cap"><h1>esss</h1></div>

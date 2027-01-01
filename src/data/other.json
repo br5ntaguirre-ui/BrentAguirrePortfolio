@@ -10,7 +10,7 @@
     },
     {
       "app": "instagram",
-      "name": "leu.teri0",
+      "name": "leuterio (@leu.teri0 on instagram)",
       "text": "My art and my music.",
       "href": "https://www.instagram.com/leu.teri0/",
       "picture": "/images/leuterio.jpg",
@@ -33,7 +33,8 @@
   ],
   "boards": [
     {
-      "title": "leu.teri0",
+      "title": "leuterio",
+      "note": "(@leu.teri0 on instagram)",
       "pin": "green-pin",
       "text": "I make photo blends inspired by the 2000s, a bit like dreamscapes. Painless is a montage I filmed on my old camera.",
       "pieces": [

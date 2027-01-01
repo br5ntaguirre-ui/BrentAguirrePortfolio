@@ -1,7 +1,7 @@
 {
   "emails": [
-    { "use": "job opportunities", "address": "br5ntaguirre@gmail.com" },
-    { "use": "sponsors and @1030kbt", "address": "kaboomtoon@gmail.com" }
+    { "use": "job opportunities", "short": "personal inquiries", "address": "br5ntaguirre@gmail.com" },
+    { "use": "sponsors and @1030kbt", "short": "business, @1030kbt", "address": "kaboomtoon@gmail.com" }
   ],
   "links": [
     { "app": "linkedin", "label": "LinkedIn", "href": "https://ca.linkedin.com/in/brent-aguirre-84153b336" },
