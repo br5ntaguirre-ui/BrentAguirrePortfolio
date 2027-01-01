@@ -123,6 +123,7 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 /* ============ opening the site: the tunnel or the 3D drift (src/intro) ============ */
 /* dark from the first paint, until the backdrop is ready */
 .opening:not(.go) body{background:#060b0c}
+.opening[data-intro="drift"]:not(.go,.dark) body{background:#b9cbb0}
 .opening:not(.go) #app{visibility:hidden}
 .opening :is(.strip,.top nav,.player,.art,.door,.cap,h1,.s,.mail,.apps,.daily,.where){will-change:transform,opacity}
 .opening .s{transition:none}
@@ -420,6 +421,12 @@ figcaption{padding-top:8px;color:var(--soft)}
 .door h2{bottom:74px}
 [data-page="home"] .door h2{font-size:34px;letter-spacing:.12em}
 .door p{bottom:44px;font-size:16px}
+/* narrower panels: the words take two lines beside the avatar */
+@media(max-width:1400px){
+  .door h2{bottom:84px}
+  .door p{bottom:auto;top:calc(100% - 76px);line-height:1.3}
+  .door+.door p{right:225px}
+}
 /* media: the society, with everyone at Midnight Madness in its blue, above @1030kbt */
 .scene .half{position:relative;display:flex;align-items:center;justify-content:flex-end;height:50%;padding-right:var(--in,18%);background:linear-gradient(#1b75bb,#1b75bb),url(/images/events/midnight-madness.jpg) 50% 62%/cover,#888;background-blend-mode:multiply,luminosity}
 .half+.half{border-top:1px solid rgba(255,255,255,.6);background:#c9ccd0}
@@ -718,7 +725,7 @@ html:has(.sheet[open]){overflow:hidden}
   .door h2{bottom:86px}
   .half{--in:10%}
   .slants span:is(:nth-child(2),:nth-child(5)){display:none}
-  .door+.door p{right:44%}
+  .door+.door p{right:38%}
   .door :is(h2,p),.door:first-child :is(h2,p){left:38px;right:30px}
   .exp-tabs{gap:0 22px}
   .exp-tabs button{font-size:16px;line-height:44px}
@@ -798,7 +805,7 @@ html:has(.sheet[open]){overflow:hidden}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }
 /* the narrowest phones: room for a third line under "media" */
-@media(max-width:350px){
+@media(max-width:380px){
   .door+.door h2{bottom:98px}
   .door+.door p{top:calc(100% - 94px)}
 }

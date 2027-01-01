@@ -39,7 +39,7 @@
           </div>
         </div>
         <h2>media</h2>
-        <p>engineering student society, @1030kbt</p>
+        <p>engineering science student society, @1030kbt</p>
       </RouterLink>
       <button type="button" class="hold" :aria-label="playing ? 'Pause the videos' : 'Play the videos'" @click="toggle">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12-7.5z'" /></svg>
