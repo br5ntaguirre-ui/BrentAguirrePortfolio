@@ -48,8 +48,11 @@ h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
   background:radial-gradient(circle,currentColor 1.9px,transparent 2.5px) 0 0/9px 9px;
 }
 /* side strip icon: the old one lifts away while the new one rises and draws itself */
+.signs{position:absolute;left:18px;top:28px;width:68px;height:68px;padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:scale .3s ease}
+.signs:hover{scale:1.08}
+.signs:focus-visible{outline:2px solid;outline-offset:6px}
 .sign{
-  position:absolute;left:18px;top:28px;width:68px;height:68px;opacity:0;transform:translateY(14px) scale(.9);
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(14px) scale(.9);
   transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1);
 }
 svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
