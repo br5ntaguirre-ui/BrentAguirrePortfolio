@@ -13,11 +13,17 @@ export interface Playing {
   done: Promise<void>
 }
 
-/** Plays one of the two openings over the page that is already there. Gives null if this browser can't draw it. */
-export async function play(name: SceneName, { force = false, started = () => {} } = {}): Promise<Playing | null> {
+/** Plays one of the two openings over the page that is already there. Gives null if this browser can't draw it,
+ *  or can't have it ready within `patience` milliseconds: nobody should wait for an opening. */
+export async function play(name: SceneName, { force = false, patience = 3000, started = () => {} } = {}): Promise<Playing | null> {
   const scene = scenes[name]
-  const backdrop = await makeBackdrop(scene.shader, scene.photos, force).catch(() => null)
-  if (!backdrop) return null
+  const asked = performance.now()
+  const making = makeBackdrop(scene.shader, scene.photos, force).catch(() => null)
+  const backdrop = await Promise.race([making, new Promise<null>((resolve) => setTimeout(resolve, patience, null))])
+  if (!backdrop || performance.now() - asked > patience) {
+    making.then((late) => late?.drop())
+    return null
+  }
 
   const root = document.documentElement
   const dark = root.classList.contains('dark')
@@ -37,7 +43,7 @@ export async function play(name: SceneName, { force = false, started = () => {} 
   let last = 0
   let skipped = 0 // seconds since skip was pressed
   let over = false
-  let slow = 0 // stuttering frames in a row
+  let slow = 0 // stuttering frames in a row, the worst ones counted three times
   let finish = () => {}
   const done = new Promise<void>((resolve) => (finish = resolve))
 
@@ -46,8 +52,9 @@ export async function play(name: SceneName, { force = false, started = () => {} 
     if (over) return
     const passed = last ? Math.min(0.1, (time - last) / 1000) : 0
     // if it stutters for real, drop the backdrop and just bring the page in
-    slow = last && time - last > 160 ? slow + 1 : 0
-    if (slow > 3) skip()
+    const took = last ? time - last : 0
+    slow = took > 70 ? slow + (took > 160 ? 3 : 1) : 0
+    if (slow > 11) skip()
     last = time
     t += passed * rate
     if (rate > 1) skipped += passed
@@ -82,9 +89,15 @@ export async function play(name: SceneName, { force = false, started = () => {} 
     flash.style.opacity = (scene.flash(t) * (1 - gone)).toFixed(3)
     flash.style.setProperty('--at', `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`)
   }
+  // the pieces were measured for this width, so a turned phone just gets the page
+  const wide = root.clientWidth
+  const turned = () => root.clientWidth !== wide && stop()
+  window.addEventListener('resize', turned)
+  backdrop.canvas.addEventListener('webglcontextlost', () => skip())
   function stop() {
     if (over) return
     over = true
+    window.removeEventListener('resize', turned)
     for (const { el } of pieces) for (const key of ['transform', 'transform-origin', 'opacity', 'filter', 'color', '--ink', '--soft']) el.style.removeProperty(key)
     flash.remove()
     backdrop!.drop()
