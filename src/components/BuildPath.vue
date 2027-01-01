@@ -2,7 +2,7 @@
   <!-- A build log laid out along a path. The wires run as far as the build has got; the dotted part is still to come. -->
   <div ref="el" class="path" @pointermove="reach" @pointerleave="reach()">
     <svg v-if="lines" class="lines" aria-hidden="true" fill="none">
-      <path class="ahead" :d="lines.ahead" />
+      <path :ref="creep" class="ahead" :d="lines.ahead" />
     </svg>
     <div class="intro">
       <h3>build log</h3>
@@ -101,6 +101,14 @@ function onScroll() {
   if (ticking) return
   ticking = true
   requestAnimationFrame(measure)
+}
+
+// The dots creep along the trail, towards what is still ahead. Slow enough to run for visitors with animations off too.
+let creeping: Element | null = null
+function creep(line: unknown) {
+  if (!(line instanceof Element) || line === creeping) return
+  creeping = line
+  line.animate([{ strokeDashoffset: '0' }, { strokeDashoffset: '-13.1' }], { duration: 2600, iterations: Infinity })
 }
 
 // The picture under the mouse grows a little and follows it, and the trail between two pictures bows towards it like a string.

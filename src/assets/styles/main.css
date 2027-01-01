@@ -494,9 +494,7 @@ figcaption{padding-top:8px;color:var(--soft)}
 /* the finished wires keep their bare copper ends */
 .over .insulation{stroke-dashoffset:calc(1 - .96 * var(--p))!important}
 .over .tip{stroke-dasharray:.04 3!important;stroke-dashoffset:calc(-.96 * var(--p))!important}
-/* the dots creep along the trail, towards what is still ahead */
-.ahead{stroke:#8ea6bd;stroke-width:4;stroke-dasharray:.1 13;animation:creep 2.6s linear infinite}
-@keyframes creep{to{stroke-dashoffset:-13.1}}
+.ahead{stroke:#8ea6bd;stroke-width:4;stroke-dasharray:.1 13}
 .intro{position:relative;width:min(520px,52%);margin-left:auto}
 .intro h3{font-size:clamp(38px,5.6vw,76px);line-height:1;font-weight:500;font-stretch:125%;letter-spacing:-.07em}
 .intro p{margin-top:14px;padding-top:10px;border-top:1px solid;font-size:14px;color:var(--soft)}
