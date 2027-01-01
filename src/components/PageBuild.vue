@@ -22,7 +22,6 @@ const pieces: [selector: string, at: number, photo?: boolean][] = [
   ['.top nav', 700],
   ['.art img', 850, true],
   ['h1', 1150],
-  ['.lede', 1300],
   ['.door', 1350, true],
   ['.s, .mail, .apps', 1450]
 ]

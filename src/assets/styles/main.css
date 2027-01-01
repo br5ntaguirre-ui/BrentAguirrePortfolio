@@ -145,7 +145,7 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .building .door{animation:land-up .5s cubic-bezier(.6,0,.2,1) 1.35s both}
 .building .door+.door{animation-delay:1.46s}
 .building h1{animation:land-rise .5s ease-out 1.15s both}
-.building .lede{animation:land-rise .5s ease-out 1.3s both}
+.building .cap::after{animation:land-fade .5s ease-out 1.3s both}
 .building :is(.mail,.apps){animation:land-rise .5s ease-out 1.45s both}
 .building .s{transition-delay:1.5s}
 @keyframes land-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -184,7 +184,7 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 main{padding-bottom:88px}
 .s{display:flex;flex-direction:column;gap:18px}
 .c{display:flex;flex-direction:column;gap:28px;container-type:inline-size}
-.c p,.lede{max-width:62ch}
+.c p{max-width:62ch}
 .c p,dt{color:var(--soft)}
 .c .r,.c .m,dt,figcaption,.c .fine{font-size:14px;line-height:1.5}
 .text{display:flex;flex-direction:column;gap:14px}
@@ -451,10 +451,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 :is(.run,.over) .orange .insulation{stroke:#f58220}
 [data-page="projects"] .cap{margin-left:calc(var(--side) + 36px)}
 [data-page="projects"] h1{font-size:clamp(50px,8.6vw,120px);letter-spacing:-.07em}
-[data-page="projects"] .lede{position:relative;margin-top:18px;padding-top:18px;max-width:none}
 /* the rule under the title is a third wire, stripped at the end */
-[data-page="projects"] .lede::before{
-  content:"";position:absolute;top:0;left:-100vw;right:0;height:5px;border-radius:3px;
+[data-page="projects"] .cap::after{
+  content:"";position:absolute;bottom:-23px;left:-100vw;right:0;height:5px;border-radius:3px;
   background:linear-gradient(90deg,#1479d4 calc(100% - 26px),#e2a26a 0);
 }
 [data-page="projects"] main{gap:80px;overflow-x:clip}
@@ -730,7 +729,7 @@ html:has(.sheet[open]){overflow:hidden}
   .s{transform:none;transition-property:opacity}
   [data-move]{--drift:0px!important}
   /* the opening still goes from wireframe to page, but every piece fades in where it stands */
-  .building :is(.strip,.top nav,.page .art img,.wave,.wires,.door,h1,.lede,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
+  .building :is(.strip,.top nav,.page .art img,.wave,.wires,.door,h1,.mail,.apps),.build :is(rect,path){animation-name:land-fade!important}
   .build :is(rect,path){stroke-dasharray:none;animation-delay:0s!important}
 }
 /* the narrowest phones: room for a third line under "media" */

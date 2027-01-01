@@ -24,7 +24,6 @@
       </div>
       <div class="cap">
         <h1>projects</h1>
-        <p class="lede">What I build, and the part I play in it.</p>
       </div>
     </div>
 
