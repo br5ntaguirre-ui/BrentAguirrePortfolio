@@ -1,11 +1,11 @@
 <template>
-  <!-- One Instagram post, shown in Instagram's own frame. The line under it stays readable if Instagram is blocked. -->
+  <!-- One Instagram post in Instagram's own frame, which brings its own links to the post and the profile. -->
   <figure class="reel">
     <div class="frame" :style="height ? { height: `${height}px` } : undefined">
       <p aria-hidden="true">loading from Instagram</p>
-      <iframe v-if="!wait" ref="frame" :src="`${href}embed/`" :title="`Instagram post: ${label}`" :loading="lazy ? 'lazy' : 'eager'" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <iframe v-if="!wait" ref="frame" :src="`${href}embed/`" :title="`Instagram post: ${label}`" :loading="lazy ? 'lazy' : 'eager'" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen scrolling="no"></iframe>
     </div>
-    <figcaption><slot /></figcaption>
+    <figcaption v-if="$slots.default"><slot /></figcaption>
   </figure>
 </template>
 
@@ -14,7 +14,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 defineProps<{ href: string; label: string; lazy?: boolean; wait?: boolean }>()
 
-// Instagram's frame says how tall its post is once it has loaded. Until then it keeps the usual height of a reel and can scroll.
+// Instagram's frame says how tall its post is once it has loaded. Until then it keeps the usual height of a reel.
 const frame = ref<HTMLIFrameElement | null>(null)
 const height = ref(0)
 

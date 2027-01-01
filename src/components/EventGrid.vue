@@ -26,8 +26,7 @@
       <!-- Reels first; the photos fill whatever room is left beside them, or go underneath. -->
       <div class="spread" :data-reels="Math.min(open.posts.length, 3)">
         <ReelEmbed v-for="post in open.posts" :key="post.href" :href="post.href" :label="post.label">
-          <b>{{ post.label }}</b> {{ post.likes }} likes<br />
-          <a :href="post.href" target="_blank" rel="noopener">Open on Instagram</a>
+          <b>{{ post.label }}</b> {{ post.likes }} likes
         </ReelEmbed>
         <div v-if="open.photos.length" class="shots">
           <figure v-for="photo in open.photos" :key="photo.src">

@@ -26,9 +26,7 @@
 
       <PageSection title="most-liked reel">
         <div class="with top-reel">
-          <ReelEmbed :href="featured.href" :label="featured.title" lazy>
-            <a :href="featured.href" target="_blank" rel="noopener">Watch on Instagram</a>
-          </ReelEmbed>
+          <ReelEmbed :href="featured.href" :label="featured.title" lazy />
           <div class="text">
             <p class="big">{{ featured.likes }}<span>likes, {{ featured.comments }} comments</span></p>
             <h3>{{ featured.title }}</h3>
@@ -45,7 +43,7 @@
         <p class="fine">
           Likes and comments as of {{ esss.countedOn }}. Event photos from
           <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>;
-          the SolidWorks and ProtoHacks tiles use stock photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
+          the ProtoHacks tile uses a stock photo from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
         </p>
       </PageSection>
     </div>
