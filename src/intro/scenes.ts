@@ -154,7 +154,7 @@ const drift: Scene = {
   photos: ['sky', 'wings', 'rails', 'lake', 'ridge', 'machine', 'station'],
   end: 5.3,
   docked: 3.5,
-  ink: [3.1, 3.5],
+  ink: [0, 0.01], // the fog is as light as the page, so the words keep their own colour
   clear: [4.1, 5.1],
   times(piece) {
     const order = { strip: 0, art: 0.1, title: 0.35, panel: 0.45 + piece.nth * 0.14, rest: 0.4 + piece.nth * 0.06, bar: 0.75, corner: 0.8 }[piece.role]
@@ -209,10 +209,10 @@ const drift: Scene = {
       uniforms: {
         cam: at, rotm: [0, 1, 2].flatMap((c) => turn.map((row) => row[c])), N: Math.min(16, quads.length),
         Qc: fill(quads.map((q) => [...q.c, q.kind]), 16), Qa: fill(quads.map((q) => [q.photo, q.alpha, q.light, 0]), 16), Qu: fill(quads.map((q) => [...q.u, 0]), 16), Qv: fill(quads.map((q) => [...q.v, 0]), 16),
-        focus: mix(0.72, AWAY, rise(0.2, 3, t)), aper: mix(0.05, 0.02, rise(1.6, 3.6, t)), day: rise(3.4, 4.5, t) * (dark ? 0 : 1),
+        focus: mix(0.72, AWAY, rise(0.2, 3, t)), aper: mix(0.05, 0.02, rise(1.6, 3.6, t)), day: rise(3.4, 4.5, t) * (dark ? 0 : 1), night: dark ? 1 : 0,
         flare: rise(0, 0.8, t) * (1 - rise(3.6, 4.8, t)) * 0.8 + 0.9 * Math.exp(-(((t - 3.4) / 0.28) ** 2)), sun: [mix(0.72, 0.1, rise(0, 4.2, t)) * wider, mix(-0.4, -0.33, rise(0, 4, t))]
       },
-      look: { bloom: 0.55 * (1 - rise(3.9, 5, t)), ca: 0.0045, grain: 0.055 * (1 - rise(3.7, 4.8, t)), vig: 0.55 * (1 - rise(3, 4.2, t)) }
+      look: { bloom: (dark ? 0.4 : 0.2) * (1 - rise(3.9, 5, t)), ca: 0.0045, grain: 0.055 * (1 - rise(3.7, 4.8, t)), vig: (dark ? 0.55 : 0.22) * (1 - rise(3, 4.2, t)) }
     }
   },
   flash: (t) => 0.5 * Math.exp(-(((t - 3.45) / 0.3) ** 2)),
