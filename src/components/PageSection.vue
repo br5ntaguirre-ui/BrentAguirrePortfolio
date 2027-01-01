@@ -1,6 +1,6 @@
 <template>
   <section ref="el" class="s">
-    <h2 v-if="title">{{ title }}<small v-if="note"> {{ note }}</small></h2>
+    <h2 v-if="title"><img v-if="logo" class="badge" :src="logo" alt="" />{{ title }}<small v-if="note"> {{ note }}</small></h2>
     <span v-else></span>
     <div class="c"><slot /></div>
   </section>
@@ -9,7 +9,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 
-defineProps<{ title?: string; note?: string }>()
+defineProps<{ title?: string; note?: string; logo?: string }>()
 
 // Each section fades up once, the first time it scrolls into view.
 const el = ref<HTMLElement | null>(null)

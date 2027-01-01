@@ -12,8 +12,13 @@
       try {
         const root = document.documentElement
         if (localStorage.getItem('theme') === 'dark') root.classList.add('dark')
-        // the page builds itself once each time the site is opened, not on refreshes or tab changes
-        if (!sessionStorage.getItem('opened')) root.classList.add('building')
+        // The site opens with an animation once per browser tab, not on refreshes: the tunnel or the 3D drift, half and half.
+        // Visitors who ask for less motion get the calm version. /?intro=tunnel and /?intro=drift always play theirs.
+        const asked = ['tunnel', 'drift'].find((name) => new URLSearchParams(location.search).get('intro') === name)
+        if (asked || (!sessionStorage.getItem('opened') && !matchMedia('(prefers-reduced-motion:reduce)').matches)) {
+          root.classList.add('opening')
+          root.dataset.intro = asked || (Math.random() < 0.5 ? 'tunnel' : 'drift')
+        } else if (!sessionStorage.getItem('opened')) root.classList.add('building')
         sessionStorage.setItem('opened', '1')
       } catch {}
     </script>

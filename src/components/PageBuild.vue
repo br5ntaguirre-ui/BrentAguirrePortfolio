@@ -1,5 +1,6 @@
 <template>
-  <!-- Opening the site: the page draws itself as a wireframe, then each real piece drops into its box. -->
+  <!-- Opening the site, the calm way: the page draws itself as a wireframe, then each real piece appears in its box.
+       It stands in for PageIntro.vue where that one can't or shouldn't play. -->
   <svg v-if="boxes.length" class="build" aria-hidden="true" fill="none">
     <g v-for="(box, n) in boxes" :key="n" :style="{ '--n': n, '--at': `${box.at}ms` }">
       <rect :x="box.x" :y="box.y" :width="box.w" :height="box.h" :rx="box.r" pathLength="1" />
@@ -13,7 +14,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 interface Box { x: number; y: number; w: number; h: number; r: number; at: number; photo: boolean }
 
-// index.html adds .building to <html> before the first paint when the site has just been opened in this browser tab.
+// index.html or PageIntro.vue adds .building to <html>.
 // The pieces themselves are animated in main.css ("opening the site"); `at` is when each one lands.
 const root = document.documentElement
 const boxes = ref<Box[]>([])
@@ -53,7 +54,7 @@ function finish() {
   inputs.forEach((input) => window.removeEventListener(input, finish))
 }
 
-onMounted(async () => {
+async function start() {
   if (!root.classList.contains('building')) return
   inputs.forEach((input) => window.addEventListener(input, finish, { passive: true }))
   // boxes are measured from the real text, so its font has to be in first
@@ -62,6 +63,13 @@ onMounted(async () => {
   measure()
   root.classList.add('go')
   timer = window.setTimeout(finish, 2600)
+}
+onMounted(() => {
+  start()
+  window.addEventListener('build', start)
 })
-onUnmounted(finish)
+onUnmounted(() => {
+  finish()
+  window.removeEventListener('build', start)
+})
 </script>

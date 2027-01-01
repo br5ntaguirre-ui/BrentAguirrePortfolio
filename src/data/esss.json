@@ -75,13 +75,9 @@
       "when": "posted nov 2026",
       "role": "interview / film / edit / volunteer",
       "desc": "At this hackathon by SFU Women in Engineering and the ESSS, I asked teams one question before hacking began: “pitch me your idea.” The answers became a 3-part series.",
-      "photos": [],
-      "stock": {
-        "src": "/images/events/stock-breadboard.jpg",
-        "alt": "A prototype wired up on a breadboard, with a small screen",
-        "by": "Vishnu Mohanan",
-        "href": "https://unsplash.com/photos/a-white-board-with-a-bunch-of-wires-attached-to-it-r98pDCvbcfM"
-      },
+      "photos": [
+        { "src": "/images/events/protohacks.jpg", "alt": "Students leaning over laptops around a table covered in snacks" }
+      ],
       "posts": [
         { "label": "pitch me your idea, part 1", "likes": 94, "href": "https://www.instagram.com/p/DfQRN7DSuFM/" },
         { "label": "pitch me your idea, part 2", "likes": 55, "href": "https://www.instagram.com/p/DfSgwcXvNhG/" },

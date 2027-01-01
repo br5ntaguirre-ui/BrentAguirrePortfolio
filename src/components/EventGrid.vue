@@ -3,7 +3,7 @@
     <li v-for="event in events" :key="event.title">
       <button type="button" aria-haspopup="dialog" @click="show(event)">
         <span class="pic">
-          <img :src="(event.photos[0] ?? event.stock)?.src" alt="" width="960" height="720" loading="lazy" />
+          <img :src="event.photos[0]?.src" alt="" width="960" height="720" loading="lazy" />
         </span>
         <span class="name">{{ event.title }}</span>
         <span class="m">{{ event.when }}, {{ event.posts.length === 1 ? '1 post' : `${event.posts.length} posts` }}</span>
@@ -34,12 +34,6 @@
             <figcaption v-if="photo.cap">{{ photo.cap }}</figcaption>
           </figure>
         </div>
-        <div v-else-if="open.stock" class="shots stock">
-          <figure>
-            <img :src="open.stock.src" :alt="open.stock.alt" width="960" height="720" />
-            <figcaption>Stock photo, not from the event: <a :href="open.stock.href" target="_blank" rel="noopener">{{ open.stock.by }} on Unsplash</a></figcaption>
-          </figure>
-        </div>
       </div>
     </div>
   </dialog>
@@ -54,9 +48,8 @@ interface SocietyEvent {
   when: string
   role: string
   desc: string
-  // The first photo is the tile's picture. Without any, the tile shows a stock photo, labelled as one.
+  // The first photo is the tile's picture.
   photos: { src: string; alt: string; cap?: string }[]
-  stock?: { src: string; alt: string; by: string; href: string }
   posts: { label: string; likes: number; href: string }[]
 }
 
