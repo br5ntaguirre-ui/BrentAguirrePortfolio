@@ -553,21 +553,20 @@ html:has(.sheet[open]){overflow:hidden}
 .about h3+.m{padding-bottom:6px}
 .spread{display:grid;gap:28px 20px;align-items:start}
 .shots{display:grid;gap:20px}
-/* beside three reels, or on a small screen, a drawing adds nothing */
-.drawn{display:none}
-.shots .pic{padding:4%;--sleeve:var(--bg)}
+/* beside three reels, or on a small screen, a stock photo adds nothing */
+.stock{display:none}
 @media(min-width:760px){
   .spread{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shots{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
   [data-reels="1"] .shots{grid-column:auto;grid-template-columns:none}
-  [data-reels="1"] .drawn{display:grid}
+  [data-reels="1"] .stock{display:grid}
 }
 @media(min-width:1080px){
   .spread{grid-template-columns:repeat(3,minmax(0,1fr))}
   [data-reels="1"] .shots{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
   [data-reels="1"] .shots>:first-child{grid-column:1/-1}
   [data-reels="2"] .shots{grid-column:auto;grid-template-columns:none}
-  [data-reels="2"] .drawn{display:grid}
+  [data-reels="2"] .stock{display:grid}
 }
 .shots img{display:block;width:100%;height:auto}
 .frame{position:relative;width:100%;aspect-ratio:33/62;background:color-mix(in srgb,var(--strip) 12%,var(--bg))}
