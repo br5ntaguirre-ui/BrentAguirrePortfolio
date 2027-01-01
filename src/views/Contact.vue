@@ -9,6 +9,7 @@
         </li>
       </ul>
       <AppLinks :links="links" />
+      <SongsOfTheDay />
       <p class="where">SFU Burnaby<br />Engineering Science</p>
     </main>
     <figure class="art">
@@ -20,6 +21,7 @@
 
 <script setup lang="ts">
 import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
+import SongsOfTheDay from '@/components/SongsOfTheDay.vue'
 import contact from '@/data/contact.json'
 
 const emails = contact.emails

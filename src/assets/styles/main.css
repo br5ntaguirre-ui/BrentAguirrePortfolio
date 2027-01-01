@@ -88,15 +88,15 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 
-/* ============ music: a CD player in the bottom right corner that names the song for this section ============ */
+/* ============ music: a CD in the bottom right corner that opens Spotify's player ============ */
 .player{
   position:fixed;z-index:5;right:max(20px,env(safe-area-inset-right));bottom:20px;display:flex;align-items:center;width:max-content;max-width:min(330px,76vw);
   padding:8px 18px 8px 8px;border:0;background:var(--bar);color:var(--bar-ink);box-shadow:0 1px 10px rgba(16,20,24,.18);font:inherit;font-size:14px;line-height:1.3;text-align:left;cursor:pointer;
 }
 .player:focus-visible{outline:2px solid;outline-offset:3px}
-/* a CD in a sleeve the colour of the section; it slides out and turns while the music plays */
+/* a CD in a sleeve the colour of the section; it peeks out when pointed at */
 .case{position:relative;flex:none;width:60px;height:60px;margin-right:14px;transition:margin .5s cubic-bezier(.3,.7,.2,1)}
-.player.on .case{margin-right:44px}
+@media(hover:hover){.player:hover .case{margin-right:44px}.player:hover .case i{translate:31px}}
 .case b{position:absolute;inset:0;border:1px solid rgba(16,20,24,.16);background:radial-gradient(circle,var(--spine) 1.2px,transparent 1.8px) 7px 7px/8px 8px var(--strip);background-clip:padding-box;transition:background-color .7s ease}
 .case b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(255 255 255/.34) 0 30%,transparent 31%)}
 .case i{
@@ -104,13 +104,13 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
   background:radial-gradient(circle,var(--bar) 0 5px,rgb(16 20 24/.5) 5.5px 6px,#e4e8ec 6.5px 11px,rgb(16 20 24/.3) 11.5px,transparent 12px),
     conic-gradient(#dfe5ea,#f6c9dd 8%,#cfe0f8 15%,#c9f0e0 21%,#f3f0c4 27%,#dfe5ea 36%,#aab4bd 50%,#dfe5ea 58%,#cfe0f8 66%,#f6c9dd 73%,#f3f0c4 79%,#dfe5ea 88%,#aab4bd 95%,#dfe5ea);
 }
-.player.on .case i{translate:31px;animation:spin 3.2s linear infinite}
-@keyframes spin{from{rotate:0deg}to{rotate:360deg}}
 
 .tune :is(b,i){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:500}
 .tune i{font-size:13px;font-weight:400;opacity:.75}
-.tune-enter-active,.tune-leave-active{transition:opacity .2s ease}
-.tune-enter-from,.tune-leave-to{opacity:0}
+.deck{width:min(330px,calc(100vw - 54px));max-width:none;padding:6px 0 6px 6px;cursor:default}
+.deck>button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.deck>button:focus-visible{outline:2px solid;outline-offset:-4px}
+.deck .spot{flex:1}
 .building .player{animation:land-fade .4s ease 1.6s both}
 [data-move] .player{view-transition-name:music}
 [data-move]::view-transition-group(music){z-index:2}
@@ -598,6 +598,17 @@ html:has(.sheet[open]){overflow:hidden}
 [data-page="contact"] .apps a{gap:12px;padding:0 20px;border-color:currentColor;border-radius:0;line-height:46px}
 [data-page="contact"] .apps a:is(:hover,:focus-visible){border-color:transparent}
 
+/* three songs from my playlist, in Spotify's own player */
+.daily{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;width:min(560px,44vw);padding-top:32px}
+.daily h2{font-size:18px}
+.picks{display:flex;align-items:center}
+.picks button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:40px;height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.picks button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.picks .mixer{margin-left:10px;padding-right:0}
+.picks button:focus-visible{outline:2px solid;outline-offset:-4px}
+.spot{flex:0 0 100%;height:80px;overflow:hidden;border-radius:12px;background:rgb(128 128 128/.18)}
+.spot iframe{display:block;border:0}
+
 /* ============ the end of every page ============ */
 .foot{margin-top:auto;padding:72px var(--pad) 0}
 [data-page="contact"] .foot{padding-top:0}
@@ -709,6 +720,7 @@ html:has(.sheet[open]){overflow:hidden}
   .narrow,.where{display:block}
   [data-page="contact"] h1{font-size:52px;letter-spacing:-.07em}
   .mail{width:100%;margin-top:36px}
+  .daily{width:100%}
   .where{padding-top:28px;font-size:14px;color:var(--soft)}
   [data-page="contact"] .art{position:relative;inset:auto;margin:0 20px}
   .art .trees{position:static;width:78%;margin-left:auto}
