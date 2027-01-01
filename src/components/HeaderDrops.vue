@@ -33,7 +33,7 @@ let frame = 0
 function place(drop: Drop) {
   const { lens, skin, x, y, r, dx, dy, vx, vy, jelly } = drop
   const turn = Math.atan2(vy, vx)
-  const stretch = Math.min(0.1, Math.hypot(vx, vy) * 0.035)
+  const stretch = Math.min(0.1, Math.hypot(vx, vy) * 0.09)
   lens.style.transform = `translate(${(x + dx - r).toFixed(2)}px,${(y + dy - r).toFixed(2)}px) rotate(${turn.toFixed(3)}rad) scale(${(1 + stretch + jelly).toFixed(3)},${(1 - stretch - jelly).toFixed(3)}) rotate(${(-turn).toFixed(3)}rad)`
   skin.style.backgroundPosition = `${(photo.x - x - dx + r * bend).toFixed(1)}px ${(photo.y - y - dy + r * bend).toFixed(1)}px`
 }
@@ -62,7 +62,18 @@ function lay() {
   box.classList.add('set')
 }
 
-function step() {
+// Soft springs, in steps of a sixtieth of a second, so they are just as slow on a fast screen.
+let last = 0
+let owed = 0
+function step(time: number) {
+  owed = Math.min(0.1, owed + (last ? (time - last) / 1000 : 1 / 60))
+  last = time
+  let moving = true
+  for (; owed >= 1 / 60 && moving; owed -= 1 / 60) moving = swim()
+  frame = moving ? requestAnimationFrame(step) : 0
+  if (!moving) last = owed = 0
+}
+function swim() {
   let moving = false
   for (const drop of live) {
     let [fx, fy] = [0, 0]
@@ -70,21 +81,21 @@ function step() {
       const ax = drop.x + drop.dx - mouse.x
       const ay = drop.y + drop.dy - mouse.y
       const far = Math.hypot(ax, ay) || 1
-      const push = Math.max(0, 1 - far / (drop.r + 34)) * 2.2
+      const push = Math.max(0, 1 - far / (drop.r + 44)) * 0.14
       fx = (ax / far) * push
       fy = (ay / far) * push
     }
-    drop.vx = (drop.vx + fx - drop.dx * 0.07) * 0.86
-    drop.vy = (drop.vy + fy - drop.dy * 0.07) * 0.86
+    drop.vx = (drop.vx + fx - drop.dx * 0.003) * 0.93
+    drop.vy = (drop.vy + fy - drop.dy * 0.003) * 0.93
     drop.dx += drop.vx
     drop.dy += drop.vy
-    drop.vj = (drop.vj - drop.jelly * 0.16) * 0.9
+    drop.vj = (drop.vj - drop.jelly * 0.016) * 0.96
     drop.jelly += drop.vj
-    if (Math.abs(drop.vx) + Math.abs(drop.vy) + Math.abs(drop.vj) * 30 < 0.02 && Math.abs(drop.jelly) < 0.002) continue
+    if (Math.abs(drop.vx) + Math.abs(drop.vy) + Math.abs(drop.vj) * 30 < 0.008 && Math.hypot(drop.dx, drop.dy) * 0.003 < Math.hypot(fx, fy) + 0.004 && Math.abs(drop.jelly) < 0.002) continue
     moving = true
     place(drop)
   }
-  frame = moving ? requestAnimationFrame(step) : 0
+  return moving
 }
 const wake = () => {
   if (!frame) frame = requestAnimationFrame(step)
@@ -101,7 +112,7 @@ function move(event: PointerEvent) {
 }
 function poke(event: PointerEvent) {
   const { x, y } = at(event)
-  for (const drop of live) if (Math.hypot(drop.x + drop.dx - x, drop.y + drop.dy - y) < drop.r + 8) drop.vj += 0.06
+  for (const drop of live) if (Math.hypot(drop.x + drop.dx - x, drop.y + drop.dy - y) < drop.r + 8) drop.vj += 0.02
   wake()
 }
 function leave() {

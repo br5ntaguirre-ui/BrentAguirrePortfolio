@@ -3,6 +3,7 @@
     <div class="hero">
       <div class="art" aria-hidden="true">
         <ArtPhoto class="full" name="kbt.webp" />
+        <HeaderDrops class="full" name="kbt.webp" :drops="drops" :phone="phoneDrops" />
         <i class="dots"></i>
       </div>
       <div class="cap"><h1>@1030kbt</h1></div>
@@ -82,6 +83,7 @@
 <script setup lang="ts">
 import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
+import HeaderDrops from '@/components/HeaderDrops.vue'
 import PageSection from '@/components/PageSection.vue'
 import StatRow from '@/components/StatRow.vue'
 import TubeVideo from '@/components/TubeVideo.vue'
@@ -103,4 +105,11 @@ interface Partner {
 // Add a partner here once an agreement is confirmed, e.g.
 // { name: 'Brand', what: 'What we make together', href: 'https://…' }
 const partners: Partner[] = []
+
+// drops on the header photo: where (shares of its width and height) and how big, kept off Brent
+const drops: [number, number, number][] = [
+  [0.1, 0.74, 46], [0.165, 0.87, 18], [0.05, 0.9, 13], [0.435, 0.77, 24], [0.39, 0.91, 14], [0.495, 0.87, 17],
+  [0.545, 0.55, 15], [0.59, 0.78, 14], [0.625, 0.88, 16], [0.635, 0.42, 32], [0.5, 0.33, 13], [0.945, 0.89, 23]
+]
+const phoneDrops: typeof drops = [[0.07, 0.5, 42], [0.14, 0.63, 17], [0.3, 0.78, 16], [0.41, 0.6, 15], [0.47, 0.8, 24], [0.56, 0.47, 18]]
 </script>
