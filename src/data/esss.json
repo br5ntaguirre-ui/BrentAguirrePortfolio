@@ -36,13 +36,16 @@
       "when": "posted nov 2026",
       "role": "volunteer (lead/run) / promote",
       "desc": "The first-ever ESSS CAD-OFF, a 1v1 speed-modelling tournament with ENSC 204 bonus marks on the line. I helped lead and run it on the floor.",
-      "photos": [],
-      "stock": {
-        "src": "/images/events/stock-cad.jpg",
-        "alt": "A 3D model of a part open in CAD software on a monitor",
-        "by": "Kumpan Electric",
-        "href": "https://unsplash.com/photos/man-in-white-shirt-wearing-black-framed-eyeglasses-fJebhGIP0P4"
-      },
+      "photos": [
+        {
+          "src": "/images/events/cad-off-1.jpg",
+          "alt": "Competitors at the lab computers, two in front smiling and giving a thumbs up"
+        },
+        {
+          "src": "/images/events/cad-off-2.jpg",
+          "alt": "A part being modelled in SolidWorks from a dimensioned drawing"
+        }
+      ],
       "posts": [
         { "label": "announcement", "likes": 49, "href": "https://www.instagram.com/p/Dfn-23DtW8I/" },
         { "label": "winners", "likes": 96, "href": "https://www.instagram.com/p/DgDYIPAFg98/" }
@@ -53,13 +56,16 @@
       "when": "posted nov 2026",
       "role": "volunteer (lead/run) / promote",
       "desc": "Participants went from their first sketch to a full assembly in one night. The recap was our highest-performing photo post of the term.",
-      "photos": [],
-      "stock": {
-        "src": "/images/events/stock-assembly.jpg",
-        "alt": "A gear model on a laptop, next to printed engine parts",
-        "by": "ZMorph",
-        "href": "https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-table-p1m4B-lhS9Y"
-      },
+      "photos": [
+        {
+          "src": "/images/events/solidworks-1.jpg",
+          "alt": "Students modelling a toy brick in SolidWorks, following the one on the big screen"
+        },
+        {
+          "src": "/images/events/solidworks-2.jpg",
+          "alt": "One person pointing at a first sketch on another's screen"
+        }
+      ],
       "posts": [
         { "label": "workshop recap", "likes": 180, "href": "https://www.instagram.com/p/Df09uC4lh1j/" }
       ]
@@ -90,7 +96,11 @@
       "photos": [
         { "src": "/images/events/pcb-1.jpg", "alt": "A student with a thumbs up, holding a round circuit board next to its design on a laptop" },
         { "src": "/images/events/pcb-2.jpg", "alt": "Three students holding up bags with the boards they designed" },
-        { "src": "/images/events/pcb-3.jpg", "alt": "Students at laptops following the board layout on a big screen" }
+        { "src": "/images/events/pcb-3.jpg", "alt": "Students at laptops following the board layout on a big screen" },
+        {
+          "src": "/images/events/pcb-4.jpg",
+          "alt": "Students listening at the start of the PCB workshop, laptops open"
+        }
       ],
       "posts": [
         { "label": "workshop throwback", "likes": 110, "href": "https://www.instagram.com/p/Df9yeMxls1Z/" }

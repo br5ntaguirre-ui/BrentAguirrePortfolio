@@ -9,7 +9,7 @@
     <ul ref="line" tabindex="0" role="group" :aria-label="`${posts.length} Instagram posts`" @scroll.passive="look">
       <li v-for="(post, n) in posts" :key="post.href">
         <ReelEmbed lazy :wait="n >= wanted" :href="post.href" :label="`${n + 1} of ${posts.length}, ${post.when}`">
-          <span>{{ post.when }}</span> <a :href="post.href" target="_blank" rel="noopener">open<span class="sr"> post {{ n + 1 }} on Instagram</span></a>
+          <span>{{ post.when }}</span>
         </ReelEmbed>
       </li>
     </ul>

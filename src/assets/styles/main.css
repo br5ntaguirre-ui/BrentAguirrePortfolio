@@ -263,7 +263,6 @@ a.account:hover .on{transform:scale(1.18)}
 .postline .frame{background:#ecebe5}
 .c .postline .frame p{color:#6a675f}
 .postline figcaption{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 4px;color:#23211d}
-.postline figcaption a{color:#23211d;padding:10px 0}
 .shot{display:block;width:100%;aspect-ratio:9/10;padding:0;border:0;background:#0c0d0f;overflow:hidden;cursor:zoom-in}
 .shot :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
 /* a wide one, for a picture that needs its sides */
@@ -583,7 +582,7 @@ html:has(.sheet[open]){overflow:hidden}
 @media(min-width:1080px){
   .spread{grid-template-columns:repeat(3,minmax(0,1fr))}
   [data-reels="1"] .shots{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
-  [data-reels="1"] .shots>:first-child{grid-column:1/-1}
+  [data-reels="1"] .shots>:is(:first-child:nth-last-child(odd),:first-child:nth-last-child(2),:first-child:nth-last-child(2)~*){grid-column:1/-1}
   [data-reels="2"] .shots{grid-column:auto;grid-template-columns:none}
   [data-reels="2"] .stock{display:grid}
 }
