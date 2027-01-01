@@ -35,11 +35,12 @@ const shapes: { from: Point; curves: Point[] }[][] = [
 
 const el = ref<HTMLElement | null>(null)
 const width = ref(0)
+const grown = ref(1) // how much larger than usual everything is on a big window
 const p = ref(0)
 
 const wires = computed(() => {
   // phones have no empty column beside the text, so the swings flatten out
-  const lift = width.value < 700 ? 0.22 : 1
+  const lift = (width.value < 700 ? 0.22 : 1) * grown.value
   const at = ([x, y]: Point) => `${(x * width.value).toFixed(1)} ${(y * lift).toFixed(1)}`
   return shapes[props.shape % shapes.length].map(({ from, curves }, n) => ({
     d: `M${at(from)}C${curves.map(at).join(' ')}`,
@@ -74,6 +75,7 @@ onMounted(() => {
   if (still) p.value = 1
   size = new ResizeObserver(() => {
     width.value = el.value?.clientWidth ?? 0
+    grown.value = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
     if (!still) onScroll()
   })
   if (el.value) size.observe(el.value)

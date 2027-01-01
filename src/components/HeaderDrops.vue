@@ -52,7 +52,7 @@ function lay() {
     const lens = node as HTMLElement
     const skin = lens.firstElementChild as HTMLElement
     const [x, y, size] = list.value[n]
-    const r = size * Math.min(1.1, Math.max(0.55, w / 1440))
+    const r = size * Math.min(2, Math.max(0.55, w / 1440))
     lens.style.cssText = `width:${2 * r}px;height:${2 * r}px;--r:${r}px`
     skin.style.cssText = `inset:${r - r * bend}px;background-image:url(${artFile(props.name)});background-size:${photo.w}px ${photo.h}px;transform:rotate(180deg) scale(${1 / bend})`
     const drop = { lens, skin, x: x * w, y: Math.min(y * h, h - r * 1.25), r, dx: 0, dy: 0, vx: 0, vy: 0, jelly: 0, vj: 0 }

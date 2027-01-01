@@ -34,8 +34,8 @@
     {
       "title": "solidworks cad-off",
       "when": "posted nov 2026",
-      "role": "volunteer (lead/run) / promote",
-      "desc": "The first-ever ESSS CAD-OFF, a 1v1 speed-modelling tournament with ENSC 204 bonus marks on the line. I helped lead and run it on the floor.",
+      "role": "volunteer / promote",
+      "desc": "The first-ever ESSS CAD-OFF, a 1v1 speed-modelling tournament with ENSC 204 bonus marks on the line. I helped run it on the floor.",
       "photos": [
         {
           "src": "/images/events/cad-off-1.jpg",
@@ -54,7 +54,7 @@
     {
       "title": "solidworks workshop",
       "when": "posted nov 2026",
-      "role": "volunteer (lead/run) / promote",
+      "role": "volunteer / promote",
       "desc": "Participants went from their first sketch to a full assembly in one night. The recap was our highest-performing photo post of the term.",
       "photos": [
         {
@@ -87,8 +87,8 @@
     {
       "title": "pcb workshop",
       "when": "held oct 28, 2026",
-      "role": "volunteer (lead/run) / promote",
-      "desc": "Participants learned to design a PCB in Altium and, thanks to our sponsor PCBWay, took home the board they designed. I helped lead and run the workshop floor.",
+      "role": "volunteer / promote",
+      "desc": "Participants learned to design a PCB in Altium and, thanks to our sponsor PCBWay, took home the board they designed. I helped run the workshop floor.",
       "photos": [
         { "src": "/images/events/pcb-1.jpg", "alt": "A student with a thumbs up, holding a round circuit board next to its design on a laptop" },
         { "src": "/images/events/pcb-2.jpg", "alt": "Three students holding up bags with the boards they designed" },
