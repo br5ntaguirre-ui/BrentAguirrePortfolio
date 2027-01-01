@@ -18,10 +18,10 @@
   </ul>
 
   <!-- The browser's own dialog: Escape closes it, and focus goes back to the Polaroid that opened it. -->
-  <dialog ref="sheet" class="artview" :aria-label="open?.cap" @close="closed" @click.self="sheet?.close()">
+  <dialog ref="sheet" class="artview" :aria-label="open?.cap" @close="closed" @click.self="shut">
     <template v-if="open">
       <video v-if="open.video" :src="open.full ?? open.src" :poster="open.small" :style="{ '--shape': open.shape }" :muted="!open.sound" :aria-label="open.alt" controls autoplay :loop="!open.full" playsinline></video>
-      <img v-else :src="open.src" :alt="open.alt" :style="{ '--shape': open.shape }" width="2048" height="1536" @click="sheet?.close()" />
+      <img v-else :src="open.src" :alt="open.alt" :style="{ '--shape': open.shape, backgroundImage: `url(${open.small})` }" width="2048" height="1536" @click="shut" />
       <button type="button" class="shut" aria-label="close" @click="sheet?.close()">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
       </button>
@@ -69,16 +69,28 @@ function toggle(n: number) {
   }
 }
 
+let opener: Element | null = null
+let since = 0
 async function show(piece: Piece) {
+  opener = document.activeElement
   if (piece.sound) holdMusic()
   open.value = piece
   await nextTick()
   sheet.value?.showModal()
+  since = performance.now()
 }
 
-function closed() {
+// The second half of a double click lands on the picture that just opened, and shouldn't close it again.
+function shut() {
+  if (performance.now() - since > 500) sheet.value?.close()
+}
+
+async function closed() {
   open.value = null
   releaseMusic()
+  await nextTick()
+  // after a video in full screen the browser forgets to hand focus back
+  if (document.activeElement === document.body && opener instanceof HTMLElement) opener.focus({ preventScroll: true })
 }
 
 onMounted(() => {

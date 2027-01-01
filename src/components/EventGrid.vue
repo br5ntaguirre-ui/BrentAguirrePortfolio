@@ -12,7 +12,7 @@
   </ul>
 
   <!-- The browser's own dialog: Escape closes it, focus stays inside, then goes back to the tile. -->
-  <dialog ref="sheet" class="sheet" aria-labelledby="sheet-title" @close="open = null" @click.self="sheet?.close()">
+  <dialog ref="sheet" class="sheet" aria-labelledby="sheet-title" @close="open = null" @click.self="shut">
     <div v-if="open" class="inner">
       <button type="button" class="close" aria-label="close" @click="sheet?.close()">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
@@ -59,10 +59,17 @@ const sheet = ref<HTMLDialogElement | null>(null)
 const open = ref<SocietyEvent | null>(null)
 
 // The reels are only fetched for the event that is open, and go away (sound included) when it closes.
+let since = 0
 async function show(event: SocietyEvent) {
   open.value = event
   await nextTick()
   sheet.value?.showModal()
   sheet.value?.scrollTo(0, 0)
+  since = performance.now()
+}
+
+// The second half of a double click can land beside the sheet that just opened, and shouldn't close it again.
+function shut() {
+  if (performance.now() - since > 500) sheet.value?.close()
 }
 </script>
