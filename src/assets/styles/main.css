@@ -85,24 +85,31 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 .mark{position:absolute;left:0;bottom:9px;height:2px;background:currentColor}
 .mark.ready{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
 
-/* ============ music: a button in the bottom right corner that names the song for this section ============ */
-.music{
-  position:fixed;z-index:5;right:max(20px,env(safe-area-inset-right));bottom:20px;display:flex;align-items:center;gap:10px;max-width:min(320px,70vw);min-height:44px;
-  padding:6px 18px 6px 14px;border:0;border-radius:24px;background:var(--bar);color:var(--bar-ink);box-shadow:0 1px 10px rgba(16,20,24,.18);font:inherit;font-size:14px;line-height:1.3;text-align:left;cursor:pointer;
+/* ============ music: a CD player in the bottom right corner that names the song for this section ============ */
+.player{
+  position:fixed;z-index:5;right:max(20px,env(safe-area-inset-right));bottom:20px;display:flex;align-items:center;width:max-content;max-width:min(330px,76vw);
+  padding:8px 18px 8px 8px;border:0;background:var(--bar);color:var(--bar-ink);box-shadow:0 1px 10px rgba(16,20,24,.18);font:inherit;font-size:14px;line-height:1.3;text-align:left;cursor:pointer;
 }
-.music:focus-visible{outline:2px solid;outline-offset:-4px}
-.music svg{flex:none}
-.music path{transform-origin:center;transition:opacity .3s ease}
-.music path:not(.off){transform:scaleY(.6);opacity:.55}
-.music.on path:not(.off){opacity:1;animation:level .9s ease-in-out calc(var(--n) * -.37s) infinite alternate}
-.music.on .off{opacity:0}
-@keyframes level{from{transform:scaleY(.45)}to{transform:none}}
+.player:focus-visible{outline:2px solid;outline-offset:3px}
+/* a CD in a sleeve the colour of the section; it slides out and turns while the music plays */
+.case{position:relative;flex:none;width:60px;height:60px;margin-right:14px;transition:margin .5s cubic-bezier(.3,.7,.2,1)}
+.player.on .case{margin-right:44px}
+.case b{position:absolute;inset:0;border:1px solid rgba(16,20,24,.16);background:radial-gradient(circle,var(--spine) 1.2px,transparent 1.8px) 7px 7px/8px 8px var(--strip);background-clip:padding-box;transition:background-color .7s ease}
+.case b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(255 255 255/.34) 0 30%,transparent 31%)}
+.case i{
+  position:absolute;inset:3px;border-radius:50%;transition:translate .5s cubic-bezier(.3,.7,.2,1);box-shadow:0 0 0 .5px rgba(16,20,24,.45);
+  background:radial-gradient(circle,var(--bar) 0 5px,rgb(16 20 24/.5) 5.5px 6px,#e4e8ec 6.5px 11px,rgb(16 20 24/.3) 11.5px,transparent 12px),
+    conic-gradient(#dfe5ea,#f6c9dd 8%,#cfe0f8 15%,#c9f0e0 21%,#f3f0c4 27%,#dfe5ea 36%,#aab4bd 50%,#dfe5ea 58%,#cfe0f8 66%,#f6c9dd 73%,#f3f0c4 79%,#dfe5ea 88%,#aab4bd 95%,#dfe5ea);
+}
+.player.on .case i{translate:31px;animation:spin 3.2s linear infinite}
+@keyframes spin{from{rotate:0deg}to{rotate:360deg}}
+
 .tune :is(b,i){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:500}
 .tune i{font-size:13px;font-weight:400;opacity:.75}
 .tune-enter-active,.tune-leave-active{transition:opacity .2s ease}
 .tune-enter-from,.tune-leave-to{opacity:0}
-.building .music{animation:land-fade .4s ease 1.6s both}
-[data-move] .music{view-transition-name:music}
+.building .player{animation:land-fade .4s ease 1.6s both}
+[data-move] .player{view-transition-name:music}
 [data-move]::view-transition-group(music){z-index:2}
 [data-move]::view-transition-old(music){display:none}
 [data-move]::view-transition-new(music){animation:none}
