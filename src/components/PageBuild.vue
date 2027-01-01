@@ -20,7 +20,7 @@ const boxes = ref<Box[]>([])
 const pieces: [selector: string, at: number, photo?: boolean][] = [
   ['.strip', 550],
   ['.top nav', 700],
-  ['.art img, .trees', 850, true],
+  ['.art img', 850, true],
   ['h1', 1150],
   ['.lede', 1300],
   ['.door', 1350, true],

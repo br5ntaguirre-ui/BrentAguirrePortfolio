@@ -78,3 +78,17 @@ export function setUpMusic() {
   document.addEventListener('visibilitychange', settle)
   if (saved() === 'on') gestures.forEach((name) => window.addEventListener(name, firstGesture, true))
 }
+
+// Spotify doesn't share its sound with other sites, so these levels move like a song while one plays, without following its beat.
+export const BANDS = 48
+const levels = new Float32Array(BANDS)
+export function songLevels() {
+  if (!playing.value) return levels.fill(0)
+  const t = performance.now() / 1000
+  for (let n = 0; n < BANDS; n++) {
+    const swell = 0.5 + 0.5 * Math.sin(t * (0.7 + (n % 7) * 0.13) + n * 1.9)
+    const hit = Math.exp(-5 * ((t * 1.5 + ((n * 5) % 8) / 8) % 1))
+    levels[n] = (0.16 + 0.34 * swell + 0.4 * hit * swell) * (1 - (0.45 * n) / BANDS)
+  }
+  return levels
+}
