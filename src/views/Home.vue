@@ -48,6 +48,7 @@
 
     <main>
       <PageSection v-if="home.about.length || home.draft" title="about me">
+        <div class="beside">
         <div class="text own">
           <p v-for="line in home.about" :key="line">
             <template v-for="(part, n) in line.split(/(jumperfactory\.ca)/)" :key="n">
@@ -55,6 +56,13 @@
             </template>
           </p>
           <p v-if="!home.about.length" class="slot">This part is waiting for your own words.</p>
+        </div>
+        <ul class="board red-pin snaps">
+          <li v-for="photo in home.photos" :key="photo.src" class="polaroid">
+            <img class="shot" :src="photo.src" :alt="photo.alt" width="640" height="480" loading="lazy" />
+            <p>{{ photo.cap }}</p>
+          </li>
+        </ul>
         </div>
       </PageSection>
       <PageSection title="experience">

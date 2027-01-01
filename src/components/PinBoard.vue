@@ -21,7 +21,7 @@
   <dialog ref="sheet" class="artview" :aria-label="open?.cap" @close="closed" @click.self="sheet?.close()">
     <template v-if="open">
       <video v-if="open.video" :src="open.full ?? open.src" :poster="open.small" :style="{ '--shape': open.shape }" :muted="!open.sound" :aria-label="open.alt" controls autoplay :loop="!open.full" playsinline></video>
-      <img v-else :src="open.src" :alt="open.alt" width="2048" height="1536" @click="sheet?.close()" />
+      <img v-else :src="open.src" :alt="open.alt" :style="{ '--shape': open.shape }" width="2048" height="1536" @click="sheet?.close()" />
       <button type="button" class="shut" aria-label="close" @click="sheet?.close()">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
       </button>
@@ -40,7 +40,7 @@ export interface Piece {
   alt: string
   video?: boolean
   full?: string // the whole video, when the Polaroid only plays a short cut of it
-  shape?: number // a video's width divided by its height
+  shape?: number // the large version's width divided by its height
   landscape?: boolean // a wide Polaroid instead of a tall one
   sound?: boolean // a video that has sound when it is opened
 }

@@ -30,13 +30,16 @@
           "I edit the photos and video, help with testing and hardware, and handled the filament sensor design in Fusion."
         ],
         "links": [],
-        "photo": {
-          "src": "/images/jumper-team.jpg",
-          "alt": "David Yin, Bryan Ma and Brent Aguirre holding bins and a spool of jumper wire, with the machine on the bench behind them",
-          "cap": "David Yin, Bryan Ma and me with a finished batch, in the SFU lab",
-          "width": 1600,
-          "height": 1067
-        }
+        "gallery": [
+          {
+            "src": "/images/jumper-team.jpg",
+            "small": "/images/jumper-team.jpg",
+            "cap": "David Yin, Bryan Ma and me with a finished batch, in the SFU lab",
+            "alt": "David Yin, Bryan Ma and Brent Aguirre holding bins and a spool of jumper wire, with the machine on the bench behind them",
+            "shape": 1.5,
+            "landscape": true
+          }
+        ]
       },
       {
         "title": "what was hard",
@@ -46,19 +49,20 @@
         "links": [],
         "gallery": [
           {
-            "size": "large",
             "src": "/videos/jumper-carriage.mp4",
-            "poster": "/videos/jumper-carriage.jpg",
+            "small": "/videos/jumper-carriage.jpg",
+            "cap": "the carriage during a cut",
             "alt": "Close-up of the orange carriage moving on its lead screws during a cut",
-            "cap": "the carriage during a cut"
+            "video": true,
+            "shape": 1.778,
+            "landscape": true
           },
           {
-            "size": "small",
             "src": "/images/jumper-blade.jpg",
-            "width": 1220,
-            "height": 900,
+            "small": "/images/jumper-blade.jpg",
+            "cap": "the blades, up close",
             "alt": "Close-up of the cutting head as it cuts a blue wire",
-            "cap": "the blades, up close"
+            "shape": 1.356
           }
         ]
       },
@@ -88,42 +92,43 @@
     },
     "gallery": [
       {
-        "size": "large",
         "src": "/images/jumper-01.jpg",
-        "width": 1154,
-        "height": 815,
+        "small": "/images/jumper-01.jpg",
+        "cap": "early prototype",
         "alt": "Early prototype of the wire jumper factory on a lab bench",
-        "cap": "early prototype"
+        "shape": 1.416,
+        "landscape": true
       },
       {
-        "size": "small",
-        "src": "/images/jumper-midbuild.jpg",
-        "width": 960,
-        "height": 1200,
-        "alt": "The frame, motor drivers and test wiring on a crowded bench",
-        "cap": "mid-build"
-      },
-      {
-        "size": "full",
         "src": "/videos/jumper-cut.mp4",
-        "poster": "/videos/jumper-cut.jpg",
+        "small": "/videos/jumper-cut.jpg",
+        "cap": "one cut cycle",
         "alt": "The finished blue and orange machine feeding white wire off a spool and cutting it",
-        "cap": "one cut cycle"
+        "video": true,
+        "shape": 1.778,
+        "landscape": true
       },
       {
-        "size": "small",
+        "src": "/images/jumper-midbuild.jpg",
+        "small": "/images/jumper-midbuild.jpg",
+        "cap": "mid-build",
+        "alt": "The frame, motor drivers and test wiring on a crowded bench",
+        "shape": 0.8
+      },
+      {
         "src": "/images/jumper-wiring.jpg",
-        "width": 960,
-        "height": 1200,
+        "small": "/images/jumper-wiring.jpg",
+        "cap": "wiring the electronics",
         "alt": "Two people wiring the control electronics at the bench",
-        "cap": "wiring the electronics"
+        "shape": 0.8
       },
       {
-        "size": "large",
         "src": "/videos/jumper-output.mp4",
-        "poster": "/videos/jumper-output.jpg",
+        "small": "/videos/jumper-output.jpg",
+        "cap": "finished wires, into the bin",
         "alt": "Finished white wires dropping from the machine into a blue bin",
-        "cap": "finished wires, into the bin"
+        "video": true,
+        "shape": 1.778
       }
     ]
   },

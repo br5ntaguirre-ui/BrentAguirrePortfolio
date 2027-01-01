@@ -28,8 +28,8 @@
     </div>
 
     <main>
-      <template v-for="(project, n) in projects" :key="project.slug">
-        <PageSection :id="project.slug" :title="project.title">
+      <div v-for="(project, n) in projects" :key="project.slug" class="project">
+        <PageSection :id="project.slug" class="lead-in" :title="project.title">
           <p class="r">{{ project.when }}<br />{{ project.role }}</p>
           <StatRow v-if="project.stats.length" :stats="project.stats" />
           <div class="text">
@@ -42,26 +42,22 @@
         <!-- the big pictures use the title's column as well -->
         <PageSection v-if="project.site" class="wide"><SiteWindow v-bind="project.site" /></PageSection>
         <PageSection v-if="project.video" class="wide"><TubeVideo v-bind="project.video" /></PageSection>
-        <PageSection v-if="project.gallery" class="wide"><PhotoRun :items="project.gallery" /></PageSection>
+        <PageSection v-if="project.gallery" class="wide orange-pin"><PinBoard :pieces="project.gallery" /></PageSection>
 
         <template v-for="(section, k) in project.sections" :key="section.title">
           <WireRun :shape="k + 1" />
-          <PageSection class="sub" :title="section.title">
+          <PageSection class="sub orange-pin" :title="section.title">
             <div class="text">
               <p v-for="para in section.body" :key="para">{{ para }}</p>
             </div>
             <LinkRow v-if="section.links.length" :links="section.links" />
-            <figure v-if="section.photo">
-              <img :src="section.photo.src" :alt="section.photo.alt" :width="section.photo.width" :height="section.photo.height" loading="lazy" />
-              <figcaption>{{ section.photo.cap }}</figcaption>
-            </figure>
-            <PhotoRun v-if="section.gallery" :items="section.gallery" />
+            <PinBoard v-if="section.gallery" :pieces="section.gallery" />
           </PageSection>
         </template>
 
         <BuildPath v-if="project.log" :log="project.log" />
         <WireRun v-if="n < projects.length - 1" :shape="n + 2" />
-      </template>
+      </div>
     </main>
   </div>
 </template>
@@ -72,7 +68,7 @@ import ArtPhoto from '@/components/ArtPhoto.vue'
 import BuildPath, { type Stop } from '@/components/BuildPath.vue'
 import LinkRow from '@/components/LinkRow.vue'
 import PageSection from '@/components/PageSection.vue'
-import PhotoRun, { type Item, type Photo } from '@/components/PhotoRun.vue'
+import PinBoard, { type Piece } from '@/components/PinBoard.vue'
 import SiteWindow from '@/components/SiteWindow.vue'
 import StatRow from '@/components/StatRow.vue'
 import TubeVideo from '@/components/TubeVideo.vue'
@@ -90,8 +86,8 @@ interface Project {
   links: Link[]
   site?: { href: string; label: string; photo: string }
   video?: { id: string; title: string; poster: string }
-  gallery?: Item[]
-  sections: { title: string; body: string[]; links: Link[]; photo?: Photo; gallery?: Item[] }[]
+  gallery?: Piece[]
+  sections: { title: string; body: string[]; links: Link[]; gallery?: Piece[] }[]
   // To add a stop to a build log, set its state to "done" and give it a when, image and alt.
   log?: Stop[]
 }

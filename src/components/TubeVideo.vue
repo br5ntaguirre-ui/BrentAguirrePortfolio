@@ -1,13 +1,17 @@
 <template>
-  <figure ref="el" class="tube">
-    <div>
+  <!-- A YouTube video in the same small browser window as SiteWindow. -->
+  <figure ref="el" class="window tube">
+    <div class="bar">
+      <a :href="`https://www.youtube.com/watch?v=${id}`" target="_blank" rel="noopener">youtube.com <i aria-hidden="true">↗</i></a>
+      <span>{{ title }}</span>
+    </div>
+    <div class="screen">
       <img v-if="poster" :src="poster" alt="" width="1280" height="720" loading="lazy" />
       <iframe
         v-if="started" ref="frame" :src="src" :title="title" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin" @load="send({ event: 'listening' })"
       ></iframe>
     </div>
-    <figcaption>{{ title }} <a :href="`https://www.youtube.com/watch?v=${id}`" target="_blank" rel="noopener">watch on YouTube</a></figcaption>
   </figure>
 </template>
 
