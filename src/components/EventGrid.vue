@@ -3,8 +3,7 @@
     <li v-for="event in events" :key="event.title">
       <button type="button" aria-haspopup="dialog" @click="show(event)">
         <span class="pic">
-          <img v-if="event.photos.length" :src="event.photos[0].src" alt="" width="960" height="720" loading="lazy" />
-          <LineDrawing v-else-if="event.drawing" :name="event.drawing" alt="" aria-hidden="true" />
+          <img :src="(event.photos[0] ?? event.stock)?.src" alt="" width="960" height="720" loading="lazy" />
         </span>
         <span class="name">{{ event.title }}</span>
         <span class="m">{{ event.when }}, {{ event.posts.length === 1 ? '1 post' : `${event.posts.length} posts` }}</span>
@@ -36,7 +35,12 @@
             <figcaption v-if="photo.cap">{{ photo.cap }}</figcaption>
           </figure>
         </div>
-        <div v-else-if="open.drawing" class="shots drawn"><LineDrawing class="pic" :name="open.drawing" alt="" aria-hidden="true" /></div>
+        <div v-else-if="open.stock" class="shots stock">
+          <figure>
+            <img :src="open.stock.src" :alt="open.stock.alt" width="960" height="720" />
+            <figcaption>Stock photo, not from the event: <a :href="open.stock.href" target="_blank" rel="noopener">{{ open.stock.by }} on Unsplash</a></figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </dialog>
@@ -44,7 +48,6 @@
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
-import LineDrawing from '@/components/LineDrawing.vue'
 import ReelEmbed from '@/components/ReelEmbed.vue'
 
 interface SocietyEvent {
@@ -52,9 +55,9 @@ interface SocietyEvent {
   when: string
   role: string
   desc: string
-  // The first photo is the tile's picture. Without any, the tile shows a line drawing from LineDrawing.vue.
+  // The first photo is the tile's picture. Without any, the tile shows a stock photo, labelled as one.
   photos: { src: string; alt: string; cap?: string }[]
-  drawing?: string
+  stock?: { src: string; alt: string; by: string; href: string }
   posts: { label: string; likes: number; href: string }[]
 }
 

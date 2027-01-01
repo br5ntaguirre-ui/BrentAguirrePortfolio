@@ -44,7 +44,8 @@
         <EventGrid :events="esss.events" />
         <p class="fine">
           Likes and comments as of {{ esss.countedOn }}. Event photos from
-          <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>.
+          <a href="https://www.esss.ca/" target="_blank" rel="noopener">esss.ca</a>;
+          the SolidWorks and ProtoHacks tiles use stock photos from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>.
         </p>
       </PageSection>
     </div>

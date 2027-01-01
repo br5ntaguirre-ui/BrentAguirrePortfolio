@@ -1,6 +1,6 @@
 <template>
   <!-- A build log laid out along a path. The wires run as far as the build has got; the dotted part is still to come. -->
-  <div ref="el" class="path">
+  <div ref="el" class="path" @pointermove="reach" @pointerleave="reach()">
     <svg v-if="lines" class="lines" aria-hidden="true" fill="none">
       <path class="ahead" :d="lines.ahead" />
     </svg>
@@ -96,6 +96,35 @@ function onScroll() {
   requestAnimationFrame(measure)
 }
 
+// Pictures lean towards the mouse and grow as it gets close. Each one eases to where it should be, a bit every frame.
+const pulls = new Map<HTMLElement, number[]>()
+let mouse: { x: number; y: number } | null = null
+let frame = 0
+function reach(event?: PointerEvent) {
+  if (event && event.pointerType !== 'mouse') return
+  mouse = event ? { x: event.clientX, y: event.clientY } : null
+  if (!frame) frame = requestAnimationFrame(lean)
+}
+function lean() {
+  let moving = false
+  const sleeves = [...(el.value?.querySelectorAll<HTMLElement>('.sleeve') ?? [])]
+  const boxes = sleeves.map((sleeve) => sleeve.getBoundingClientRect())
+  sleeves.forEach((sleeve, n) => {
+    const now = pulls.get(sleeve) ?? [0, 0, 0]
+    const box = boxes[n]
+    const dx = mouse ? mouse.x - (box.x + box.width / 2 - now[0]) : 0
+    const dy = mouse ? mouse.y - (box.y + box.height / 2 - now[1]) : 0
+    const near = mouse ? Math.max(0, 1 - Math.hypot(dx, dy) / 380) : 0
+    const aim = [dx * near * 0.3, dy * near * 0.3, near]
+    const next = now.map((value, k) => value + (aim[k] - value) * 0.14)
+    if (next.some((value, k) => Math.abs(aim[k] - value) > (k < 2 ? 0.1 : 0.002))) moving = true
+    pulls.set(sleeve, next)
+    const [x, y, close] = next
+    sleeve.style.transform = close < 0.003 ? '' : `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(x * 0.12).toFixed(2)}deg) scale(${(1 + close * 0.2).toFixed(3)})`
+  })
+  frame = moving ? requestAnimationFrame(lean) : 0
+}
+
 let size: ResizeObserver | undefined
 onMounted(() => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -109,6 +138,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   size?.disconnect()
+  cancelAnimationFrame(frame)
   window.removeEventListener('scroll', onScroll)
 })
 </script>

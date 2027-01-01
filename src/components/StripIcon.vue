@@ -1,7 +1,7 @@
 <template>
   <!-- All the icons are stacked here; main.css ("side strip icon") shows the one for the open tab or media part.
        Pressing it goes back to the top of the page. -->
-  <button type="button" class="signs" aria-label="Back to the top of the page" title="Back to the top" @click="toTop">
+  <button type="button" class="signs" ref="signs" aria-label="Back to the top of the page" title="Back to the top" @click="toTop">
     <svg aria-hidden="true" class="sign home" viewBox="0 0 68 68">
       <path pathLength="1" d="M7 33 34 9l27 24" />
       <path pathLength="1" d="M14 28v31h40V28" />
@@ -29,8 +29,15 @@
 </template>
 
 <script setup lang="ts">
-// glides up, or jumps for visitors who turned animations off (html scroll-behavior in main.css)
-const toTop = () => window.scrollTo({ top: 0 })
+import { ref } from 'vue'
+
+const signs = ref<HTMLElement | null>(null)
+
+// One turn on the way up. The page glides, or jumps for visitors who turned animations off (html scroll-behavior in main.css).
+function toTop() {
+  signs.value?.animate([{ rotate: '0turn' }, { rotate: '1turn' }], { duration: 800, easing: 'cubic-bezier(.3,0,.1,1)' })
+  window.scrollTo({ top: 0 })
+}
 
 // eight teeth around (28, 28): each one steps out to radius 25 and back to 18.5
 const gear = `M${Array.from({ length: 8 }, (_, n) =>

@@ -6,6 +6,18 @@
     "While I'm a full-time student, I serve as Spirit Director for the Engineering Science Student Society (ESSS), the student-run society that runs social events, community-building and career-focused programming for engineering students. In this role I help run and recap the events that engage our students, keep our social media page active, and deliver on sponsors that fund our events.",
     "If I'm not studying or in the lab, you'll usually find me in the weightlifting room, a volleyball court, or hiking outback in BC. I love these activities for being able to simply input hard work, and output clear progress and enjoyment. I also love playing music, public speaking, and producing content for social media. These are my breathers from my coursework, and what keeps me going after a long day of studying."
   ],
+  "photos": [
+    {
+      "src": "/images/me-frozen-lake.jpg",
+      "alt": "Brent sitting on a rock beside a frozen lake, with snowy mountains behind",
+      "cap": "by a frozen lake"
+    },
+    {
+      "src": "/images/me-mountain.jpg",
+      "alt": "Brent from behind, looking out over cliffs and forest",
+      "cap": "out hiking"
+    }
+  ],
   "experience": [
     {
       "title": "leadership / work",
