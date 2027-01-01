@@ -1,3 +1,4 @@
+import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -16,9 +17,22 @@ const grow = {
   }
 }
 
+// worker/index.js has to know how big a video is before it can send a piece of it, so every build writes that down.
+const sizes = {
+  name: 'sizes',
+  writeBundle() {
+    const found: Record<string, number> = {}
+    for (const folder of ['videos', 'music']) {
+      const at = fileURLToPath(new URL(`./public/${folder}/`, import.meta.url))
+      if (existsSync(at)) for (const file of readdirSync(at)) found[`/${folder}/${file}`] = statSync(at + file).size
+    }
+    writeFileSync(fileURLToPath(new URL('./worker/sizes.json', import.meta.url)), JSON.stringify(found))
+  }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), sizes],
   css: { postcss: { plugins: [grow] } },
   resolve: {
     alias: {
@@ -27,6 +41,8 @@ export default defineConfig({
   },
   base: '/',
   build: {
+    // the browsers the site has always been built for, older iPhones included
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     assetsDir: 'assets',
     assetsInlineLimit: 4096,
     rollupOptions: {
