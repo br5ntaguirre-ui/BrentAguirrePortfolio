@@ -14,16 +14,15 @@
       "text": "My art and my music.",
       "href": "https://www.instagram.com/leu.teri0/",
       "picture": "/images/leuterio.jpg",
-      "colour": "#9be3fb",
-      "ink": "#0c1118"
+      "colour": "#1f7a55"
     },
     {
       "app": "pinterest",
       "name": "1030kbt",
       "text": "My Pinterest.",
       "href": "https://www.pinterest.com/1030kbt",
-      "picture": "/images/kbt-avatar-head.png",
-      "colour": "#1b1d20"
+      "picture": "/images/pinterest.jpg",
+      "colour": "#e60023"
     },
     {
       "app": "youtube",

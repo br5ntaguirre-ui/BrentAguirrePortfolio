@@ -47,6 +47,9 @@ const el = ref<HTMLElement | null>(null)
 const lines = ref<{ blue: string; orange: string; ahead: string } | null>(null)
 const p = ref(0)
 let madeEnd = 0
+let trail = () => ''
+let middles: { x: number; y: number }[] = []
+const bows: number[][] = [] // how far the mouse has pulled each piece of the trail
 
 // Thread a smooth line through the middle of every photo. `sway` and `lean` pull the second wire
 // slightly off the first, so the two cross like a twisted pair.
@@ -59,13 +62,14 @@ function draw() {
   })
   // the wires start at the side strip, however wide the margin is
   const edge = box.x - (el.value.closest('main')?.getBoundingClientRect().x ?? box.x)
-  const through = (from: number, to: number, sway = 0, lean = 0.5) => {
+  const through = (from: number, to: number, sway = 0, lean = 0.5, bows: number[][] = []) => {
     let d = ''
     for (let i = from; i < to; i++) {
       const a = stops[i]
       const b = stops[i + 1]
       const drop = b.y - a.y
-      d += `C${a.x + sway} ${a.y + drop * lean} ${b.x - sway} ${b.y - drop * (1 - lean)} ${b.x} ${b.y}`
+      const [x, y] = bows[i] ?? [0, 0]
+      d += `C${a.x + sway + x} ${a.y + drop * lean + y} ${b.x - sway + x} ${b.y - drop * (1 - lean) + y} ${b.x} ${b.y}`
     }
     return d
   }
@@ -76,8 +80,11 @@ function draw() {
   lines.value = {
     blue: start(first.y * 0.42, 0) + through(0, here),
     orange: start(30, 90) + through(0, here, 26, 0.36),
-    ahead: `M${stops[here].x} ${stops[here].y}` + through(here, stops.length - 1)
+    ahead: ''
   }
+  trail = () => `M${stops[here].x} ${stops[here].y}` + through(here, stops.length - 1, 0, 0.5, bows)
+  middles = stops.slice(0, -1).map((a, i) => ({ x: (a.x + stops[i + 1].x) / 2, y: (a.y + stops[i + 1].y) / 2 }))
+  lines.value.ahead = trail()
   madeEnd = stops[here].y
 }
 
@@ -96,7 +103,8 @@ function onScroll() {
   requestAnimationFrame(measure)
 }
 
-// Pictures lean towards the mouse and grow as it gets close. Each one eases to where it should be, a bit every frame.
+// The picture under the mouse grows a little and follows it, and the trail between two pictures bows towards it like a string.
+// Everything eases to where it should be, a bit every frame.
 const pulls = new Map<HTMLElement, number[]>()
 let mouse: { x: number; y: number } | null = null
 let frame = 0
@@ -105,24 +113,40 @@ function reach(event?: PointerEvent) {
   mouse = event ? { x: event.clientX, y: event.clientY } : null
   if (!frame) frame = requestAnimationFrame(lean)
 }
+function ease(now: number[], aim: number[]) {
+  return now.map((value, k) => (Math.abs(aim[k] - value) < 0.003 ? aim[k] : value + (aim[k] - value) * 0.14))
+}
 function lean() {
+  if (!el.value) return
   let moving = false
-  const sleeves = [...(el.value?.querySelectorAll<HTMLElement>('.sleeve') ?? [])]
+  const sleeves = [...el.value.querySelectorAll<HTMLElement>('.sleeve')]
   const boxes = sleeves.map((sleeve) => sleeve.getBoundingClientRect())
+  const home = el.value.getBoundingClientRect()
   sleeves.forEach((sleeve, n) => {
     const now = pulls.get(sleeve) ?? [0, 0, 0]
     const box = boxes[n]
-    const dx = mouse ? mouse.x - (box.x + box.width / 2 - now[0]) : 0
-    const dy = mouse ? mouse.y - (box.y + box.height / 2 - now[1]) : 0
-    const near = mouse ? Math.max(0, 1 - Math.hypot(dx, dy) / 380) : 0
-    const aim = [dx * near * 0.3, dy * near * 0.3, near]
-    const next = now.map((value, k) => value + (aim[k] - value) * 0.14)
-    if (next.some((value, k) => Math.abs(aim[k] - value) > (k < 2 ? 0.1 : 0.002))) moving = true
+    const dx = mouse ? mouse.x - box.x - box.width / 2 : 0
+    const dy = mouse ? mouse.y - box.y - box.height / 2 : 0
+    const over = mouse && Math.abs(dx) < box.width / 2 && Math.abs(dy) < box.height / 2
+    const next = ease(now, over ? [(dx / box.width) * 12, (dy / box.height) * 12, 1] : [0, 0, 0])
+    if (next.every((value, k) => value === now[k])) return
+    moving = true
     pulls.set(sleeve, next)
-    const [x, y, close] = next
-    sleeve.style.transform = close < 0.003 ? '' : `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(x * 0.12).toFixed(2)}deg) scale(${(1 + close * 0.2).toFixed(3)})`
+    sleeve.style.transform = next[2] ? `translate(${next[0].toFixed(2)}px,${next[1].toFixed(2)}px) scale(${(1 + next[2] * 0.05).toFixed(4)})` : ''
   })
-  frame = moving ? requestAnimationFrame(lean) : 0
+  let bowed = false
+  middles.forEach((middle, n) => {
+    const now = bows[n] ?? [0, 0]
+    const dx = mouse ? mouse.x - home.x - middle.x : 0
+    const dy = mouse ? mouse.y - home.y - middle.y : 0
+    const near = mouse ? Math.max(0, 1 - Math.hypot(dx / 2, dy) / 110) : 0
+    const next = ease(now, [Math.max(-22, Math.min(22, dx * 0.3)) * near, Math.max(-26, Math.min(26, dy)) * near])
+    if (next.every((value, k) => value === now[k])) return
+    bowed = true
+    bows[n] = next
+  })
+  if (bowed && lines.value) lines.value.ahead = trail()
+  frame = moving || bowed ? requestAnimationFrame(lean) : 0
 }
 
 let size: ResizeObserver | undefined

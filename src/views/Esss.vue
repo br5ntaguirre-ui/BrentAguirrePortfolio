@@ -3,6 +3,7 @@
     <div class="hero">
       <div class="art" aria-hidden="true">
         <ArtPhoto class="full" name="esss.webp" />
+        <HeaderDrops class="full" name="esss.webp" :drops="drops" :phone="phoneDrops" />
         <i class="dots"></i>
       </div>
       <div class="cap"><h1>esss</h1></div>
@@ -18,7 +19,7 @@
               Society. My job is to keep students engaged and make our events feel worth showing up
               to: filming, interviewing, editing, and helping lead and run events on the ground.
             </p>
-            <LinkRow :links="links" />
+            <AppLinks class="square" :links="links" />
           </div>
         </div>
         <StatRow :stats="esss.stats" />
@@ -51,9 +52,10 @@
 </template>
 
 <script setup lang="ts">
+import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
 import ArtPhoto from '@/components/ArtPhoto.vue'
 import EventGrid from '@/components/EventGrid.vue'
-import LinkRow from '@/components/LinkRow.vue'
+import HeaderDrops from '@/components/HeaderDrops.vue'
 import PageSection from '@/components/PageSection.vue'
 import ReelEmbed from '@/components/ReelEmbed.vue'
 import StatRow from '@/components/StatRow.vue'
@@ -62,8 +64,16 @@ import esss from '@/data/esss.json'
 const featured = esss.featured
 const roles = (role: string) => role.split(' / ').join(', ')
 
-const links = [
-  { label: '@sfuengineers', href: 'https://www.instagram.com/sfuengineers/' },
-  { label: 'My LinkedIn', href: 'https://ca.linkedin.com/in/brent-aguirre-84153b336' }
+// the society's own accounts
+const links: AppLink[] = [
+  { app: 'instagram', label: '@sfuengineers', href: 'https://www.instagram.com/sfuengineers/' },
+  { app: 'linkedin', label: 'ESSS on LinkedIn', href: 'https://www.linkedin.com/company/sfu-engineering-science-student-society/' }
 ]
+
+// kept off Brent's face and the faces in the group
+const drops: [number, number, number][] = [
+  [0.1, 0.74, 46], [0.165, 0.87, 18], [0.05, 0.9, 13], [0.35, 0.9, 15], [0.405, 0.68, 12], [0.635, 0.88, 19],
+  [0.712, 0.8, 30], [0.765, 0.91, 14], [0.845, 0.84, 42], [0.915, 0.9, 16], [0.955, 0.77, 25]
+]
+const phoneDrops: typeof drops = [[0.07, 0.5, 42], [0.14, 0.63, 17], [0.19, 0.8, 15], [0.63, 0.63, 15], [0.69, 0.76, 29], [0.93, 0.75, 25], [0.85, 0.82, 14]]
 </script>

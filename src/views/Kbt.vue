@@ -73,7 +73,7 @@
         <div v-else class="text">
           <p>No brand partners yet. If your brand would fit @1030kbt, I'd like to hear from you.</p>
         </div>
-        <p class="links"><a href="mailto:kaboomtoon@gmail.com">kaboomtoon@gmail.com</a></p>
+        <AppLinks class="square" :links="[{ app: 'email', label: 'kaboomtoon@gmail.com', href: 'mailto:kaboomtoon@gmail.com' }]" />
       </PageSection>
     </div>
   </section>
