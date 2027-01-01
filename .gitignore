@@ -30,3 +30,6 @@ dist-ssr
 # local design previews (not deployed)
 design-previews/
 .wrangler
+
+# written by every build, see vite.config.ts
+worker/sizes.json

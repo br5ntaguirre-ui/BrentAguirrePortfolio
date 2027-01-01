@@ -1,5 +1,6 @@
 <template>
-  <!-- A real website running in a small browser window. The page scrolls straight past it until a visitor clicks to go inside. -->
+  <!-- A real website running in a small browser window. The page scrolls straight past it until a visitor clicks to go inside.
+       The sandbox keeps that website from sending visitors away from this page. -->
   <figure ref="el" class="window">
     <div class="bar">
       <a :href="href" target="_blank" rel="noopener">{{ label }} <i aria-hidden="true">↗</i></a>
@@ -9,6 +10,7 @@
       <img :src="photo" alt="" width="1280" height="936" loading="lazy" />
       <iframe
         v-if="near && scale" ref="frame" :src="href" :title="`${label}, live`" :class="{ ready }" :inert="!inside" allow="autoplay; fullscreen"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
         :style="{ width: `${size.w}px`, height: `${size.h}px`, transform: `scale(${scale})` }" @load="ready = true"
       ></iframe>
       <button v-if="!inside" type="button" class="cover" tabindex="-1" aria-hidden="true" @click="enter"><span>click to browse</span></button>
