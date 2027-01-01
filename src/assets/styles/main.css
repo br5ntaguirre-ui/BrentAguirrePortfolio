@@ -205,6 +205,7 @@ main{padding-bottom:88px}
 .spotify{--app:#1ed760;--app-ink:#000}
 .pinterest{--app:#e60023}
 .linkedin{--app:#0a66c2}
+.email{--app:var(--ink);--app-ink:var(--bg)}
 .apps a:is(:hover,:focus-visible){background:var(--app-bg,var(--app)) border-box;border-color:transparent;color:var(--app-ink,#fff)}
 .apps .tiktok:is(:hover,:focus-visible) svg{filter:drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55)}
 /* no pointer to hover with, so the logos are in colour from the start */
@@ -520,10 +521,15 @@ figcaption{padding-top:8px;color:var(--soft)}
 .part h1::before{
   content:"";position:absolute;left:0;top:calc(.5em - 26px);width:14px;height:52px;
   background:
-    radial-gradient(circle at 7px 7px,var(--bg) 5.5px,var(--ink) 6px 6.8px,transparent 7.2px),
-    radial-gradient(circle at 7px 26px,#8b9096 6.5px,transparent 7px),
-    radial-gradient(circle at 7px 45px,var(--ink) 6.5px,transparent 7px);
+    radial-gradient(circle at 7px 7px,var(--bg) 5.5px,var(--low,var(--ink)) 6px 6.8px,transparent 7.2px),
+    radial-gradient(circle at 7px 26px,var(--mid,#8b9096) 6.5px,transparent 7px),
+    radial-gradient(circle at 7px 45px,var(--low,var(--ink)) 6.5px,transparent 7px);
 }
+/* the three circles are in each part's own colour; @1030kbt's are black, gray and white */
+[data-part="esss"] h1{--low:var(--hi);--mid:#5c9bd1}
+[data-part="other"] h1{--low:var(--hi);--mid:#74bd98}
+.dark [data-part="esss"] h1{--mid:#3f86c2}
+.dark [data-part="other"] h1{--mid:#3f9a70}
 .part .dots{--r:3.2px;--gap-d:20px;right:24px;top:80px;width:380px;height:220px;opacity:.5;clip-path:polygon(0 0,100% 0,100% 100%,47.4% 100%,47.4% 45.5%,0 45.5%)}
 /* two words, so a size down to stay on the plain curve */
 [data-part="other"] h1{font-size:clamp(38px,5.4vw,80px)}
@@ -533,6 +539,13 @@ figcaption{padding-top:8px;color:var(--soft)}
 /* the photo moves in with the column, so the title always has the plain curve behind it */
 .part .art .full{left:calc(var(--pad) - 40px);width:calc(100% - var(--pad) + 40px);max-width:none}
 [data-part="esss"] .art .full{object-position:50% 12%}
+/* water drops over the photo (HeaderDrops.vue): a lens, a dark upper rim, a lit lower one and a glint */
+.drops{opacity:0;transition:opacity .6s ease}
+.drops.set{opacity:1}
+.drops i{position:absolute;left:0;top:0;overflow:hidden;border-radius:47% 53% 52% 48%/51% 46% 54% 49%;box-shadow:0 calc(var(--r)*.16) calc(var(--r)*.34) rgb(8 26 54/.3),0 0 1px rgb(8 26 54/.5)}
+.drops b{position:absolute;background-repeat:no-repeat}
+.drops i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 17% 11% at 31% 27%,#fff 35%,transparent);box-shadow:inset 0 calc(var(--r)*.2) calc(var(--r)*.38) rgb(8 24 52/.4),inset 0 calc(var(--r)*-.16) calc(var(--r)*.32) rgb(255 255 255/.8)}
+.dark .drops i::after{box-shadow:inset 0 calc(var(--r)*.2) calc(var(--r)*.38) rgb(0 6 16/.5),inset 0 calc(var(--r)*-.14) calc(var(--r)*.3) rgb(190 220 255/.42)}
 .part h2{font-weight:700;font-size:21px;letter-spacing:-.05em}
 .part .main{padding-top:48px}
 .part{color:var(--ink);background:linear-gradient(180deg,var(--start,#fbfcfd) 60%,var(--end));padding-bottom:88px}
@@ -611,8 +624,8 @@ html:has(.sheet[open]){overflow:hidden}
 .mail a:hover{text-decoration:underline}
 .mail i{display:inline-block;padding-left:8px;font-size:.75em;font-style:normal}
 [data-page="contact"] .apps{padding-top:28px;gap:12px}
-[data-page="contact"] .apps a{gap:12px;padding:0 20px;border-color:currentColor;border-radius:0;line-height:46px}
-[data-page="contact"] .apps a:is(:hover,:focus-visible){border-color:transparent}
+[data-page="contact"] .apps a,.square a{gap:12px;padding:0 20px;border-color:currentColor;border-radius:0;line-height:46px}
+[data-page="contact"] .apps a:is(:hover,:focus-visible),.square a:is(:hover,:focus-visible){border-color:transparent}
 
 /* three songs from my playlist, in Spotify's own player */
 .daily{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;width:min(560px,44vw);padding-top:32px}
