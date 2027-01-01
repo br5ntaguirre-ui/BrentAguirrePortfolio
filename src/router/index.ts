@@ -53,6 +53,14 @@ router.afterEach(async () => {
 router.afterEach((to) => {
   const title = to.meta.title as string | undefined
   document.title = title ? `${title} — brent aguirre` : 'brent aguirre — portfolio'
+  // the same pages also answer on the workers.dev address; this tells search engines which one is the real one
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!link) {
+    link = document.createElement('link')
+    link.rel = 'canonical'
+    document.head.append(link)
+  }
+  link.href = `https://brentaguirre.ca${to.path}`
 })
 
 export default router
