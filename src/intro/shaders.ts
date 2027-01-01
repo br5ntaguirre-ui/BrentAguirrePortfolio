@@ -67,15 +67,23 @@ void main(){vec2 p=uv;
 export const DRIFT = `${COMMON}
 uniform vec3 cam; uniform mat3 rotm; uniform float focus,aper,day,flare; uniform int N; uniform vec4 Qc[16],Qa[16],Qu[16],Qv[16]; uniform vec2 sun;
 // Qc: centre, kind (0 photo, 1 dial, 2 dots, 3 pane of glass)   Qa: photo, opacity, brightness   Qu, Qv: half axes
-float dial(vec2 q,float soft,float seed){float r=length(q),a=atan(q.y,q.x),s=soft+.0025,o=0.;
+// Colours are the home page's: the mellow green of its header, and the red of its strip. Where the two meet the fog goes dark, not brown.
+const vec3 CREAM=vec3(.96,1.,.86),ROSE=vec3(.86,.16,.32);
+vec3 green(float l){return mix(mix(vec3(.045,.075,.065),vec3(.33,.43,.34),S(0.,.55,l)),vec3(.88,.93,.76),S(.45,1.,l));}
+vec3 red(float l){return mix(mix(vec3(.06,.008,.025),vec3(.52,.05,.18),S(0.,.55,l)),vec3(.95,.74,.70),S(.5,1.,l));}
+float grey(vec3 c){return dot(c,vec3(.3,.55,.15));}
+// x: how much of it there is, y: how much of that is the red arcs
+vec2 dial(vec2 q,float soft,float seed){float r=length(q),a=atan(q.y,q.x),s=soft+.0025,o=0.,z=0.;
   o+=S(s*1.5,0.,abs(r-.96))*.9;o+=S(s*1.3,0.,abs(r-.7))*.5;
   float w=abs(fract(a/(2.*PI)*120.+.5)-.5)/120.*2.*PI*r;o+=S(s*1.2,0.,w)*S(.86,.87,r)*S(.935,.925,r)*.8;
   float w2=abs(fract(a/(2.*PI)*36.+.5)-.5)/36.*2.*PI*r;o+=S(s*1.4,0.,length(vec2(w2,r-.78)));
-  o+=S(s*4.,s*2.,abs(r-.62))*step(mod(a+t*.7+seed,2.*PI),1.9);o+=S(s*2.5,s,abs(r-.55))*step(mod(-a+t*1.1+seed*2.,2.*PI),3.4)*.7;
-  o+=S(s*1.2,0.,min(abs(q.x),abs(q.y)))*step(r,1.1)*step(.2,r)*.22;return o;}
-vec3 fogc(vec2 d){vec3 c=mix(vec3(.05,.085,.13),vec3(.30,.42,.53),S(.55,-.5,d.y));
-  c=mix(c,E(0,vec2(d.x*.5+.5+t*.01,d.y*.6+.55),3.)*vec3(.34,.5,.66),.5);
-  return c+vec3(.75,.9,1.)*.30*exp(-length(d-sun)*2.1);}
+  z+=S(s*4.,s*2.,abs(r-.62))*step(mod(a+t*.7+seed,2.*PI),1.9);z+=S(s*2.5,s,abs(r-.55))*step(mod(-a+t*1.1+seed*2.,2.*PI),3.4)*.7;o+=z;
+  o+=S(s*1.2,0.,min(abs(q.x),abs(q.y)))*step(r,1.1)*step(.2,r)*.22;return vec2(o,z/max(o,1e-3));}
+vec3 fogc(vec2 d){float l=mix(.04,.42,S(.5,-.55,d.y));
+  l=mix(l,grey(E(0,vec2(d.x*.5+.5+t*.01,d.y*.6+.55),3.))*.7,.45);
+  float w=S(.0,1.1,d.y*.8-(d.x-sun.x)*.6+.5*(n2(d*1.5+t*.05)-.5));
+  vec3 c=green(l)*S(.85,.1,w)+red(l*.9+.1)*S(.25,1.,w);
+  return c+CREAM*.30*exp(-length(d-sun)*2.1);}
 void main(){vec2 s=(uv-.5)*ASP;vec3 ro=cam,rd=rotm*normalize(vec3(s,-1.3)),sd=normalize(rd);
   vec3 fog=mix(fogc(s+sd.xy*.5),vec3(1),day),c=fog;float j=ign(gl_FragCoord.xy)*6.283;
   for(int i=0;i<N;i++){
@@ -90,18 +98,18 @@ void main(){vec2 s=(uv-.5)*ASP;vec3 ro=cam,rd=rotm*normalize(vec3(s,-1.3)),sd=no
       float sheen=pow(max(0.,sin((q.x*.5+q.y*.3)*3.+t*1.1+float(i))),10.);
       if(kind<.5){vec3 tx=vec3(0);float lod=max(0.,log2(max(k/(lu*2.)/res.y*1000.,coc*k/(lu*2.)*460.)));
         for(int b=0;b<8;b++){float r=sqrt((float(b)+.5)/8.)*sr*.5,a=float(b)*2.39996+j;tx+=textureLod(T,vec3(clamp(q*.5+.5+vec2(cos(a),sin(a)*lu/lv)*r,.002,.998),Qa[i].x),lod).rgb/8.;}
-        col=tx*Qa[i].z*ins+sheen*ins*.1;al=ins;}
-      else{col=vec3(.66,.8,.92)*ins*(.10+.16*sheen);al=ins*.16;}
-      float lw=ed/(1.+coc*240.);col+=vec3(.85,.95,1.)*lw*1.2;al=max(al,lw);}
-    else if(kind<1.5){al=clamp(dial(q,sr*.8+.0012*k/lu,float(i)),0.,1.)*.8/(1.+sr*26.);col=vec3(.86,.95,1.)*al*Qa[i].z;}
-    else{vec2 g=(q*.5+.5)*vec2(44.,26.),id=floor(g);float on=step(.3,h2(id))*step(.36,h2(floor(id/4.)+9.)),sf=sr*13.;al=on*S(.24+sf,.16-sf*.3,length(fract(g)-.5))/(1.+sf*6.)*.75*step(max(abs(q.x),abs(q.y)),1.);col=vec3(.9,.97,1.)*al;}
+        float g=grey(tx);tx=mix(mod(float(i),3.)<1.?red(g):green(g),tx,.15);col=tx*Qa[i].z*ins+sheen*ins*.1;al=ins;}
+      else{col=vec3(.82,.92,.72)*ins*(.10+.16*sheen);al=ins*.16;}
+      float lw=ed/(1.+coc*240.);col+=CREAM*lw*1.2;al=max(al,lw);}
+    else if(kind<1.5){vec2 o=dial(q,sr*.8+.0012*k/lu,float(i));al=clamp(o.x,0.,1.)*.8/(1.+sr*26.);col=mix(CREAM,ROSE,o.y)*al*Qa[i].z;}
+    else{vec2 g=(q*.5+.5)*vec2(44.,26.),id=floor(g);float on=step(.3,h2(id))*step(.36,h2(floor(id/4.)+9.)),sf=sr*13.;al=on*S(.24+sf,.16-sf*.3,length(fract(g)-.5))/(1.+sf*6.)*.75*step(max(abs(q.x),abs(q.y)),1.);col=CREAM*al;}
     float a=Qa[i].y*S(.16,.62,k);col=mix(col,fog*al,(1.-exp(-max(0.,k-.9)*.55))*(1.-day)*.8);
     c=c*(1.-al*a)+col*a;
   }
   // dust
-  for(int i=0;i<3;i++){float z=1.+float(i)*.8;vec2 g=(s*rot(.2*float(i))+ro.xy*.5/z+t*.02)*z*7.,id=floor(g),o=vec2(h2(id),h2(id+7.))*.7+.15;c+=vec3(.8,.93,1.)*S(.05,.0,length(fract(g)-o))*step(.72,h2(id+3.))*.3*(1.-day);}
+  for(int i=0;i<3;i++){float z=1.+float(i)*.8;vec2 g=(s*rot(.2*float(i))+ro.xy*.5/z+t*.02)*z*7.,id=floor(g),o=vec2(h2(id),h2(id+7.))*.7+.15;c+=CREAM*S(.05,.0,length(fract(g)-o))*step(.72,h2(id+3.))*.3*(1.-day);}
   // the light source and its flat flare
-  float fd=length(s-sun),sx=abs(s.x-sun.x),sy=abs(s.y-sun.y);c+=vec3(.75,.9,1.)*flare*(.0062/(fd*fd+.012)+exp(-sy*90.-sx*1.5)*.9+exp(-sy*14.-sx*2.4)*.16);
+  float fd=length(s-sun),sx=abs(s.x-sun.x),sy=abs(s.y-sun.y);c+=flare*(CREAM*(.0062/(fd*fd+.012)+exp(-sy*90.-sx*3.)*.7)+ROSE*(exp(-sy*60.-sx*1.3)*.7+exp(-sy*14.-sx*2.)*.16));
   O=vec4(c,1);}`
 
 export const POST = `#version 300 es
