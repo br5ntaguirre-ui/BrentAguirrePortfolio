@@ -41,7 +41,8 @@ function measure() {
   const sharp = Math.min(2, window.devicePixelRatio || 1)
   canvas.width = Math.round(box.width * sharp)
   canvas.height = Math.round(box.height * sharp)
-  cell = box.width > 1500 ? 5 : 4
+  // whole screen pixels at every browser zoom, so the dots stay even
+  cell = Math.max(3, Math.round((box.width > 1500 ? 5 : 4) * sharp)) / sharp
   cols = Math.ceil(box.width / cell)
   rows = Math.ceil(box.height / cell)
 
@@ -50,7 +51,7 @@ function measure() {
   const beside = parts.some((r) => r.bottom > box.top + 4)
   const right = Math.max(...[...words.querySelectorAll('.mail, h1')].map((r) => r.getBoundingClientRect().right)) - box.left
   const under = Math.max(...parts.map((r) => r.bottom)) - box.top
-  shore = Math.round((beside ? Math.max(box.height * 0.74, under + 70) : box.height * 0.64) / cell)
+  shore = Math.round((beside ? Math.max(Math.min(box.height * 0.74, under + 190), under + 70) : box.height * 0.64) / cell)
   deep = rows - shore - 1
   high = Float32Array.from({ length: cols }, (_, c) => {
     const full = shore - (beside ? 84 / cell : 2)
@@ -58,17 +59,20 @@ function measure() {
   })
   rough = Float32Array.from({ length: cols }, (_, c) => 0.42 + 0.58 * Math.abs(Math.sin(c * 12.9898) * 43758.5453 % 1))
   level = new Float32Array(cols)
-  turned = new Float32Array(cols)
-  plant(box.width, beside)
+  turned = new Float32Array(cols).fill(playing.value ? 1 : 0)
+  const column = words.getBoundingClientRect().right - box.left - parseFloat(getComputedStyle(words).paddingRight)
+  plant(box.width, beside ? column : 0)
 }
 
 // The picture's upper half stands on the shore and its reflection is pressed into the water that's left.
-function plant(width: number, beside: boolean) {
+// Beside the words they keep to the text column (`column` is its right edge), however wide the window is.
+function plant(width: number, column: number) {
+  const beside = column > 0
   print = new Float32Array(cols * rows)
   if (!trees.naturalWidth || !cols) return
-  const tall = Math.round(Math.min((beside ? 0.62 : 0.9) * shore, (width * (beside ? 0.4 : 0.8)) / cell / 1.33))
+  const tall = Math.round(Math.min((beside ? 0.62 : 0.9) * shore, (beside ? Math.min(width * 0.4, 640) : width * 0.8) / cell / 1.33))
   const wide = Math.round(tall * 1.33)
-  const left = cols - wide - Math.round((beside ? Math.max(20, width * 0.05) : 20) / cell)
+  const left = Math.round((beside ? Math.min(width * 0.95, width - 20, column + 90) : width - 20) / cell) - wide
   const sheet = document.createElement('canvas')
   sheet.width = cols
   sheet.height = rows
@@ -78,7 +82,11 @@ function plant(width: number, beside: boolean) {
   pen.drawImage(trees, 0, 0, trees.naturalWidth, half, left, shore - tall, wide, tall)
   pen.drawImage(trees, 0, half, trees.naturalWidth, half, left, shore, wide, Math.min(deep, tall * 0.5))
   const { data } = pen.getImageData(0, 0, cols, rows)
-  for (let n = 0; n < print.length; n++) print[n] = Math.sqrt(data[n * 4 + 3] / 255)
+  for (let n = 0; n < print.length; n++) {
+    const c = n % cols
+    const edge = ease(Math.min(c - left, left + wide - c) / (wide * 0.11)) // the sides thin out into the wave
+    print[n] = Math.sqrt(data[n * 4 + 3] / 255) * edge
+  }
 }
 
 function draw(now: number) {
@@ -96,7 +104,7 @@ function draw(now: number) {
   const sharp = canvas.width / (canvas.clientWidth || 1)
 
   pen.setTransform(sharp, 0, 0, sharp, 0, 0)
-  pen.clearRect(0, 0, canvas.width, canvas.height)
+  pen.clearRect(0, 0, canvas.clientWidth + 1, canvas.clientHeight + 1)
   pen.fillStyle = getComputedStyle(canvas).color
   pen.beginPath()
   for (let c = 0; c < cols; c++) {

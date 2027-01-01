@@ -7,6 +7,9 @@
    --strip is the side strip, --spine the name on it, --hi large numbers */
 html{--bar:#fff;--bar-ink:#101418}
 /* text sits in a centred 1180px column; --pad is the margin either side of it */
+/* One unit for every size (see vite.config.ts): 16px up to a 1920 wide window, then half as fast as the window grows.
+   A wide but low window counts as no wider than twice its height. */
+html{font-size:max(16px,8px + min(100vw,202vh)/240)}
 body{--strip-w:104px;--pad:max(40px,(100vw - var(--strip-w) - 1180px)/2);--bg:#fff}
 body[data-page="home"]{--strip:#a3123a;--spine:#fff;--ink:#24161b;--soft:#55444a;--rule:#c9b4ba;--hi:#a3123a}
 body[data-page="projects"]{--strip:#f07818;--spine:#241000;--ink:#0c1420;--soft:#424c58;--rule:#0c1420;--hi:#0b62b0}
@@ -376,8 +379,10 @@ figcaption{padding-top:8px;color:var(--soft)}
 
 /* ============ home: red strip, photo burning out to white ============ */
 /* the name lines up with the second column below it */
-[data-page="home"] .hero{min-height:470px;padding:112px var(--pad) 48px calc(50% + 36px)}
-[data-page="home"] .art{bottom:auto;height:470px}
+/* the photo keeps its shape on wide windows, up to half the window's height */
+[data-page="home"]{--tall:max(470px,min(24.5vw,50vh))}
+[data-page="home"] .hero{min-height:var(--tall);padding:112px var(--pad) 48px calc(50% + 36px)}
+[data-page="home"] .art{bottom:auto;height:var(--tall)}
 /* stretched, not cropped, so the burn to white always lands behind the text */
 /* the photo blend hangs from the middle of the header, so the people stay clear of the name at every width */
 .art .blend{top:0;right:calc(50% - 60px);width:auto;min-width:calc(50% + 60px);height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
@@ -461,8 +466,9 @@ figcaption{padding-top:8px;color:var(--soft)}
 /* ============ projects: white sleeve with blue and orange wires ============ */
 /* section titles get the same 200px as the other tabs, or more where the wires need the room to swing */
 [data-page="projects"]{--side:max(200px,(100vw - var(--strip-w))*.3 - var(--pad) - 36px)}
-[data-page="projects"] .hero{padding:470px var(--pad) 52px}
-[data-page="projects"] .art{bottom:auto;height:430px;overflow:visible}
+[data-page="projects"]{--tall:max(430px,min(22.4vw,46vh))}
+[data-page="projects"] .hero{padding:calc(var(--tall) + 40px) var(--pad) 52px}
+[data-page="projects"] .art{bottom:auto;height:var(--tall);overflow:visible}
 [data-page="projects"] .art img{object-fit:cover}
 .pa{left:0;top:0;width:42%;height:77%}
 .pb{left:39%;top:6.5%;width:37%;height:86%}
@@ -639,7 +645,7 @@ html:has(.sheet[open]){overflow:hidden}
 /* ============ contact: black on white, the lake's trees printed in dots that turn into a sound wave ============ */
 [data-page="contact"] .strip{box-shadow:inset -1px 0 var(--rule)}
 [data-page="contact"] .page{position:relative;flex:none;min-height:100vh;display:flex;flex-direction:column}
-[data-page="contact"] main{position:relative;z-index:1;flex:none;align-items:flex-start;gap:0;padding:clamp(96px,13vh,150px) var(--pad) 260px}
+[data-page="contact"] main{position:relative;z-index:1;flex:none;align-items:flex-start;gap:0;padding:max(clamp(96px,13vh,150px),(100vh - 900px)/2) var(--pad) 260px}
 [data-page="contact"] h1{font-size:clamp(48px,6vw,86px);letter-spacing:-.075em}
 .narrow,.where{display:none}
 .wave{inset:0;width:100%;height:100%;color:var(--ink)}
@@ -698,7 +704,11 @@ html:has(.sheet[open]){overflow:hidden}
   .path li:nth-child(even):is(.done,.now){margin-left:22%}
   .part .hero{padding-top:96px}
   .part .dots{display:none}
+  .doors{flex-direction:column;height:auto}
+  .door{flex:none;height:280px}
 }
+/* a phone on its side: the strip has no room for its dots as well as the name */
+@media(max-height:560px){.strip::before{display:none}}
 
 /* ============ phones ============ */
 @media(max-width:760px){
@@ -718,8 +728,6 @@ html:has(.sheet[open]){overflow:hidden}
   [data-page="home"] h1 span:first-child::after{left:-20px}
   [data-page="home"] h2{letter-spacing:.14em}
   [data-page="home"] main{padding-top:52px;gap:52px}
-  .doors{flex-direction:column;height:auto}
-  .door{flex:none;height:280px}
   .hold{left:38px;top:30px}
   .door p{bottom:auto;top:calc(100% - 82px);font-size:15px;line-height:1.35}
   .door h2{bottom:86px}
