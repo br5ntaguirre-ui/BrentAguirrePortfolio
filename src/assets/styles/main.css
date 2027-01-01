@@ -599,6 +599,9 @@ html:has(.sheet[open]){overflow:hidden}
 /* three songs from my playlist, in Spotify's own player */
 .daily{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;width:min(560px,44vw);padding-top:32px}
 .daily h2{font-size:18px}
+.daily p{margin:0;padding-bottom:10px;font-size:14px;color:var(--soft)}
+.daily .apps{padding:0 0 10px}
+[data-page="contact"] .daily .apps a{gap:9px;padding:0 14px 0 11px;font-size:14px;line-height:38px}
 .picks{display:flex;align-items:center}
 .picks button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:40px;height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
 .picks button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}

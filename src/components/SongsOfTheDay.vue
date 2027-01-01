@@ -8,12 +8,15 @@
         shuffle
       </button>
     </div>
+    <p>pulled from my @1030kbt Spotify</p>
+    <AppLinks :links="account" />
     <SpotifyPlayer :song="today[at]" :next="shuffle" @failed="gone = true" />
   </section>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
+import AppLinks, { type AppLink } from '@/components/AppLinks.vue'
 import SpotifyPlayer from '@/components/SpotifyPlayer.vue'
 import { dailySongs as all, setMusic } from '@/composables/music'
 
@@ -36,6 +39,7 @@ function picks(date: Date) {
   return deck.slice(hand, hand + 3)
 }
 
+const account: AppLink[] = [{ app: 'spotify', label: 'open Spotify', href: 'https://open.spotify.com/user/0vfukv3d3e0gb5i0fbahgjoxq' }]
 const today = picks(new Date())
 const at = ref(0)
 const gone = ref(false)
