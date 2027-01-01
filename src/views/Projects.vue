@@ -29,7 +29,7 @@
 
     <main>
       <div v-for="(project, n) in projects" :key="project.slug" class="project">
-        <PageSection :id="project.slug" class="lead-in" :title="project.title" :logo="project.logo">
+        <PageSection :id="project.slug" class="lead-in" :title="project.title" :logo="project.logo" :style="{ '--line': project.color }">
           <p class="r">{{ project.when }}<br />{{ project.role }}</p>
           <StatRow v-if="project.stats.length" :stats="project.stats" />
           <div class="text">
@@ -42,7 +42,7 @@
         <!-- the big pictures use the title's column as well -->
         <PageSection v-if="project.site" class="wide"><SiteWindow v-bind="project.site" /></PageSection>
         <PageSection v-if="project.video" class="wide"><TubeVideo v-bind="project.video" /></PageSection>
-        <PageSection v-if="project.gallery" class="wide orange-pin"><PinBoard :pieces="project.gallery" /></PageSection>
+        <PageSection v-if="project.gallery" class="wide" :class="project.color ? 'own-pin' : 'orange-pin'" :style="{ '--pin': project.color }"><PinBoard :pieces="project.gallery" /></PageSection>
 
         <template v-for="(section, k) in project.sections" :key="section.title">
           <WireRun :shape="k + 1" />
@@ -56,7 +56,24 @@
         </template>
 
         <BuildPath v-if="project.log" :log="project.log" />
-        <WireRun v-if="n < projects.length - 1" :shape="n + 2" />
+        <WireRun :shape="n + 2" />
+      </div>
+
+      <div id="apps" class="project own-apps">
+        <PageSection class="lead-in" title="personal project apps">
+          <p>{{ appsData.intro }}</p>
+        </PageSection>
+        <PageSection v-for="app in apps" :id="app.slug" :key="app.slug" class="lead-in app own-pin" :title="app.title" :style="{ '--line': app.color, '--pin': app.color }">
+          <p class="r">{{ app.about }}</p>
+          <div class="text">
+            <h3>what it does</h3>
+            <p>{{ app.does }}</p>
+            <h3>how it works</h3>
+            <p v-for="para in app.works" :key="para">{{ para }}</p>
+          </div>
+          <LinkRow :links="app.links" />
+          <PinBoard :pieces="app.gallery" />
+        </PageSection>
       </div>
     </main>
   </div>
@@ -73,6 +90,7 @@ import SiteWindow from '@/components/SiteWindow.vue'
 import StatRow from '@/components/StatRow.vue'
 import TubeVideo from '@/components/TubeVideo.vue'
 import WireRun from '@/components/WireRun.vue'
+import appsData from '@/data/apps.json'
 import projectsData from '@/data/projects.json'
 
 interface Link { label: string; href: string }
@@ -82,6 +100,7 @@ interface Project {
   logo?: string
   when: string
   role: string
+  color?: string // of the bar under its title and its pins, when it isn't the page's orange
   stats: { value: string; label: string }[]
   body: string[]
   links: Link[]
@@ -94,6 +113,7 @@ interface Project {
 }
 
 const projects = projectsData as Project[]
+const apps = appsData.apps as { slug: string; title: string; about: string; color: string; does: string; works: string[]; links: Link[]; gallery: Piece[] }[]
 
 const art = ref<HTMLElement | null>(null)
 let ticking = false

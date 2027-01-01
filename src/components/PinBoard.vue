@@ -1,8 +1,8 @@
 <template>
   <!-- Polaroids pinned up at odd angles. Videos play in them without sound while they are on screen, and picking one shows it large. -->
   <ul ref="board" class="board">
-    <li v-for="(piece, n) in pieces" :key="piece.src" class="polaroid" :class="{ landscape: piece.landscape }">
-      <button type="button" class="shot" aria-haspopup="dialog" @click="show(piece)">
+    <li v-for="(piece, n) in pieces" :key="piece.src" class="polaroid" :class="{ landscape: piece.landscape, phone: piece.whole && piece.shape! < 0.7 }">
+      <button type="button" class="shot" :style="piece.whole && { aspectRatio: piece.shape }" aria-haspopup="dialog" @click="show(piece)">
         <video v-if="piece.video" :src="piece.src" :poster="piece.small" :data-n="n" muted loop playsinline preload="none" :aria-label="piece.alt" @play="playing[n] = true" @pause="playing[n] = false"></video>
         <img v-else :src="piece.small" :alt="piece.alt" width="1200" height="900" loading="lazy" />
         <span class="sr">, open larger</span>
@@ -42,6 +42,7 @@ export interface Piece {
   full?: string // the whole video, when the Polaroid only plays a short cut of it
   shape?: number // the large version's width divided by its height
   landscape?: boolean // a wide Polaroid instead of a tall one
+  whole?: boolean // the Polaroid takes the picture's own shape, so nothing is cut off
   sound?: boolean // a video that has sound when it is opened
 }
 

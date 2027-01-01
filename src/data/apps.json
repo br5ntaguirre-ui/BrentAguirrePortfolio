@@ -1,0 +1,86 @@
+{
+  "intro": "I play volleyball and chess, and I want to stop doomscrolling. I use these two apps to look at how I play, get better, and stop getting so distracted.",
+  "apps": [
+    {
+      "slug": "form-coach",
+      "title": "volleyball form coach",
+      "about": "for volleyball",
+      "color": "#e9b400",
+      "does": "I film one rep of a spike, serve, set, pass, dig or block, and pick the frame where I touch the ball. The app draws my skeleton over the video, compares my angles with elite players, and ends with three things to fix and a motto for each.",
+      "works": [
+        "A body tracker from Google, MediaPipe, finds my joints in every frame. The app keeps following me when the camera moves or other players cross, and measures my angles at the key moments of the skill.",
+        "It checks those angles against published form studies, and my position at contact against 5,747 positions of national-team players. One camera means about 8 degrees of error, so it gives corrections instead of a score. Everything runs in the browser, so the video is never uploaded."
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "href": "https://br5ntaguirre-ui.github.io/volleyball-form-coach/"
+        },
+        {
+          "label": "The code on GitHub",
+          "href": "https://github.com/br5ntaguirre-ui/volleyball-form-coach"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/videos/form-coach.mp4",
+          "small": "/videos/form-coach.jpg",
+          "cap": "pick a skill, then a video",
+          "alt": "The volleyball form coach’s first screen, switching between skills while a drawn player shows each position",
+          "video": true,
+          "shape": 1.775,
+          "landscape": true,
+          "whole": true
+        }
+      ]
+    },
+    {
+      "slug": "opening-move",
+      "title": "opening move",
+      "about": "for chess, and against doomscrolling",
+      "color": "#a5673a",
+      "does": "I pick the apps that distract me, and it puts a chess game in front of them. To get in I have to win: three puzzles with three lives each, seven timed positions where better moves score more, or a one-minute game against another person or a bot. A win opens the app for a few minutes. If I lose, it stays closed.",
+      "works": [
+        "On an iPhone, an automation in Apple’s Shortcuts runs when a blocked app opens. If I don’t have a pass that is still good, it sends me to the game, and a win saves a new pass. It’s a nudge and not a lock.",
+        "The 4,000 puzzles come from Lichess and are sorted into five rating ranges, so they match my level. For the timed positions, the Stockfish engine scored every legal move ahead of time, so the app knows right away how good mine was."
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "href": "https://br5ntaguirre-ui.github.io/opening-move-app/"
+        },
+        {
+          "label": "The code on GitHub",
+          "href": "https://github.com/br5ntaguirre-ui/opening-move-app"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/images/opening-move-apps.jpg",
+          "small": "/images/opening-move-apps.jpg",
+          "cap": "pick the apps",
+          "alt": "Opening Move asking which apps should cost you a game, with Instagram, YouTube and TikTok picked",
+          "shape": 0.513,
+          "whole": true
+        },
+        {
+          "src": "/videos/opening-move.mp4",
+          "small": "/videos/opening-move.jpg",
+          "cap": "three puzzles to get in",
+          "alt": "Opening Move keeping Instagram closed until three chess puzzles are solved",
+          "video": true,
+          "shape": 0.513,
+          "whole": true
+        },
+        {
+          "src": "/images/opening-move-sharpshooter.jpg",
+          "small": "/images/opening-move-sharpshooter.jpg",
+          "cap": "points for accuracy",
+          "alt": "A timed chess position in Opening Move, with 100 points for the best move",
+          "shape": 0.513,
+          "whole": true
+        }
+      ]
+    }
+  ]
+}

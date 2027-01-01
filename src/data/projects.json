@@ -181,6 +181,37 @@
         "text": "A compact router goes into the clamp. Then it cuts its first part.",
         "alt": "Line drawing of a router bit cutting into a sheet"
       }
-    ]
+    ],
+    "color": "#7d52d4"
+  },
+  {
+    "slug": "magic-die",
+    "title": "magic die circuit board",
+    "when": "ENSC 120, fall 2025",
+    "role": "soldering",
+    "color": "#d6408f",
+    "stats": [],
+    "body": [
+      "I soldered this board for ENSC 120, where everyone builds the same one. Touching the silver circle rolls it, and a grid of LEDs lights up like the dots on a die, from 1 to 6.",
+      "A lot went wrong. I had to start the second half over, and the restart alone took me about 8 hours."
+    ],
+    "links": [
+      {
+        "label": "Photo from Riyan Roy’s video of the same board",
+        "href": "https://www.youtube.com/watch?v=j5mhewDrm8Y"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/images/magic-die.jpg",
+        "small": "/images/magic-die.jpg",
+        "cap": "the same board, built by Riyan Roy",
+        "alt": "A long green circuit board wired to a 9 V battery, with a silver touch circle on the left, two black chips in the middle and red LEDs on the right showing a three",
+        "shape": 2.241,
+        "landscape": true,
+        "whole": true
+      }
+    ],
+    "sections": []
   }
 ]
