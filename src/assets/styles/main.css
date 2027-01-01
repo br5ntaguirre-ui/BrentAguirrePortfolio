@@ -533,6 +533,7 @@ figcaption{padding-top:8px;color:var(--soft)}
 :is([data-part="esss"],[data-part="kbt"]) .dots{display:none}
 /* the photo moves in with the column, so the title always has the plain curve behind it */
 .part .art .full{left:calc(var(--pad) - 40px);width:calc(100% - var(--pad) + 40px);max-width:none}
+[data-part="esss"] .art .full{object-position:50% 12%}
 .part h2{font-weight:700;font-size:21px;letter-spacing:-.05em}
 .part .main{padding-top:48px}
 .part{color:var(--ink);background:linear-gradient(180deg,var(--start,#fbfcfd) 60%,var(--end));padding-bottom:88px}
