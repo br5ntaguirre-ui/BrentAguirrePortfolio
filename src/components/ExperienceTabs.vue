@@ -8,7 +8,7 @@
     </div>
     <!-- every panel shares one grid cell, so the page never jumps when a tab changes -->
     <div class="exp-panels">
-      <div v-for="(group, n) in groups" :id="`exp-${n}`" :key="group.title" role="tabpanel" :aria-labelledby="`exp-tab-${n}`" :class="{ shown: n === open }">
+      <div v-for="(group, n) in groups" :id="`exp-${n}`" :key="group.title" role="tabpanel" :aria-labelledby="`exp-tab-${n}`" :data-title="group.title" :class="{ shown: n === open }">
         <article v-for="entry in group.entries" :key="entry.title">
           <p class="m">{{ entry.when }}</p>
           <div>
@@ -37,10 +37,11 @@ const props = defineProps<{ groups: { title: string; entries: Entry[] }[] }>()
 const open = ref(Math.max(0, props.groups.findIndex((group) => group.entries.length)))
 
 function move(event: KeyboardEvent) {
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
-  if (!step) return
+  const count = props.groups.length
+  const to = { ArrowRight: open.value + 1, ArrowLeft: open.value - 1, Home: 0, End: count - 1 }[event.key]
+  if (to === undefined) return
   event.preventDefault()
-  open.value = (open.value + step + props.groups.length) % props.groups.length
+  open.value = (to + count) % count
   nextTick(() => document.getElementById(`exp-tab-${open.value}`)?.focus())
 }
 </script>

@@ -104,11 +104,14 @@ function onScroll() {
 }
 
 // The dots creep along the trail, towards what is still ahead. Slow enough to run for visitors with animations off too.
+// It never ends by itself, so it is cancelled when the trail goes; otherwise every visit to this page would stay in memory.
 let creeping: Element | null = null
+let crawl: Animation | undefined
 function creep(line: unknown) {
-  if (!(line instanceof Element) || line === creeping) return
-  creeping = line
-  line.animate([{ strokeDashoffset: '0' }, { strokeDashoffset: '-13.1' }], { duration: 2600, iterations: Infinity })
+  if (line === creeping) return
+  crawl?.cancel()
+  creeping = line instanceof Element ? line : null
+  crawl = creeping?.animate([{ strokeDashoffset: '0' }, { strokeDashoffset: '-13.1' }], { duration: 2600, iterations: Infinity })
 }
 
 // The picture under the mouse grows a little and follows it, and the trail between two pictures bows towards it like a string.

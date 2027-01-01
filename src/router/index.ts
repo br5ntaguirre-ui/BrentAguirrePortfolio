@@ -20,12 +20,16 @@ const router = createRouter({
     { path: '/contact', name: 'Contact', component: Contact, meta: { page: 'contact', title: 'contact' } },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
-  scrollBehavior(to, from) {
+  scrollBehavior(to, from, saved) {
+    // back and forward return to where the visitor was; a refresh starts at the top, where the opening plays
+    if (saved && (from.matched.length || !document.documentElement.classList.contains('opening'))) return { ...saved, behavior: 'instant' }
     // a new tab opens in place straight away; only jumps within a page glide
     const behavior = to.path === from.path ? 'smooth' : 'instant'
     if (!to.hash) return { top: 0, behavior: 'instant' }
     // whole parts of the media page start at the very top; sections leave room for the tab bar
-    return { el: to.hash, top: document.querySelector(to.hash)?.matches('.part') ? 0 : 84, behavior }
+    const el = document.getElementById(to.hash.slice(1))
+    if (!el) return to.path === from.path ? false : { top: 0, behavior: 'instant' }
+    return { el, top: el.matches('.part') ? 0 : 84, behavior }
   }
 })
 

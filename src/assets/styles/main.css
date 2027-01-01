@@ -198,6 +198,8 @@ svg.sign{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;strok
 @supports not (view-transition-name:none){
   .page{animation:page-in .4s ease}
 }
+/* links to a section leave room for the tab bar, also when the browser does the jumping */
+:is(.s,.project)[id]{scroll-margin-top:84px}
 @keyframes page-in{from{opacity:0}}
 .hero{position:relative;overflow-x:clip}
 .art{position:absolute;inset:0;overflow:hidden}
@@ -260,7 +262,7 @@ a.account:hover .on{transform:scale(1.18)}
 .pinned h2::before,.polaroid::before,.postline li::before{content:"";border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--pin-lit) 0 12%,var(--pin) 42%,var(--pin-dark))}
 .pinned h2::before{display:inline-block;width:13px;height:13px;margin-right:9px}
 .board{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:36px 34px;padding:10px 0 26px}
-.polaroid{position:relative;flex:0 1 min(350px,(100% - 68px)/3);padding:14px 14px 0;background:#fbfaf6;color:#23211d;box-shadow:0 1px 2px rgb(20 24 20/.22),0 16px 30px -10px rgb(20 30 24/.42);transform:translateY(var(--drop,0)) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.polaroid{position:relative;flex:0 1 min(350px,(100% - 68px)/3);min-width:min(160px,100%);padding:14px 14px 0;background:#fbfaf6;color:#23211d;box-shadow:0 1px 2px rgb(20 24 20/.22),0 16px 30px -10px rgb(20 30 24/.42);transform:translateY(var(--drop,0)) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.3,.7,.2,1)}
 .polaroid::before{position:absolute;z-index:1;top:-11px;left:calc(50% - 11px + var(--off,0px));width:22px;height:22px;box-shadow:3px 7px 6px -1px rgb(0 0 0/.42)}
 .polaroid:nth-child(1){--tilt:-4.5deg;--drop:10px;--off:-14px}
 .polaroid:nth-child(2){--tilt:3deg;--drop:34px;--off:10px}
@@ -303,7 +305,7 @@ a.account:hover .on{transform:scale(1.18)}
 .artview video{display:block;width:min(100vw - 32px,(100dvh - 32px)*var(--shape,1.5));height:auto;aspect-ratio:var(--shape,1.5);background:#000}
 .artview{width:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible;cursor:zoom-out;animation:sheet-in .3s cubic-bezier(.2,.7,.2,1)}
 .artview::backdrop{background:rgb(4 8 12/.88)}
-.artview img{display:block;width:min(100vw - 32px,(100dvh - 32px)*var(--shape,1.333));height:auto}
+.artview img{display:block;background:center/cover;aspect-ratio:var(--shape,1.333);width:min(100vw - 32px,(100dvh - 32px)*var(--shape,1.333));height:auto}
 html:has(.artview[open]){overflow:hidden}
 .shut{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(10 12 16/.7);color:#fff;cursor:pointer}
 .shut:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -664,6 +666,7 @@ html:has(.sheet[open]){overflow:hidden}
 .mail{width:min(560px,44vw);margin-top:44px;border-top:1px solid}
 .mail li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0 14px;border-bottom:1px solid}
 .mail span{font-size:14px;color:var(--soft)}
+.mail a,.foot .write{overflow-wrap:anywhere}
 .mail a{font-size:clamp(20px,2.1vw,28px);line-height:1.4;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
 .mail a:hover{text-decoration:underline}
 .mail i{display:inline-block;padding-left:8px;font-size:.75em;font-style:normal}
@@ -717,6 +720,7 @@ html:has(.sheet[open]){overflow:hidden}
   .part .dots{display:none}
   .doors{flex-direction:column;height:auto}
   .door{flex:none;height:280px}
+  [data-page="projects"] .app .c>.board{grid-column:1/-1}
 }
 /* a phone on its side: the strip has no room for its dots as well as the name */
 @media(max-height:560px){.strip::before{display:none}}
@@ -828,4 +832,17 @@ html:has(.sheet[open]){overflow:hidden}
 @media(max-width:380px){
   .door+.door h2{bottom:98px}
   .door+.door p{top:calc(100% - 94px)}
+}
+
+/* ============ on paper: everything shows, whether or not it has been scrolled to ============ */
+@media print{
+  body{--strip-w:0px;--pad:0px}
+  .strip,.top,.player,.remote,.hold,.backdrop,.flash,.build,.run,.exp-tabs,.stop{display:none!important}
+  .opening:not(.go) #app{visibility:visible}
+  .s,.opening :is(.art,.door,.cap,h1,.s,.mail,.apps,.daily,.where){opacity:1!important;transform:none!important;transition:none}
+  .exp-panels{display:block;padding-top:0}
+  .exp-panels>div{visibility:visible;opacity:1;margin-bottom:32px}
+  .exp-panels>div::before{content:attr(data-title);font-size:18px;font-weight:600}
+  article,.polaroid,.door,.window,.tiles li,.path li{break-inside:avoid}
+  h2,h3{break-after:avoid}
 }

@@ -34,6 +34,7 @@ const inputs = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const
 let running: Playing | null = null
 let sound: typeof import('@/intro/sound') | undefined
 let timer = 0
+let visit = 0 // goes up with every change of page
 
 function skip() {
   skippable.value = false
@@ -57,6 +58,7 @@ function leaveSoon() {
 }
 
 async function begin(aloud: boolean) {
+  const here = visit
   const { play } = await import('@/intro/play')
   sound ??= await import('@/intro/sound')
   return play(name!, {
@@ -65,13 +67,21 @@ async function begin(aloud: boolean) {
     patience: aloud ? 8000 : Math.max(1200, 4000 - performance.now()),
     started: () =>
       sound!.startSound(name!).then((heard) => {
+        if (aloud && here !== visit) return
         offer.value = heard ? 'mute' : 'sound'
         skippable.value = true
       })
   })
 }
 async function open(aloud: boolean) {
+  const here = visit
   running = await begin(aloud).catch(() => null) // a file that didn't arrive
+  if (aloud && here !== visit) {
+    // another page was picked before the replay could start
+    running?.stop()
+    sound?.stopSound()
+    running = null
+  }
   if (!running) {
     root.classList.remove('opening', 'go')
     if (aloud) return
@@ -111,6 +121,7 @@ function again() {
 }
 
 watch(() => route.path, () => {
+  visit++
   running?.stop()
   sound?.stopSound()
   offer.value = null

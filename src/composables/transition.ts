@@ -1,4 +1,4 @@
-type Fading = Document & { startViewTransition?: (update: () => Promise<void>) => { finished: Promise<void> } }
+type Fading = Document & { startViewTransition?: (update: () => Promise<void>) => { ready: Promise<void>; finished: Promise<void>; skipTransition(): void } }
 
 const root = document.documentElement
 let latest = 0
@@ -14,12 +14,21 @@ export function crossfade(update: () => Promise<void>, move?: string) {
   const turn = ++latest
   if (move) root.dataset.move = move
   else delete root.dataset.move
-  page
-    .startViewTransition(update)
-    .finished.catch(() => {})
-    .then(() => {
-      if (turn === latest) delete root.dataset.move
-    })
+  const fade = page.startViewTransition(update)
+  fade.ready.catch(() => {}) // a newer one took over
+  // While it runs, the browser gives every click to the page as a whole. One on the tab bar still has to count:
+  // end the fade and pass the click on.
+  const pass = async ({ target, button, clientX, clientY, ctrlKey, metaKey, shiftKey }: MouseEvent) => {
+    if (target !== root || button || ctrlKey || metaKey || shiftKey) return
+    fade.skipTransition()
+    await fade.finished.catch(() => {})
+    document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>('.top :is(a, button)')?.click()
+  }
+  window.addEventListener('click', pass)
+  fade.finished.catch(() => {}).then(() => {
+    window.removeEventListener('click', pass)
+    if (turn === latest) delete root.dataset.move
+  })
 }
 
 // Gives the header photos up to `limit` ms to load, so they arrive with the rest of the page.

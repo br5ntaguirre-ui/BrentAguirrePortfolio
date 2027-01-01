@@ -19,7 +19,7 @@
         const root = document.documentElement
         if (localStorage.getItem('theme') === 'dark') root.classList.add('dark')
         // The site opens with an animation on every visit and refresh, not when coming back with the back button: the tunnel or the 3D drift, half and half.
-        // That includes visitors who have animations turned off: Garett asked for it, and there is a skip button.
+        // That includes visitors who have animations turned off: that is on purpose, and there is a skip button.
         // /?intro=tunnel and /?intro=drift always play theirs.
         const asked = ['tunnel', 'drift'].find((name) => new URLSearchParams(location.search).get('intro') === name)
         const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
@@ -37,6 +37,13 @@
       document.body.dataset.page = { projects: 'projects', media: 'media', esss: 'media', kbt: 'media', contact: 'contact' }[location.pathname.split('/')[1]] || 'home'
     </script>
     <div id="app"></div>
+    <noscript>
+      <div style="padding: 40px">
+      <h1>brent aguirre</h1>
+      <p>Engineering student at SFU. This site needs JavaScript to show its pages.</p>
+      <p><a href="mailto:br5ntaguirre@gmail.com">br5ntaguirre@gmail.com</a><br /><a href="https://ca.linkedin.com/in/brent-aguirre-84153b336">LinkedIn</a></p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
