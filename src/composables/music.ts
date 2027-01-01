@@ -16,7 +16,9 @@ export const held = ref(false) // a video with sound has the floor, or the visit
 export const playing = ref(false) // a song can be heard right now
 
 // On the contact page the three songs of the day take over from the player in the corner.
-export const dailySongs = [...new Set((daily.tracks as string[]).filter((link) => /track[/:]\w{22}/.test(link)))]
+// Each line in songs-of-the-day.json is a Spotify track link; anything after it, such as the title, is only there to read.
+const ids = (daily.tracks as string[]).map((line) => line.match(/track[/:](\w{22})/)?.[1]).filter(Boolean)
+export const dailySongs = [...new Set(ids)].map((id) => `https://open.spotify.com/track/${id}`)
 const page = ref('')
 export const dailyOpen = computed(() => page.value === 'contact' && dailySongs.length > 0)
 

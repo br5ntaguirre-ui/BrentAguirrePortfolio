@@ -18,7 +18,7 @@ import SpotifyPlayer from '@/components/SpotifyPlayer.vue'
 import { dailySongs as all, setMusic } from '@/composables/music'
 
 // Three songs from the @1030kbt playlist, a new three every day. Spotify no longer lets a website read a playlist by itself,
-// so its songs are listed in songs-of-the-day.json: copy them all in Spotify's desktop app and paste the links there.
+// so its songs are listed in songs-of-the-day.json. To add more, copy songs in Spotify's desktop app and paste the links there.
 
 // The whole list is dealt out three at a time, so nothing repeats until every song has had its day; then it is shuffled again.
 function picks(date: Date) {
